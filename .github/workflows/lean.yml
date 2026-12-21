@@ -1,0 +1,49 @@
+name: Lean CI
+
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build and audit Sections 2-4
+    # Pushes to main and manual runs use the self-hosted Mac mini when the repository
+    # variable USE_SELF_HOSTED is 'true'; it keeps .lake between runs. Pull requests,
+    # which may come from forks, use a GitHub-hosted runner.
+    # The three section packages are built together from `section 4`, the build root.
+    runs-on: ${{ (github.event_name != 'pull_request' && vars.USE_SELF_HOSTED == 'true') && fromJSON('["self-hosted","macOS","ARM64","diamond-mac-mini"]') || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          clean: ${{ runner.environment == 'github-hosted' }}
+      - name: Install Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          lake-package-directory: section 4
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "auto"
+          use-github-cache: ${{ runner.environment == 'github-hosted' }}
+      - name: Fetch the dependencies
+        working-directory: section 4
+        run: lake env true
+      - name: Give the generalized-Euler libraries explicit module lists
+        run: python3 scripts/ge_explicit_globs.py "section 4/.lake/packages"
+      - name: Build
+        working-directory: section 4
+        run: lake build MilnorSection2 MilnorSection3 MilnorSection4
+      - name: Axiom audit
+        run: python3 scripts/axiom_audit.py "section 2" "section 3" "section 4"

@@ -1,0 +1,10 @@
+name = "motivic_milnor_section3"
+version = "0.1.0"
+defaultTargets = ["MilnorSection3"]
+
+[[require]]
+name = "motivic_milnor_section2"
+path = "../section 2"
+
+[[lean_lib]]
+name = "MilnorSection3"

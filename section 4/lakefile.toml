@@ -1,0 +1,44 @@
+name = "motivic_milnor_section4"
+version = "0.1.0"
+defaultTargets = ["MilnorSection4"]
+
+[[require]]
+name = "motivic_milnor_section3"
+path = "../section 3"
+
+# The packages of the formalization of Yin's first T-convex paper, required directly, each by git.
+[[require]]
+name = "generalized_euler_section2"
+git = "https://github.com/daviddhilbert/generalized-Euler.git"
+rev = "fc88d5f750fe0d29e71ce1a211514256ac0e4ada" # tag v1.0.4
+subDir = "section 2"
+
+[[require]]
+name = "generalized_euler_section3"
+git = "https://github.com/daviddhilbert/generalized-Euler.git"
+rev = "fc88d5f750fe0d29e71ce1a211514256ac0e4ada" # tag v1.0.4
+subDir = "section 3"
+
+[[require]]
+name = "generalized_euler_section4"
+git = "https://github.com/daviddhilbert/generalized-Euler.git"
+rev = "fc88d5f750fe0d29e71ce1a211514256ac0e4ada" # tag v1.0.4
+subDir = "section 4"
+
+[[require]]
+name = "generalized_euler_section5"
+git = "https://github.com/daviddhilbert/generalized-Euler.git"
+rev = "fc88d5f750fe0d29e71ce1a211514256ac0e4ada" # tag v1.0.4
+subDir = "section 5"
+
+# special-transformations, at the revision that diamond-integral pins, is required here as well,
+# and last: both it and generalized-Euler have libraries named Section3, Section4 and Section5,
+# and Lake gives a module to the first package that claims it. Lake adds the requirements of a
+# package in reverse order, so this one is searched before the generalized-Euler packages.
+[[require]]
+name = "special_transformations"
+git = "https://github.com/daviddhilbert/special-transformations.git"
+rev = "37e4dfacb293f38db28b2d8eca46a285eead3127"
+
+[[lean_lib]]
+name = "MilnorSection4"

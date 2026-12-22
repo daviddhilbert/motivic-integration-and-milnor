@@ -13,9 +13,8 @@ The Lean status of a node is
 - `not formalized` when nothing is stated in Lean.
 
 A scope note says how the Lean statement reads the paper where the text leaves a choice, what is
-missing, and which results of the literature enter as hypotheses. The assumed items are Remark 3.11
-and Theorem 3.23, the virtual Poincaré polynomial over the real numbers and over a real closed
-field. A check mark on the site means that the whole item is formalized.
+missing, and which results of the literature enter as hypotheses. At present no item has the status
+`assumed`. A check mark on the site means that the whole item is formalized.
 
 ## Files
 

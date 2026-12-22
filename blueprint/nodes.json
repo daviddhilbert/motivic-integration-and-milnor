@@ -868,8 +868,8 @@
     "proof": null,
     "uses": [],
     "proof_uses": [],
-    "lean_status": "assumed",
-    "scope_note": "Existence and uniqueness of $\\beta$ are taken as the named hypothesis \\texttt{McCroryParusinskiTheorem} (C. McCrory and A. Parusi\\'nski, \\emph{Virtual Betti numbers of real algebraic varieties}, C. R. Math. Acad. Sci. Paris 336 (2003), Theorem 1.1). In the Lean encoding, $\\ggk\\RVar$ is the quotient \\texttt{KRVar}, compact nonsingular real varieties are pure-dimensional compact nonsingular real algebraic subsets of $\\R^n$, and the Poincar\\'e polynomial is summed over $0 \\leq i \\leq n$ using Mathlib's singular homology with $\\F_2$-coefficients.",
+    "lean_status": "formalized",
+    "scope_note": "The theorem of C. McCrory and A. Parusi\\'nski (\\emph{Virtual Betti numbers of real algebraic varieties}, C. R. Math. Acad. Sci. Paris 336 (2003), Theorem 1.1) is derived in Lean as the case $R = \\R$ of Theorem~\\ref{s3-23}. The literature inputs are those of that theorem and \\texttt{RealSemialgebraicHomologyComparison}, the comparison of semialgebraic with singular homology over $\\R$ (Bochnak--Coste--Roy, \\S~11.7). In the Lean encoding, $\\ggk\\RVar$ is the quotient \\texttt{KRVar}, compact nonsingular real varieties are pure-dimensional compact nonsingular real algebraic subsets of $\\R^n$, and the Poincar\\'e polynomial is summed over $0 \\leq i \\leq n$ using Mathlib's singular homology with $\\F_2$-coefficients.",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_11",
@@ -879,17 +879,22 @@
       {
         "name": "MotivicMilnor.Section3.McCroryParusinskiTheorem",
         "file": "section 3/MilnorSection3/Variety/VirtualPoincare.lean",
-        "line": 158
+        "line": 159
       },
       {
         "name": "MotivicMilnor.Section3.beta",
         "file": "section 3/MilnorSection3/Variety/VirtualPoincare.lean",
-        "line": 163
+        "line": 164
+      },
+      {
+        "name": "MotivicMilnor.Section3.mcCroryParusinskiTheorem_of_theorem323",
+        "file": "section 3/MilnorSection3/Poincare/Theorem323.lean",
+        "line": 216
       },
       {
         "name": "MotivicMilnor.Section3.remark_3_11",
         "file": "section 3/MilnorSection3/Variety/VirtualPoincare.lean",
-        "line": 177
+        "line": 178
       },
       {
         "name": "MotivicMilnor.Section3.VirtualPoincare.IsCompactNonsingularAlgebraicSet",
@@ -1364,7 +1369,7 @@
       "base:Eb:Eg"
     ],
     "lean_status": "formalized",
-    "scope_note": "The partition, symmetries, four $\\puR$-integrals, bijection on $D$, bounded Euler characteristics, and (3.17) are proved unconditionally, the last as an identity in \\texttt{KRVar} (non-cancellation in $\\puR$ and cancellation in $\\puC$ are proved in \\texttt{Example322Partition.lean}). The evaluation $\\beta(\\mathscr S^1) = 0$ is proved via the compact nonsingular curve $\\{x^6 + w^2 = 1\\}$, which is homeomorphic to $S^1$. Literature inputs for the $\\beta$ evaluation are \\texttt{McCroryParusinskiTheorem} (McCrory--Parusi\\'nski, 2003) and \\texttt{RealCircleHomologyHypothesis} (mod-$2$ singular homology of $S^1$; J. Bochnak, M. Coste and M.-F. Roy, \\emph{Real Algebraic Geometry}, \\S~11.7).",
+    "scope_note": "The partition, symmetries, four $\\puR$-integrals, bijection on $D$, bounded Euler characteristics, and (3.17) are proved unconditionally, the last as an identity in \\texttt{KRVar} (non-cancellation in $\\puR$ and cancellation in $\\puC$ are proved in \\texttt{Example322Partition.lean}). The evaluation $\\beta(\\mathscr S^1) = 0$ is proved via the compact nonsingular curve $\\{x^6 + w^2 = 1\\}$, which is homeomorphic to $S^1$. Literature inputs for the $\\beta$ evaluation are those of Remark~\\ref{rem:beta} and \\texttt{RealCircleHomologyHypothesis} (mod-$2$ singular homology of $S^1$; J. Bochnak, M. Coste and M.-F. Roy, \\emph{Real Algebraic Geometry}, \\S~11.7).",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.example_3_22",
@@ -1406,16 +1411,26 @@
     "proof_uses": [
       "rem:beta"
     ],
-    "lean_status": "assumed",
-    "scope_note": "Existence and uniqueness of $\\beta^R$ (along with finite-dimensionality and vanishing above ambient dimension of $H_i^{sa}(-, \\F_2)$) are taken as the named hypothesis \\texttt{Theorem323Hypothesis}. This is the theorem of the paper itself, assumed and not proved here; its proof adapts McCrory--Parusi\\'nski (2003) with semialgebraic Poincar\\'e duality from H. Delfs and M. Knebusch, \\emph{On the homology of algebraic varieties over real closed fields}, J. Reine Angew. Math. 335 (1982), and Bochnak--Coste--Roy, \\S~11.7. The ring $\\ggk R\\Var$ is encoded as \\texttt{RealVariety.K} with pure-dimensional closed coordinate-bounded nonsingular affine algebraic sets as normalizing models; Lean additionally proves $\\beta^\\R = \\beta$ from \\texttt{McCroryParusinskiTheorem} and \\texttt{RealSemialgebraicHomologyComparison} (Bochnak--Coste--Roy, \\S~11.7).",
+    "lean_status": "formalized",
+    "scope_note": "Proved over every real closed field $R$, with the finiteness of $H_i^{sa}(-, \\F_2)$ and its vanishing above the ambient dimension. The proof follows McCrory--Parusi\\'nski. The Poincar\\'e polynomials of the real points of smooth projective varieties satisfy the relation of a blow-up, by Poincar\\'e duality, and so extend to an additive map on the Grothendieck group of varieties. This map vanishes on varieties without real points and has the required values on nonsingular sets. The K\\\"unneth formula makes it multiplicative, and it is unique because the classes of nonsingular sets generate.\n\nThe literature inputs are published theorems, none of which mentions the virtual Poincar\\'e polynomial:\n\\begin{itemize}\n\\item \\texttt{BlowupPresentation}: in characteristic zero, the presentation of the Grothendieck group of varieties by smooth projective varieties and blow-ups (F. Bittner, Compos. Math. 140 (2004), Theorem 3.1), which rests on the weak factorization theorem;\n\\item \\texttt{SmoothCompactification}: the smooth locus of an integral affine variety is an open subvariety of a smooth projective variety (H. Hironaka, Ann. of Math. 79 (1964));\n\\item \\texttt{HomologyTheorems}: finiteness, vanishing above the dimension, relative homeomorphisms, the K\\\"unneth formula and Poincar\\'e duality for semialgebraic homology (H. Delfs and M. Knebusch, J. Reine Angew. Math. 335 (1982); for singular simplices A. Woerheide, and M. Edmundo and A. Woerheide), stated in the form in which the proof uses them;\n\\item \\texttt{ClosedBoundedImages}: images of closed bounded sets are closed and bounded (Bochnak--Coste--Roy, Theorem 2.5.8);\n\\item \\texttt{RealClosedQuantifierElimination} (Tarski, 1951), which gives the Tarski--Seidenberg theorem.\n\\end{itemize}\n\nThe normalization is stated for closed coordinate-bounded nonsingular affine algebraic sets of pure dimension, and proved also for finite disjoint unions of them, which covers nonsingular sets whose components have different dimensions. The ring $\\ggk R\\Var$ is encoded as \\texttt{RealVariety.K}, the Grothendieck ring of varieties over $R$ modulo the classes of varieties without $R$-points. It maps onto the Grothendieck ring of sets of $R$-points. That this map is an isomorphism (G. Fichou, Math. Ann. 369 (2017), Corollary 1.11, over $\\R$) is a literature input for $\\R$ and for $\\puR$, the two fields to which the rest of the section applies the theorem, and is not stated in Lean for other real closed fields. The equality $\\beta^\\R = \\beta$ uses \\texttt{RealSemialgebraicHomologyComparison} (Bochnak--Coste--Roy, \\S~11.7).",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.theorem_3_23",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 245
+        "line": 255
       },
       {
-        "name": "MotivicMilnor.Section3.Theorem323Hypothesis",
+        "name": "MotivicMilnor.Section3.theorem323_of_presentation",
+        "file": "section 3/MilnorSection3/Poincare/Theorem323Proof.lean",
+        "line": 172
+      },
+      {
+        "name": "MotivicMilnor.Section3.betaR_iUnion",
+        "file": "section 3/MilnorSection3/Poincare/Theorem323Proof.lean",
+        "line": 193
+      },
+      {
+        "name": "MotivicMilnor.Section3.Theorem323Statement",
         "file": "section 3/MilnorSection3/Poincare/Theorem323.lean",
         "line": 99
       },
@@ -1432,7 +1447,7 @@
       {
         "name": "MotivicMilnor.Section3.betaR_real_eq_beta",
         "file": "section 3/MilnorSection3/Poincare/Theorem323.lean",
-        "line": 205
+        "line": 230
       }
     ]
   },
@@ -1450,12 +1465,12 @@
     ],
     "proof_uses": [],
     "lean_status": "formalized",
-    "scope_note": "Proved on the real-point quotients \\texttt{RealVariety.K} using reduced pullback \\texttt{Variety.baseChange}. Literature inputs for base change and normalization are \\texttt{Theorem323Hypothesis} over $R$ and $R'$ and \\texttt{RealClosedQuantifierElimination} (A. Tarski, \\emph{A decision method for elementary algebra and geometry}, 1951; Bochnak--Coste--Roy, Chapter 2 and Proposition 5.2.3), which supplies the transfer principle. Homology invariance and generation enter as \\texttt{SemialgebraicBettiBaseChange} (Delfs--Knebusch, 1982; Bochnak--Coste--Roy, \\S~11.7) and \\texttt{ClosedBoundedNonsingularGeneration} (H. Hironaka, Ann. of Math. 79 (1964)).",
+    "scope_note": "Proved on the real-point quotients \\texttt{RealVariety.K} using reduced pullback \\texttt{Variety.baseChange}. The inputs for base change and normalization are Theorem~\\ref{s3-23} over $R$ and $R'$, with its literature inputs, and \\texttt{RealClosedQuantifierElimination} (A. Tarski, \\emph{A decision method for elementary algebra and geometry}, 1951; Bochnak--Coste--Roy, Chapter 2 and Proposition 5.2.3), which supplies the transfer principle. Homology invariance enters as \\texttt{SemialgebraicBettiBaseChange} (Delfs--Knebusch, 1982; Bochnak--Coste--Roy, \\S~11.7). The generation by nonsingular sets, \\texttt{ClosedBoundedNonsingularGeneration}, is derived from \\texttt{BlowupPresentation}.",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_24",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 301
+        "line": 318
       },
       {
         "name": "MotivicMilnor.Section3.RealVariety.baseChange",
@@ -1465,17 +1480,17 @@
       {
         "name": "MotivicMilnor.Section3.SemialgebraicBettiBaseChange",
         "file": "section 3/MilnorSection3/Poincare/Remark324.lean",
-        "line": 47
+        "line": 48
       },
       {
         "name": "MotivicMilnor.Section3.remark_3_24",
         "file": "section 3/MilnorSection3/Poincare/Remark324.lean",
-        "line": 59
+        "line": 60
       },
       {
         "name": "MotivicMilnor.Section3.Section3Literature.remark_3_24",
         "file": "section 3/MilnorSection3/Literature.lean",
-        "line": 149
+        "line": 211
       }
     ]
   },
@@ -1496,12 +1511,12 @@
     ],
     "proof_uses": [],
     "lean_status": "partial",
-    "scope_note": "The first paragraph (recalling Nicaise--Payne--Schroeter, Proposition 3.23 on limit mixed Hodge structures and raising the real-framework question) is not formalized. The second paragraph is formalized by proving $\\beta([\\A]) = u$, extending $\\beta$ to $\\ggk\\RVar[[\\A]^{-1}] \\fun \\Z[u, u^{-1}]$, and defining $\\beta^{\\lim}_g$ on \\texttt{PuiseuxVariety.KPuiseux} (which encodes $\\tRVar_{\\bb S}$ via constructible polynomial formulas and local rational charts over $\\R\\dpar t$). Literature inputs are \\texttt{McCroryParusinskiTheorem} (McCrory--Parusi\\'nski, 2003) and \\texttt{RealCircleHomologyHypothesis} (Bochnak--Coste--Roy, \\S~11.7).",
+    "scope_note": "The first paragraph (recalling Nicaise--Payne--Schroeter, Proposition 3.23 on limit mixed Hodge structures and raising the real-framework question) is not formalized. The second paragraph is formalized by proving $\\beta([\\A]) = u$, extending $\\beta$ to $\\ggk\\RVar[[\\A]^{-1}] \\fun \\Z[u, u^{-1}]$, and defining $\\beta^{\\lim}_g$ on \\texttt{PuiseuxVariety.KPuiseux} (which encodes $\\tRVar_{\\bb S}$ via constructible polynomial formulas and local rational charts over $\\R\\dpar t$). Literature inputs are those of Remark~\\ref{rem:beta} and \\texttt{RealCircleHomologyHypothesis} (Bochnak--Coste--Roy, \\S~11.7).",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_25",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 452
+        "line": 469
       },
       {
         "name": "MotivicMilnor.Section3.betaAffineLoc",
@@ -1516,12 +1531,12 @@
       {
         "name": "MotivicMilnor.Section3.Section3Literature.beta_affineClass",
         "file": "section 3/MilnorSection3/Literature.lean",
-        "line": 133
+        "line": 195
       },
       {
         "name": "MotivicMilnor.Section3.Section3Literature.betaLimG",
         "file": "section 3/MilnorSection3/Literature.lean",
-        "line": 143
+        "line": 205
       }
     ]
   },
@@ -1548,7 +1563,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.lemma_3_26",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 479
+        "line": 496
       },
       {
         "name": "MotivicMilnor.Section3.SmoothProjectiveRealVariety",
@@ -1591,12 +1606,12 @@
       "poin:inv:ext"
     ],
     "lean_status": "formalized",
-    "scope_note": "Proved for every variety $X$ over $\\R$, with $X(\\puR)$ represented as \\texttt{Corollary327.puiseuxObject} in \\texttt{PuiseuxVariety.KPuiseux}. Literature inputs: \\texttt{SmoothProjectiveRealPointGeneration} (Hironaka, 1964), \\texttt{PuiseuxVariety.RealPointComparison} over $\\puR$ (the counterpart over $\\puR$, by the same argument, of Fichou, Math. Ann. 369 (2017), Corollary 1.11), \\texttt{McCroryParusinskiTheorem} (McCrory--Parusi\\'nski, 2003), and \\texttt{Theorem323Hypothesis} over $\\R$ and $\\puR$ (Theorem~\\ref{s3-23} of the paper, assumed). It also uses \\texttt{RealSemialgebraicHomologyComparison} (Bochnak--Coste--Roy, \\S~11.7), \\texttt{SemialgebraicBettiBaseChange} (Delfs--Knebusch, 1982), \\texttt{ClosedBoundedNonsingularGeneration} (Hironaka, 1964), and \\texttt{RealClosedQuantifierElimination} (Tarski, 1951).",
+    "scope_note": "Proved for every variety $X$ over $\\R$, with $X(\\puR)$ represented as \\texttt{Corollary327.puiseuxObject} in \\texttt{PuiseuxVariety.KPuiseux}. The proof uses Remark~\\ref{rem:beta} and Theorem~\\ref{s3-23} over $\\R$ and $\\puR$, with their literature inputs. The generation by real points of smooth projective varieties, \\texttt{SmoothProjectiveRealPointGeneration}, is derived from \\texttt{BlowupPresentation}. Further literature inputs: \\texttt{PuiseuxVariety.RealPointComparison} over $\\puR$ (the counterpart over $\\puR$, by the same argument, of Fichou, Math. Ann. 369 (2017), Corollary 1.11), \\texttt{RealSemialgebraicHomologyComparison} (Bochnak--Coste--Roy, \\S~11.7), \\texttt{SemialgebraicBettiBaseChange} (Delfs--Knebusch, 1982), and \\texttt{RealClosedQuantifierElimination} (Tarski, 1951).",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.corollary_3_27",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 510
+        "line": 527
       },
       {
         "name": "MotivicMilnor.Section3.Corollary327.puiseuxObject",
@@ -1616,7 +1631,7 @@
       {
         "name": "MotivicMilnor.Section3.Section3Literature.corollary_3_27",
         "file": "section 3/MilnorSection3/Literature.lean",
-        "line": 164
+        "line": 226
       }
     ]
   },
@@ -1639,7 +1654,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.lemma_3_27A",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 569
+        "line": 586
       },
       {
         "name": "MotivicMilnor.Section3.FiberDiscConditionII",
@@ -1682,22 +1697,22 @@
     ],
     "proof_uses": [],
     "lean_status": "formalized",
-    "scope_note": "The fiber-disc bijection and (3.19) are proved unconditionally over both $\\R\\dpar t$ and $\\C\\dpar t$, and the trace integral identity over $\\R\\dpar t$, with $X$ modeled as \\texttt{example328PuiseuxObject} in \\texttt{PuiseuxVariety.KPuiseux}. To compute $\\beta^{\\puR}([X]) = 1 + u$, Lean constructs an explicit semialgebraic homeomorphism (radial projection) from $X$ onto the unit circle $S^1(\\puR)$ rather than invoking a classification of smooth connected curves. Literature inputs for the realizations are \\texttt{McCroryParusinskiTheorem} (McCrory--Parusi\\'nski, 2003), \\texttt{Theorem323Hypothesis} over $\\puR$ (Theorem~\\ref{s3-23} of the paper, assumed), and \\texttt{PuiseuxVariety.RealPointComparison} over $\\puR$ (the counterpart over $\\puR$ of Fichou, 2017, Corollary 1.11). It also uses \\texttt{RealClosedQuantifierElimination} (Tarski, 1951) and the mod-$2$ circle-homology hypotheses \\texttt{RealCircleHomologyHypothesis} and \\texttt{SemialgebraicCircleHomologyHypothesis} (Bochnak--Coste--Roy, \\S~11.7; Delfs--Knebusch, 1982).",
+    "scope_note": "The fiber-disc bijection and (3.19) are proved unconditionally over both $\\R\\dpar t$ and $\\C\\dpar t$, and the trace integral identity over $\\R\\dpar t$, with $X$ modeled as \\texttt{example328PuiseuxObject} in \\texttt{PuiseuxVariety.KPuiseux}. To compute $\\beta^{\\puR}([X]) = 1 + u$, Lean constructs an explicit semialgebraic homeomorphism (radial projection) from $X$ onto the unit circle $S^1(\\puR)$ rather than invoking a classification of smooth connected curves. The realizations use Remark~\\ref{rem:beta} and Theorem~\\ref{s3-23} over $\\puR$, with their literature inputs, and \\texttt{PuiseuxVariety.RealPointComparison} over $\\puR$ (the counterpart over $\\puR$ of Fichou, 2017, Corollary 1.11). It also uses \\texttt{RealClosedQuantifierElimination} (Tarski, 1951) and the mod-$2$ circle-homology hypotheses \\texttt{RealCircleHomologyHypothesis} and \\texttt{SemialgebraicCircleHomologyHypothesis} (Bochnak--Coste--Roy, \\S~11.7; Delfs--Knebusch, 1982).",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.example_3_28",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 769
+        "line": 786
       },
       {
         "name": "MotivicMilnor.Section3.Paper.example_3_28_fiber_identities",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 622
+        "line": 639
       },
       {
         "name": "MotivicMilnor.Section3.Paper.example_3_28_betaPuR",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 738
+        "line": 755
       },
       {
         "name": "MotivicMilnor.Section3.example328PuiseuxObject",

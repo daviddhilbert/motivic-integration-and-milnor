@@ -659,13 +659,14 @@ Applying the localized homomorphism $\Xi$ termwise gives (3.14),
 \setcounter{theorem}{16}
 \begin{remark}[]
 \label{mu2:failure}
-\lean{MotivicMilnor.Section3.Paper.remark_3_17, MotivicMilnor.Section3.realJetMu2Action, MotivicMilnor.Section3.remark_3_17_involution_eq_orderTwo_action, MotivicMilnor.Section3.remark_3_17_Xi_eq_trivialAction, MotivicMilnor.Section3.squareRealJetsEvenEquiv}
+\lean{MotivicMilnor.Section3.Paper.remark_3_17, MotivicMilnor.Section3.realJetMu2Action, MotivicMilnor.Section3.remark_3_17_involution_eq_orderTwo_action, MotivicMilnor.Section3.remark_3_17_Xi_eq_trivialAction, MotivicMilnor.Section3.squareRealJetsEvenEquiv, MotivicMilnor.Section3.RealConstructible.Involutive.KInv, MotivicMilnor.Section3.RealConstructible.Involutive.cls_linearBundle, MotivicMilnor.Section3.EquivariantZeta.cls_jetObject_square_even, MotivicMilnor.Section3.EquivariantZeta.equivariantZeta, MotivicMilnor.Section3.EquivariantZeta.series_forgetful, MotivicMilnor.Section3.EquivariantZeta.series_square_mul, MotivicMilnor.Section3.EquivariantZeta.equivariantZeta_square_neg_limitAtInfinity}
+\leanok
 \uses{mu2:var, prop:Z1}
 For $m$ even, the real arc space $\mdl X^1_m$ carries the $\mu_2$-action induced by $t \efun -t$; the motivic zeta function $Z^{G}(T)$ studied in [Fichou (2008)] is built from these actions. They are not carried through $\Xi \circ \Theta$, since $\Xi$ forgets the $\hat{\mu}$-actions.
 
 The motivic zeta function $Z^{G}(T)$ of [Fichou (2008)] is shown to be a rational series (the rational formula given therein needs to be revised, though) and hence one can take the limit as $T$ goes to infinity, as we shall do to $Z^{1}(T)$ too below. In the examples we know, for instance $f = x^2$, where $-\lim_{T \to \infty} Z^G(T)$ is the class of two points with the trivial action, this process of ``taking the limit'' kills off the $\mu_2$-actions on the coefficients of $Z^G(T)$; we do not know whether this holds in general.
 
-\emph{Partially formalized.} The Lean statement formalizes the $\mu_2$-action $t \efun -t$ on $\mdl X_m^1$ for even $m$ and its agreement with the order-$2$ element of $\mu_m$, proves that $\Xi$ forgets the $\hat{\mu}$-action, and computes $\mdl X_m^1$ and its involution for $f = x^2$. Fichou's $\mu_2$-equivariant motivic zeta function $Z^G(T)$ (G. Fichou, 2008), its rationality, and the limit $-\lim_{T \to \infty} Z^G(T)$ for $f = x^2$ are not formalized.
+\emph{Formalization.} The Lean statement formalizes the $\mu_2$-action $t \efun -t$ on $\mdl X_m^1$ for even $m$ and its agreement with the order-$2$ element of $\mu_m$, proves that $\Xi$ forgets the $\hat{\mu}$-action, and computes $\mdl X_m^1$ and its involution for $f = x^2$. The series $Z^G(T)$ is defined with coefficients in a Grothendieck ring of real algebraically constructible sets with a regular involution, in which a linear action on a trivial bundle counts as the trivial action; the equivariant virtual Poincar\'e series of Fichou (2008) is a realization of this ring. Forgetting the involutions gives $Z^1(T)$. For $f = x^2$ the series is computed and shown to be rational, and $-\lim_{T \to \infty} Z^G(T)$ is the class of two points with the trivial involution. For a general germ, Fichou proves that the equivariant virtual Poincar\'e series of $Z^G(T)$ is rational; this theorem is not proved and not used, and rationality in the Grothendieck ring is not claimed. Nor is it proved that the class of two exchanged points differs from that of two fixed points. That it is unknown whether the limit always loses the action is not a statement to formalize.
 \end{remark}
 
 \setcounter{theorem}{17}
@@ -716,11 +717,12 @@ Let $N \in \Z^+$ be minimal with $N\beta$ an integer tuple; then $D_m$ is empty 
 \setcounter{theorem}{19}
 \begin{remark}[]
 \label{comp:real:non}
-\lean{MotivicMilnor.Section3.Paper.remark_3_20, MotivicMilnor.Section3.realMilnorVFObject, MotivicMilnor.Section3.realMilnorVFObject_carrier, MotivicMilnor.Section3.remark_3_20, MotivicMilnor.Section3.realPuiseuxIsRealClosed}
+\lean{MotivicMilnor.Section3.Paper.remark_3_20, MotivicMilnor.Section3.realMilnorVFObject, MotivicMilnor.Section3.realMilnorVFObject_carrier, MotivicMilnor.Section3.remark_3_20, MotivicMilnor.Section3.realPuiseuxIsRealClosed, MotivicMilnor.Section3.IsOMinimalOrderedField, MotivicMilnor.Section3.isOMinimalOrderedField_of_isRealClosed, MotivicMilnor.Section3.realPuiseux_isOMinimal}
+\leanok
 \uses{def:hen:cat, note:vol, direct:mil, big:dia:up}
 The \memph{real nonarchimedean Milnor fiber} $\mdl X^{1}$ of $f$ is the set $\mdl X(\puR)$ of $\puR$-rational points of $\mdl X$. We can calculate $\mathscr S^{1}$ directly as $\Vol_{\puR}([\mdl X^1])$. This is sometimes much simpler than working with the complex nonarchimedean Milnor fiber $\mdl X$; see Example~\ref{mil:exam} below. The reason is that $\puR$ is real closed (and indeed \omin-minimal). This additional structure does give rise to a variant of the Hrushovski-Kazhdan construction, which we shall discuss in \S~4.
 
-\emph{Partially formalized.} Constructs $\mdl X^1$ as the $\puR$-trace of $\mdl X$ in an \'etale chart, proves $\mathscr S^1 = \Vol_{\puR}([\mdl X^1])$ in the unlocalized quotient presentation \texttt{KRVar}, and proves unconditionally that $\puR$ is real closed. The parenthetical remark that $\puR$ is \omin-minimal is not separately stated in \texttt{Paper.remark\_3\_20}.
+\emph{Formalization.} Constructs $\mdl X^1$ as the $\puR$-trace of $\mdl X$ in an \'etale chart, proves $\mathscr S^1 = \Vol_{\puR}([\mdl X^1])$ in the unlocalized quotient presentation \texttt{KRVar}, and proves unconditionally that $\puR$ is real closed. That $\puR$ is \omin-minimal is deduced from Tarski's quantifier elimination for real closed fields, a named hypothesis: every subset of the line definable with parameters in the language of ordered rings is a finite union of points and open intervals.
 \end{remark}
 
 \setcounter{theorem}{20}
@@ -858,13 +860,13 @@ For a general $R$-variety $X$, resolution of singularities expresses $[X]$ as an
 \setcounter{theorem}{24}
 \begin{remark}[]
 \label{s3-25}
-\lean{MotivicMilnor.Section3.Paper.remark_3_25, MotivicMilnor.Section3.betaAffineLoc, MotivicMilnor.Section3.betaLimG, MotivicMilnor.Section3.Section3Literature.beta_affineClass, MotivicMilnor.Section3.Section3Literature.betaLimG}
+\lean{MotivicMilnor.Section3.Paper.remark_3_25, MotivicMilnor.Section3.betaAffineLoc, MotivicMilnor.Section3.betaLimG, MotivicMilnor.Section3.Section3Literature.beta_affineClass, MotivicMilnor.Section3.Section3Literature.betaLimG, MotivicMilnor.Section3.limitClass, MotivicMilnor.Section3.complexLimitRealization, MotivicMilnor.Section3.realLimitRealization, MotivicMilnor.Section3.complexLimitRealization_constant}
 \uses{eb:not:eg, g:comm:alm, rem:beta, note:vol}
 Over the algebraic closure of a henselian discretely valued field, it is shown in [Nicaise--Payne--Schroeter, Proposition~3.23] that the analogue of $\beta^{\lim}$, defined with the Hodge-Deligne polynomial instead of the virtual Poincar\'e polynomial, gives the Hodge-Deligne polynomial of the limit mixed Hodge structure associated with a variety. It would seem interesting to also compare $\beta^{\lim}$ with a similar map on limit structures, but such structures have yet to be constructed in the real framework.
 
 Also, the duality of $\bb E_b$ and $\bb E_g$ described in Remarks~\ref{eb:not:eg} and~\ref{g:comm:alm} yields another homomorphism $\beta^{\lim}_g : \ggk \tRVar_{\bb S} \fun \Z[u, u^{-1}]$ (here $\bb E_g$ takes values in $\sggk\RES[[\A]^{-1}]$, and $\beta$ is extended by $\beta([\A]^{-1}) = u^{-1}$).
 
-\emph{Partially formalized.} The first paragraph (recalling Nicaise--Payne--Schroeter, Proposition 3.23 on limit mixed Hodge structures and raising the real-framework question) is not formalized. The second paragraph is formalized by proving $\beta([\A]) = u$, extending $\beta$ to $\ggk\RVar[[\A]^{-1}] \fun \Z[u, u^{-1}]$, and defining $\beta^{\lim}_g$ on \texttt{PuiseuxVariety.KPuiseux} (which encodes $\tRVar_{\bb S}$ via constructible polynomial formulas and local rational charts over $\R\dpar t$). Literature inputs are those of Remark~\ref{rem:beta} and \texttt{RealCircleHomologyHypothesis} (Bochnak--Coste--Roy, \S~11.7).
+\emph{Partially formalized.} For the first paragraph, Lean has the analogue of $\beta^{\lim}$ for an arbitrary realization of complex varieties, such as the Hodge--Deligne polynomial, together with the real version. For a set over $\R\dpar t$ and its trace on $\puR$, both come from one class over $\R$, and their values on smooth projective varieties with constant coefficients are computed. The theorem of Nicaise, Payne and Schroeter that is recalled there, on the limit mixed Hodge structure, is not stated, since Mathlib has no mixed Hodge structures, and the question about the real framework is open. The second paragraph is formalized in full, by proving $\beta([\A]) = u$, extending $\beta$ to $\ggk\RVar[[\A]^{-1}] \fun \Z[u, u^{-1}]$, and defining $\beta^{\lim}_g$ on \texttt{PuiseuxVariety.KPuiseux} (which encodes $\tRVar_{\bb S}$ via constructible polynomial formulas and local rational charts over $\R\dpar t$). Literature inputs are those of Remark~\ref{rem:beta} and \texttt{RealCircleHomologyHypothesis} (Bochnak--Coste--Roy, \S~11.7).
 \end{remark}
 
 \setcounter{theorem}{25}
@@ -1000,10 +1002,11 @@ In a $T$-convex valued field the universal additive invariant of definable sets 
 \setcounter{theorem}{0}
 \begin{notation}[]
 \label{TG:euler}
-\lean{MotivicMilnor.Section4.Paper.notation_4_1, MotivicMilnor.Section4.RealPuiseuxGamma, MotivicMilnor.Section4.realPuiseuxVrv, MotivicMilnor.Section4.realPuiseuxSignedVal, MotivicMilnor.Section4.realPuiseuxGammaToUnsigned_ker_eq_pair}
+\lean{MotivicMilnor.Section4.Paper.notation_4_1, MotivicMilnor.Section4.RealPuiseuxGamma, MotivicMilnor.Section4.realPuiseuxVrv, MotivicMilnor.Section4.realPuiseuxSignedVal, MotivicMilnor.Section4.realPuiseuxGammaToUnsigned_ker_eq_pair, MotivicMilnor.Section4.SignedValueGroup.Gamma, MotivicMilnor.Section4.SignedValueGroup.signedVal, MotivicMilnor.Section4.SignedValueGroup.toUnsigned, MotivicMilnor.Section4.SignedValueGroup.toUnsigned_fibre_ncard, MotivicMilnor.Section4.SignedValueGroup.chi_doubleCover}
+\leanok
 Denote the quotient map $\RV \fun \Gamma := \RV / \K^+$ by $\vrv$. The composition $\vv := \vrv \circ \rv: R^\times \fun \Gamma$ is referred to as a \memph{signed} valuation map. The corresponding value group is a ``double cover'' of the traditional value group. Consequently, the Euler characteristics, still denoted by $\chi_g$ and $\chi_b$, are slightly different from the ones in [Forey--Yin, Remark~4.2].
 
-\emph{Partially formalized.} Lean formalizes $\vrv$, $\vv$, and the two-to-one quotient onto the traditional value group only for $R = \puR$ (with $T = \RCF$) rather than an arbitrary nonarchimedean $T$-model $\mdl R$, and writes value groups multiplicatively. The remark comparing $\chi_g$ and $\chi_b$ with the traditional Euler characteristics is not stated in \texttt{notation\_4\_1}; it appears for $\puR$ in \texttt{proposition\_4\_5} and \texttt{remark\_4\_9}. The Lean statement is unconditional.
+\emph{Formalization.} Lean defines $\vrv$, the signed valuation $\vv$, and the map from $\Gamma$ to the traditional value group for every ordered field with an order-convex valuation subring, which covers every nonarchimedean \T-model, and proves that this map is a double cover: every fibre has two elements, one of each sign. Value groups are written multiplicatively. For $R = \puR$ these are the definitions used in the rest of Section 4. For the Euler characteristics: the inverse image of a set of $l$-tuples of traditional values is the disjoint union of the $2^l$ sign translates of its positive lift, so an additive function invariant under sign changes is multiplied by $2^l$; for $\puR$, in degree $l$, $\chi_g$ and $\chi_b$ are $2^l$ times the traditional ones. The Lean statement takes no hypothesis from the literature; the two Euler characteristics of $\Gamma$ for $\puR$ are given data, constructed in Remark~\ref{relate:Tcon:alg}.
 \end{notation}
 
 \setcounter{theorem}{1}
@@ -1221,15 +1224,18 @@ In $\ggk\TRES \cong \Z$ (Remark~\ref{expl:res}), $[\G_m]$ and $[\A]$ map to $-2$
 \setcounter{theorem}{9}
 \begin{remark}[]
 \label{eu:add}
+\lean{MotivicMilnor.Section4.Paper.remark_4_10, MotivicMilnor.Section4.SingularEuler.singularEuler, MotivicMilnor.Section4.SingularEuler.singularEuler_not_additive, MotivicMilnor.Section4.SingularEuler.ComplexVarietyEulerComparison, MotivicMilnor.Section4.SingularEuler.singularEuler_realification_additive}
+\leanok
 The Euler characteristic coming from, say, the singular cohomology on semialgebraic sets, is not additive in general. It is however the case if one restricts to varieties over $\C$, for which it actually coincides with $\chi^{BM}$.
 
-\emph{Not formalized.} Not formalized in Lean; neither singular cohomology nor Borel--Moore homology of semialgebraic sets is developed, and the formalization works throughout with the \omin-minimal Euler characteristic \texttt{ominimalEuler}.
+\emph{Formalization.} The Euler characteristic of singular cohomology is defined by Betti numbers modulo two. It is $1$, $1$ and $2$ on $\R$, $\{0\}$ and $\R \mi \{0\}$, so it is not additive on semialgebraic sets; this part is unconditional. For varieties over $\C$, Lean takes as a named hypothesis the classical theorem that it agrees with the \omin-minimal Euler characteristic on locally closed algebraic subsets of $\C^n$ (W. Fulton, \emph{Introduction to toric varieties}; G. Laumon, 1981), and deduces that it is additive there. Borel--Moore homology itself is not developed: $\chi^{BM}$ is represented by the \omin-minimal Euler characteristic, with which the paper identifies it.
 \end{remark}
 
 \setcounter{theorem}{10}
 \begin{notation}[]
 \label{nota:top:mil}
-\lean{MotivicMilnor.Section4.Paper.notation_4_11, MotivicMilnor.Section4.closedRealMilnorFiber, MotivicMilnor.Section4.openRealMilnorFiber, MotivicMilnor.Section4.boundaryPuiseuxMilnorFiber, MotivicMilnor.Section4.infinitesimalMilnorFiber}
+\lean{MotivicMilnor.Section4.Paper.notation_4_11, MotivicMilnor.Section4.closedRealMilnorFiber, MotivicMilnor.Section4.openRealMilnorFiber, MotivicMilnor.Section4.boundaryPuiseuxMilnorFiber, MotivicMilnor.Section4.infinitesimalMilnorFiber, MotivicMilnor.Section4.coordinateChart, MotivicMilnor.Section4.infinitesimalMilnorFiber_coordinateChart, MotivicMilnor.Section4.infinitesimalMilnorFiber_coordinateChart_not_isSemialgebraic, MotivicMilnor.Section4.infinitesimalMilnorFiber_coordinateChart_not_definable_rcfUniv}
+\leanok
 \uses{exam:RtQ}
 Let $X$, $f$, and $z$ be as in \S~3.4.
 Recall that the (positive) closed topological Milnor fiber is instantiated by \LT-definable sets (in $\R$) of the form
@@ -1248,7 +1254,7 @@ Set $\mdl F = \bigcap_{r\in \UU^+} \bar{\mdl F}_r = \bigcap_{r\in \UU^+} \mdl F_
 \]
 Since $\OO$ is the convex hull of $\R$, we can also write $\mdl F = \bigcap_{r\in \R^+} \bar{\mdl F}_r = \bigcap_{r\in \R^+} \mdl F_r$. Note that $\mdl F$ is definable but is in general not \LT-definable.
 
-\emph{Partially formalized.} The variety $X$, function $f$, and point $z$ are encoded by a polynomial germ chart \texttt{GermChart} centered at $z = 0$ in $\A^N$, norm conditions are written with the squared Euclidean norm \texttt{sqNorm}, and the fixed positive infinitesimal $t \in \MM^+$ is specialized to the uniformizer \texttt{puiseuxUniformizer}. The theorem \texttt{notation\_4\_11} proves semialgebraicity of $\bar F_{a,r}$, $F_{a,r}$, $\bar{\mdl F}_r$, $\mdl F_r$, and $\partial\bar{\mdl F}_r$, all five characterizations of $\mdl F$, and $\TCVF$-definability of $\mdl F$, unconditionally. The final remark that $\mdl F$ is in general not \LT{}-definable is not formalized.
+\emph{Formalization.} The variety $X$, function $f$, and point $z$ are encoded by a polynomial germ chart \texttt{GermChart} centered at $z = 0$ in $\A^N$, norm conditions are written with the squared Euclidean norm \texttt{sqNorm}, and the fixed positive infinitesimal $t \in \MM^+$ is specialized to the uniformizer \texttt{puiseuxUniformizer}. The theorem \texttt{notation\_4\_11} proves semialgebraicity of $\bar F_{a,r}$, $F_{a,r}$, $\bar{\mdl F}_r$, $\mdl F_r$, and $\partial\bar{\mdl F}_r$, all five characterizations of $\mdl F$, and $\TCVF$-definability of $\mdl F$, unconditionally. The final remark is proved for the germ of $f(x,y) = x$ on the plane, where $\mdl F = \{t\} \times \MM$: this set is not semialgebraic, and, by quantifier elimination (a named hypothesis), it is not \LT{}-definable even with parameters.
 \end{notation}
 
 \setcounter{theorem}{11}

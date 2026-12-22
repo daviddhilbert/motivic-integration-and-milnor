@@ -1,5 +1,5 @@
 {
-  "proof_revision": "d2c9b26b8656dda280693f48d62168bcf008d21f913c6ba4e51ebd6239786aba",
+  "proof_revision": "277f73e583e986428aa826b0616c3a9a4b6b4dfcab8eb05ae6d26086e77dfbb2",
   "sha256": {
     "paper/motivic-milnor-fiber.tex": "6883c6b2dbab37cd656c4f929c3e18e7a938e8400778a3015f87135422eca7c7",
     "section 2/lakefile.toml": "595120936ef3e0a85850ee8b32e5fe5b622c357b3b017bc6ae72ab68a95e5173",
@@ -9,13 +9,13 @@
     "section 3/lakefile.toml": "0d30a23582b751bf66803953c53346d5b215cecdc118a8e318b43408322f6309",
     "section 3/lake-manifest.json": "62d68ed11c11a837f5cdffbb44476147aa060840bc261c53dd4291ff79608604",
     "section 3/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "section 3/MilnorSection3.lean": "b2c3d8e58f03bafefdc6bb396cc608ca6dfa7b07c72833c2d5cc360c47f70178",
+    "section 3/MilnorSection3.lean": "726ce2c0f1803a6d922ce7df2bf753a8429bc2ce4a31ae0f2a888511c9afab20",
     "section 4/lakefile.toml": "af4b068ddfe534fac96a7eb2ae0b955a77804d0ea103714191c654b213ed3d71",
     "section 4/lake-manifest.json": "f1cccd4e126e448ee5d4b3cc91562ae46b4c4bfc3f2654c33682ca3028750659",
     "section 4/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "section 4/MilnorSection4.lean": "93282eeb51f5bcebbfc524ee5e56234a2fb7e279fe59721a2ebcbf1722d18dd6",
+    "section 4/MilnorSection4.lean": "34ed55af9e4172a1821751379736c6e9ad4fa1dc14e14d3d460562f016a8852d",
     "section 2/README.md": "eb64621aabef3b3932a6f91555ae86831e84f336e9b6a711333cfb853b57acff",
-    "section 3/README.md": "861f83494219d4efe5eb6c3c560e9834272d69b26018a80085077d9c7f97b1c2",
-    "section 4/README.md": "274ef697078f612b266361178c63e7dd7040d13862fad962c67fcb781979e83e"
+    "section 3/README.md": "4119e7f76cbccc8f5e3a77cb71b68094242a50e81c3fc35402f23989a47441e1",
+    "section 4/README.md": "2930c8f03d444247cd3bc0bbce9609a839b322d4085dc2b8269c2f5392c95e06"
   }
 }

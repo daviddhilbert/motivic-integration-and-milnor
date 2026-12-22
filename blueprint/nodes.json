@@ -1110,7 +1110,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.proposition_3_16",
         "file": "section 3/MilnorSection3/PaperStatements34.lean",
-        "line": 461
+        "line": 466
       },
       {
         "name": "MotivicMilnor.Section3.proposition_3_16",
@@ -1148,13 +1148,13 @@
       "prop:Z1"
     ],
     "proof_uses": [],
-    "lean_status": "partial",
-    "scope_note": "The Lean statement formalizes the $\\mu_2$-action $t \\efun -t$ on $\\mdl X_m^1$ for even $m$ and its agreement with the order-$2$ element of $\\mu_m$, proves that $\\Xi$ forgets the $\\hat{\\mu}$-action, and computes $\\mdl X_m^1$ and its involution for $f = x^2$. Fichou's $\\mu_2$-equivariant motivic zeta function $Z^G(T)$ (G. Fichou, 2008), its rationality, and the limit $-\\lim_{T \\to \\infty} Z^G(T)$ for $f = x^2$ are not formalized.",
+    "lean_status": "formalized",
+    "scope_note": "The Lean statement formalizes the $\\mu_2$-action $t \\efun -t$ on $\\mdl X_m^1$ for even $m$ and its agreement with the order-$2$ element of $\\mu_m$, proves that $\\Xi$ forgets the $\\hat{\\mu}$-action, and computes $\\mdl X_m^1$ and its involution for $f = x^2$. The series $Z^G(T)$ is defined with coefficients in a Grothendieck ring of real algebraically constructible sets with a regular involution, in which a linear action on a trivial bundle counts as the trivial action; the equivariant virtual Poincar\\'e series of Fichou (2008) is a realization of this ring. Forgetting the involutions gives $Z^1(T)$. For $f = x^2$ the series is computed and shown to be rational, and $-\\lim_{T \\to \\infty} Z^G(T)$ is the class of two points with the trivial involution. For a general germ, Fichou proves that the equivariant virtual Poincar\\'e series of $Z^G(T)$ is rational; this theorem is not proved and not used, and rationality in the Grothendieck ring is not claimed. Nor is it proved that the class of two exchanged points differs from that of two fixed points. That it is unknown whether the limit always loses the action is not a statement to formalize.",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_17",
         "file": "section 3/MilnorSection3/PaperStatements34.lean",
-        "line": 650
+        "line": 667
       },
       {
         "name": "MotivicMilnor.Section3.realJetMu2Action",
@@ -1175,6 +1175,41 @@
         "name": "MotivicMilnor.Section3.squareRealJetsEvenEquiv",
         "file": "section 3/MilnorSection3/Milnor/JetRemark317.lean",
         "line": 414
+      },
+      {
+        "name": "MotivicMilnor.Section3.RealConstructible.Involutive.KInv",
+        "file": "section 3/MilnorSection3/Variety/InvolutionRing.lean",
+        "line": 271
+      },
+      {
+        "name": "MotivicMilnor.Section3.RealConstructible.Involutive.cls_linearBundle",
+        "file": "section 3/MilnorSection3/Variety/InvolutionRing.lean",
+        "line": 318
+      },
+      {
+        "name": "MotivicMilnor.Section3.EquivariantZeta.cls_jetObject_square_even",
+        "file": "section 3/MilnorSection3/Zeta/EquivariantZeta.lean",
+        "line": 435
+      },
+      {
+        "name": "MotivicMilnor.Section3.EquivariantZeta.equivariantZeta",
+        "file": "section 3/MilnorSection3/Zeta/EquivariantZeta.lean",
+        "line": 259
+      },
+      {
+        "name": "MotivicMilnor.Section3.EquivariantZeta.series_forgetful",
+        "file": "section 3/MilnorSection3/Zeta/EquivariantZeta.lean",
+        "line": 263
+      },
+      {
+        "name": "MotivicMilnor.Section3.EquivariantZeta.series_square_mul",
+        "file": "section 3/MilnorSection3/Zeta/EquivariantZeta.lean",
+        "line": 525
+      },
+      {
+        "name": "MotivicMilnor.Section3.EquivariantZeta.equivariantZeta_square_neg_limitAtInfinity",
+        "file": "section 3/MilnorSection3/Zeta/EquivariantZeta.lean",
+        "line": 616
       }
     ]
   },
@@ -1195,7 +1230,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.notation_3_18",
         "file": "section 3/MilnorSection3/PaperStatements34.lean",
-        "line": 876
+        "line": 928
       },
       {
         "name": "MotivicMilnor.Section3.DaggerRing",
@@ -1244,7 +1279,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.theorem_3_19",
         "file": "section 3/MilnorSection3/PaperStatements34.lean",
-        "line": 941
+        "line": 993
       },
       {
         "name": "MotivicMilnor.Section3.theorem_3_19_Theta",
@@ -1284,13 +1319,13 @@
       "big:dia:up"
     ],
     "proof_uses": [],
-    "lean_status": "partial",
-    "scope_note": "Constructs $\\mdl X^1$ as the $\\puR$-trace of $\\mdl X$ in an \\'etale chart, proves $\\mathscr S^1 = \\Vol_{\\puR}([\\mdl X^1])$ in the unlocalized quotient presentation \\texttt{KRVar}, and proves unconditionally that $\\puR$ is real closed. The parenthetical remark that $\\puR$ is \\omin-minimal is not separately stated in \\texttt{Paper.remark\\_3\\_20}.",
+    "lean_status": "formalized",
+    "scope_note": "Constructs $\\mdl X^1$ as the $\\puR$-trace of $\\mdl X$ in an \\'etale chart, proves $\\mathscr S^1 = \\Vol_{\\puR}([\\mdl X^1])$ in the unlocalized quotient presentation \\texttt{KRVar}, and proves unconditionally that $\\puR$ is real closed. That $\\puR$ is \\omin-minimal is deduced from Tarski's quantifier elimination for real closed fields, a named hypothesis: every subset of the line definable with parameters in the language of ordered rings is a finite union of points and open intervals.",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_20",
         "file": "section 3/MilnorSection3/PaperStatements34.lean",
-        "line": 1026
+        "line": 1081
       },
       {
         "name": "MotivicMilnor.Section3.realMilnorVFObject",
@@ -1311,6 +1346,21 @@
         "name": "MotivicMilnor.Section3.realPuiseuxIsRealClosed",
         "file": "section 3/MilnorSection3/Poincare/RealPuiseuxClosed.lean",
         "line": 78
+      },
+      {
+        "name": "MotivicMilnor.Section3.IsOMinimalOrderedField",
+        "file": "section 3/MilnorSection3/Poincare/OMinimality.lean",
+        "line": 159
+      },
+      {
+        "name": "MotivicMilnor.Section3.isOMinimalOrderedField_of_isRealClosed",
+        "file": "section 3/MilnorSection3/Poincare/OMinimality.lean",
+        "line": 163
+      },
+      {
+        "name": "MotivicMilnor.Section3.realPuiseux_isOMinimal",
+        "file": "section 3/MilnorSection3/Poincare/OMinimality.lean",
+        "line": 183
       }
     ]
   },
@@ -1336,7 +1386,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_21",
         "file": "section 3/MilnorSection3/PaperStatements34.lean",
-        "line": 1048
+        "line": 1105
       },
       {
         "name": "MotivicMilnor.Section3.remark_3_21_geometricVolume_ofGerm",
@@ -1374,12 +1424,12 @@
       {
         "name": "MotivicMilnor.Section3.Paper.example_3_22",
         "file": "section 3/MilnorSection3/PaperStatements34.lean",
-        "line": 1149
+        "line": 1206
       },
       {
         "name": "MotivicMilnor.Section3.Paper.example_3_22_beta",
         "file": "section 3/MilnorSection3/PaperStatements34.lean",
-        "line": 1085
+        "line": 1142
       },
       {
         "name": "MotivicMilnor.Section3.example322_partition_realMilnor",
@@ -1417,7 +1467,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.theorem_3_23",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 255
+        "line": 257
       },
       {
         "name": "MotivicMilnor.Section3.theorem323_of_presentation",
@@ -1470,7 +1520,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_24",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 318
+        "line": 320
       },
       {
         "name": "MotivicMilnor.Section3.RealVariety.baseChange",
@@ -1511,12 +1561,12 @@
     ],
     "proof_uses": [],
     "lean_status": "partial",
-    "scope_note": "The first paragraph (recalling Nicaise--Payne--Schroeter, Proposition 3.23 on limit mixed Hodge structures and raising the real-framework question) is not formalized. The second paragraph is formalized by proving $\\beta([\\A]) = u$, extending $\\beta$ to $\\ggk\\RVar[[\\A]^{-1}] \\fun \\Z[u, u^{-1}]$, and defining $\\beta^{\\lim}_g$ on \\texttt{PuiseuxVariety.KPuiseux} (which encodes $\\tRVar_{\\bb S}$ via constructible polynomial formulas and local rational charts over $\\R\\dpar t$). Literature inputs are those of Remark~\\ref{rem:beta} and \\texttt{RealCircleHomologyHypothesis} (Bochnak--Coste--Roy, \\S~11.7).",
+    "scope_note": "For the first paragraph, Lean has the analogue of $\\beta^{\\lim}$ for an arbitrary realization of complex varieties, such as the Hodge--Deligne polynomial, together with the real version. For a set over $\\R\\dpar t$ and its trace on $\\puR$, both come from one class over $\\R$, and their values on smooth projective varieties with constant coefficients are computed. The theorem of Nicaise, Payne and Schroeter that is recalled there, on the limit mixed Hodge structure, is not stated, since Mathlib has no mixed Hodge structures, and the question about the real framework is open. The second paragraph is formalized in full, by proving $\\beta([\\A]) = u$, extending $\\beta$ to $\\ggk\\RVar[[\\A]^{-1}] \\fun \\Z[u, u^{-1}]$, and defining $\\beta^{\\lim}_g$ on \\texttt{PuiseuxVariety.KPuiseux} (which encodes $\\tRVar_{\\bb S}$ via constructible polynomial formulas and local rational charts over $\\R\\dpar t$). Literature inputs are those of Remark~\\ref{rem:beta} and \\texttt{RealCircleHomologyHypothesis} (Bochnak--Coste--Roy, \\S~11.7).",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_25",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 469
+        "line": 480
       },
       {
         "name": "MotivicMilnor.Section3.betaAffineLoc",
@@ -1537,6 +1587,26 @@
         "name": "MotivicMilnor.Section3.Section3Literature.betaLimG",
         "file": "section 3/MilnorSection3/Literature.lean",
         "line": 205
+      },
+      {
+        "name": "MotivicMilnor.Section3.limitClass",
+        "file": "section 3/MilnorSection3/Poincare/LimitRealizations.lean",
+        "line": 49
+      },
+      {
+        "name": "MotivicMilnor.Section3.complexLimitRealization",
+        "file": "section 3/MilnorSection3/Poincare/LimitRealizations.lean",
+        "line": 56
+      },
+      {
+        "name": "MotivicMilnor.Section3.realLimitRealization",
+        "file": "section 3/MilnorSection3/Poincare/LimitRealizations.lean",
+        "line": 63
+      },
+      {
+        "name": "MotivicMilnor.Section3.complexLimitRealization_constant",
+        "file": "section 3/MilnorSection3/Poincare/LimitRealizations.lean",
+        "line": 97
       }
     ]
   },
@@ -1563,7 +1633,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.lemma_3_26",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 496
+        "line": 523
       },
       {
         "name": "MotivicMilnor.Section3.SmoothProjectiveRealVariety",
@@ -1611,7 +1681,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.corollary_3_27",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 527
+        "line": 554
       },
       {
         "name": "MotivicMilnor.Section3.Corollary327.puiseuxObject",
@@ -1654,7 +1724,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.lemma_3_27A",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 586
+        "line": 613
       },
       {
         "name": "MotivicMilnor.Section3.FiberDiscConditionII",
@@ -1702,17 +1772,17 @@
       {
         "name": "MotivicMilnor.Section3.Paper.example_3_28",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 786
+        "line": 813
       },
       {
         "name": "MotivicMilnor.Section3.Paper.example_3_28_fiber_identities",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 639
+        "line": 666
       },
       {
         "name": "MotivicMilnor.Section3.Paper.example_3_28_betaPuR",
         "file": "section 3/MilnorSection3/PaperStatements35.lean",
-        "line": 755
+        "line": 782
       },
       {
         "name": "MotivicMilnor.Section3.example328PuiseuxObject",
@@ -1737,13 +1807,13 @@
     "proof": null,
     "uses": [],
     "proof_uses": [],
-    "lean_status": "partial",
-    "scope_note": "Lean formalizes $\\vrv$, $\\vv$, and the two-to-one quotient onto the traditional value group only for $R = \\puR$ (with $T = \\RCF$) rather than an arbitrary nonarchimedean $T$-model $\\mdl R$, and writes value groups multiplicatively. The remark comparing $\\chi_g$ and $\\chi_b$ with the traditional Euler characteristics is not stated in \\texttt{notation\\_4\\_1}; it appears for $\\puR$ in \\texttt{proposition\\_4\\_5} and \\texttt{remark\\_4\\_9}. The Lean statement is unconditional.",
+    "lean_status": "formalized",
+    "scope_note": "Lean defines $\\vrv$, the signed valuation $\\vv$, and the map from $\\Gamma$ to the traditional value group for every ordered field with an order-convex valuation subring, which covers every nonarchimedean \\T-model, and proves that this map is a double cover: every fibre has two elements, one of each sign. Value groups are written multiplicatively. For $R = \\puR$ these are the definitions used in the rest of Section 4. For the Euler characteristics: the inverse image of a set of $l$-tuples of traditional values is the disjoint union of the $2^l$ sign translates of its positive lift, so an additive function invariant under sign changes is multiplied by $2^l$; for $\\puR$, in degree $l$, $\\chi_g$ and $\\chi_b$ are $2^l$ times the traditional ones. The Lean statement takes no hypothesis from the literature; the two Euler characteristics of $\\Gamma$ for $\\puR$ are given data, constructed in Remark~\\ref{relate:Tcon:alg}.",
     "declarations": [
       {
         "name": "MotivicMilnor.Section4.Paper.notation_4_1",
         "file": "section 4/MilnorSection4/PaperStatements41.lean",
-        "line": 248
+        "line": 261
       },
       {
         "name": "MotivicMilnor.Section4.RealPuiseuxGamma",
@@ -1764,6 +1834,31 @@
         "name": "MotivicMilnor.Section4.realPuiseuxGammaToUnsigned_ker_eq_pair",
         "file": "section 4/MilnorSection4/OrderedPuiseux.lean",
         "line": 2397
+      },
+      {
+        "name": "MotivicMilnor.Section4.SignedValueGroup.Gamma",
+        "file": "section 4/MilnorSection4/SignedValueGroup.lean",
+        "line": 76
+      },
+      {
+        "name": "MotivicMilnor.Section4.SignedValueGroup.signedVal",
+        "file": "section 4/MilnorSection4/SignedValueGroup.lean",
+        "line": 82
+      },
+      {
+        "name": "MotivicMilnor.Section4.SignedValueGroup.toUnsigned",
+        "file": "section 4/MilnorSection4/SignedValueGroup.lean",
+        "line": 85
+      },
+      {
+        "name": "MotivicMilnor.Section4.SignedValueGroup.toUnsigned_fibre_ncard",
+        "file": "section 4/MilnorSection4/SignedValueGroup.lean",
+        "line": 226
+      },
+      {
+        "name": "MotivicMilnor.Section4.SignedValueGroup.chi_doubleCover",
+        "file": "section 4/MilnorSection4/SignedValueGroup.lean",
+        "line": 333
       }
     ]
   },
@@ -1787,7 +1882,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.example_4_2",
         "file": "section 4/MilnorSection4/PaperStatements41.lean",
-        "line": 285
+        "line": 369
       },
       {
         "name": "MotivicMilnor.Section4.realPuiseuxRVEquiv",
@@ -1831,7 +1926,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.definition_4_3",
         "file": "section 4/MilnorSection4/PaperStatements41.lean",
-        "line": 483
+        "line": 567
       },
       {
         "name": "MotivicMilnor.Section4.TGamma",
@@ -1874,7 +1969,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.remark_4_4",
         "file": "section 4/MilnorSection4/PaperStatements41.lean",
-        "line": 535
+        "line": 619
       },
       {
         "name": "MotivicMilnor.Section4.TRESExplicit",
@@ -1921,7 +2016,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.proposition_4_5",
         "file": "section 4/MilnorSection4/PaperStatements41.lean",
-        "line": 599
+        "line": 683
       },
       {
         "name": "MotivicMilnor.Section4.proposition_4_5_retractions",
@@ -1959,7 +2054,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.theorem_4_6",
         "file": "section 4/MilnorSection4/PaperStatements41.lean",
-        "line": 664
+        "line": 748
       },
       {
         "name": "MotivicMilnor.Section4.theorem_4_6_positive_integration",
@@ -1999,7 +2094,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.theorem_4_7",
         "file": "section 4/MilnorSection4/PaperStatements41.lean",
-        "line": 729
+        "line": 813
       },
       {
         "name": "MotivicMilnor.Section4.theorem_4_7_euler_characteristics",
@@ -2044,7 +2139,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.example_4_8",
         "file": "section 4/MilnorSection4/PaperStatements41.lean",
-        "line": 768
+        "line": 852
       },
       {
         "name": "MotivicMilnor.Section4.example_4_8_maximal_ideal",
@@ -2096,7 +2191,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.remark_4_9",
         "file": "section 4/MilnorSection4/PaperStatements41.lean",
-        "line": 823
+        "line": 907
       },
       {
         "name": "MotivicMilnor.Section4.traceVFToTVF",
@@ -2131,9 +2226,35 @@
     "proof": null,
     "uses": [],
     "proof_uses": [],
-    "lean_status": "not formalized",
-    "scope_note": "Not formalized in Lean; neither singular cohomology nor Borel--Moore homology of semialgebraic sets is developed, and the formalization works throughout with the \\omin-minimal Euler characteristic \\texttt{ominimalEuler}.",
-    "declarations": []
+    "lean_status": "formalized",
+    "scope_note": "The Euler characteristic of singular cohomology is defined by Betti numbers modulo two. It is $1$, $1$ and $2$ on $\\R$, $\\{0\\}$ and $\\R \\mi \\{0\\}$, so it is not additive on semialgebraic sets; this part is unconditional. For varieties over $\\C$, Lean takes as a named hypothesis the classical theorem that it agrees with the \\omin-minimal Euler characteristic on locally closed algebraic subsets of $\\C^n$ (W. Fulton, \\emph{Introduction to toric varieties}; G. Laumon, 1981), and deduces that it is additive there. Borel--Moore homology itself is not developed: $\\chi^{BM}$ is represented by the \\omin-minimal Euler characteristic, with which the paper identifies it.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.remark_4_10",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 219
+      },
+      {
+        "name": "MotivicMilnor.Section4.SingularEuler.singularEuler",
+        "file": "section 4/MilnorSection4/SingularEuler.lean",
+        "line": 33
+      },
+      {
+        "name": "MotivicMilnor.Section4.SingularEuler.singularEuler_not_additive",
+        "file": "section 4/MilnorSection4/SingularEuler.lean",
+        "line": 303
+      },
+      {
+        "name": "MotivicMilnor.Section4.SingularEuler.ComplexVarietyEulerComparison",
+        "file": "section 4/MilnorSection4/SingularEuler.lean",
+        "line": 372
+      },
+      {
+        "name": "MotivicMilnor.Section4.SingularEuler.singularEuler_realification_additive",
+        "file": "section 4/MilnorSection4/SingularEuler.lean",
+        "line": 380
+      }
+    ]
   },
   {
     "id": "nota:top:mil",
@@ -2148,13 +2269,13 @@
       "exam:RtQ"
     ],
     "proof_uses": [],
-    "lean_status": "partial",
-    "scope_note": "The variety $X$, function $f$, and point $z$ are encoded by a polynomial germ chart \\texttt{GermChart} centered at $z = 0$ in $\\A^N$, norm conditions are written with the squared Euclidean norm \\texttt{sqNorm}, and the fixed positive infinitesimal $t \\in \\MM^+$ is specialized to the uniformizer \\texttt{puiseuxUniformizer}. The theorem \\texttt{notation\\_4\\_11} proves semialgebraicity of $\\bar F_{a,r}$, $F_{a,r}$, $\\bar{\\mdl F}_r$, $\\mdl F_r$, and $\\partial\\bar{\\mdl F}_r$, all five characterizations of $\\mdl F$, and $\\TCVF$-definability of $\\mdl F$, unconditionally. The final remark that $\\mdl F$ is in general not \\LT{}-definable is not formalized.",
+    "lean_status": "formalized",
+    "scope_note": "The variety $X$, function $f$, and point $z$ are encoded by a polynomial germ chart \\texttt{GermChart} centered at $z = 0$ in $\\A^N$, norm conditions are written with the squared Euclidean norm \\texttt{sqNorm}, and the fixed positive infinitesimal $t \\in \\MM^+$ is specialized to the uniformizer \\texttt{puiseuxUniformizer}. The theorem \\texttt{notation\\_4\\_11} proves semialgebraicity of $\\bar F_{a,r}$, $F_{a,r}$, $\\bar{\\mdl F}_r$, $\\mdl F_r$, and $\\partial\\bar{\\mdl F}_r$, all five characterizations of $\\mdl F$, and $\\TCVF$-definability of $\\mdl F$, unconditionally. The final remark is proved for the germ of $f(x,y) = x$ on the plane, where $\\mdl F = \\{t\\} \\times \\MM$: this set is not semialgebraic, and, by quantifier elimination (a named hypothesis), it is not \\LT{}-definable even with parameters.",
     "declarations": [
       {
         "name": "MotivicMilnor.Section4.Paper.notation_4_11",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 214
+        "line": 264
       },
       {
         "name": "MotivicMilnor.Section4.closedRealMilnorFiber",
@@ -2175,6 +2296,26 @@
         "name": "MotivicMilnor.Section4.infinitesimalMilnorFiber",
         "file": "section 4/MilnorSection4/TopologicalMilnor.lean",
         "line": 1353
+      },
+      {
+        "name": "MotivicMilnor.Section4.coordinateChart",
+        "file": "section 4/MilnorSection4/InfinitesimalFiber.lean",
+        "line": 28
+      },
+      {
+        "name": "MotivicMilnor.Section4.infinitesimalMilnorFiber_coordinateChart",
+        "file": "section 4/MilnorSection4/InfinitesimalFiber.lean",
+        "line": 59
+      },
+      {
+        "name": "MotivicMilnor.Section4.infinitesimalMilnorFiber_coordinateChart_not_isSemialgebraic",
+        "file": "section 4/MilnorSection4/InfinitesimalFiber.lean",
+        "line": 81
+      },
+      {
+        "name": "MotivicMilnor.Section4.infinitesimalMilnorFiber_coordinateChart_not_definable_rcfUniv",
+        "file": "section 4/MilnorSection4/InfinitesimalFiber.lean",
+        "line": 163
       }
     ]
   },
@@ -2203,7 +2344,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.proposition_4_12",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 274
+        "line": 344
       },
       {
         "name": "MotivicMilnor.Section4.proposition_4_12",
@@ -2241,7 +2382,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.lemma_4_13",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 297
+        "line": 367
       },
       {
         "name": "MotivicMilnor.Section4.lemma_4_13",
@@ -2279,7 +2420,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.lemma_4_14",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 317
+        "line": 387
       },
       {
         "name": "MotivicMilnor.Section4.lemma_4_14",
@@ -2323,7 +2464,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.theorem_4_15",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 338
+        "line": 408
       },
       {
         "name": "MotivicMilnor.Section4.theorem_4_15",
@@ -2372,7 +2513,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.lemma_4_16",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 380
+        "line": 450
       },
       {
         "name": "MotivicMilnor.Section4.lemma_4_16",
@@ -2408,7 +2549,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.remark_4_17",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 403
+        "line": 473
       },
       {
         "name": "MotivicMilnor.Section4.remark_4_17",
@@ -2455,7 +2596,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.corollary_4_18",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 439
+        "line": 509
       },
       {
         "name": "MotivicMilnor.Section4.corollary_4_18",
@@ -2495,7 +2636,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.example_4_19",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 509
+        "line": 579
       },
       {
         "name": "MotivicMilnor.Section4.example_4_19",
@@ -2538,7 +2679,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.proposition_4_20",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 670
+        "line": 740
       },
       {
         "name": "MotivicMilnor.Section4.proposition_4_20",
@@ -2581,7 +2722,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.example_4_21",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 837
+        "line": 907
       },
       {
         "name": "MotivicMilnor.Section4.example_4_21",
@@ -2626,7 +2767,7 @@
       {
         "name": "MotivicMilnor.Section4.Paper.lemma_4_22",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 922
+        "line": 992
       },
       {
         "name": "MotivicMilnor.Section4.lemma_4_22",
@@ -2678,12 +2819,12 @@
       {
         "name": "MotivicMilnor.Section4.Paper.theorem_4_23",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 952
+        "line": 1022
       },
       {
         "name": "MotivicMilnor.Section4.Paper.theorem_4_23_hl_comparison",
         "file": "section 4/MilnorSection4/PaperStatements42.lean",
-        "line": 1010
+        "line": 1080
       },
       {
         "name": "MotivicMilnor.Section4.theorem_4_23",

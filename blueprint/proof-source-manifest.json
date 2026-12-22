@@ -1,7 +1,7 @@
 {
   "proof_revision": "277f73e583e986428aa826b0616c3a9a4b6b4dfcab8eb05ae6d26086e77dfbb2",
   "sha256": {
-    "paper/motivic-milnor-fiber.tex": "6883c6b2dbab37cd656c4f929c3e18e7a938e8400778a3015f87135422eca7c7",
+    "paper/motivic-milnor-fiber.tex": "aa325fe200d6493920ecb5ca22f0c5da18512337caeb5fd9ba6fa2b77709fdaf",
     "section 2/lakefile.toml": "595120936ef3e0a85850ee8b32e5fe5b622c357b3b017bc6ae72ab68a95e5173",
     "section 2/lake-manifest.json": "0dfbdc2d6227fd531f72939f098a122feb4079198a327400f9d7eb2d72be213e",
     "section 2/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",

@@ -7,8 +7,7 @@ import MilnorSection3.Zeta.MilnorClassComparison
 
 The real Puiseux trace of the Milnor fiber computes the unlocalized positive motivic
 Milnor class. Geometric retraction changes the volume by the inverse affine-line
-class to the power of the germ dimension. A named Bittner duality hypothesis then
-identifies the geometric volume times the affine line with the dual Milnor class.
+class to the power of the germ dimension.
 -/
 
 set_option autoImplicit false
@@ -136,65 +135,15 @@ theorem remark_3_21_geometricVolume_ofGerm (g : SmoothGerm) {C : GermChart}
         (VolReal (RealMilnorFiber.ordinaryClass C hP.etaleAtOrigin)) * krVarAffineInv ^ g.dim := by
   simpa only [hP.dim_eq] using remark_3_21_geometricVolume C hP.etaleAtOrigin
 
-/-- Named Bittner duality hypothesis for Remark 3.21, sourced to Bittner's
-*The universal Euler characteristic for varieties of characteristic zero*, Compos. Math. 140
-(2004), and to [B2] in the paper for the Milnor-class identity. It assumes the duality on the
-localized real-point quotient `K RVar`, including the passage to real points from the variety
-duality. The normalization uses pure-dimensional compact nonsingular real algebraic sets, as in
-Remark 3.11. The Milnor-class identity uses an étale chart certified for a smooth germ. -/
-structure BittnerDualityHypothesis : Prop where
-  /-- The involution, its compact nonsingular normalization, and its action on `𝒮¹`. -/
-  existsDual : ∃ D : KRVarAffineLoc ≃+* KRVarAffineLoc,
-    Function.Involutive D ∧
-    (∀ (n d : ℕ) (V : Set (Fin n → ℝ)), VirtualPoincare.IsCompactNonsingularAlgebraicSet V →
-      VirtualPoincare.dim V = d →
-        D (algebraMap KRVar KRVarAffineLoc (VirtualPoincare.algebraicSetClass V)) =
-          algebraMap KRVar KRVarAffineLoc (VirtualPoincare.algebraicSetClass V) * krVarAffineInv ^ d) ∧
-    (∀ (g : SmoothGerm) {C : GermChart} (hP : PresentsGerm g C),
-      D (algebraMap KRVar KRVarAffineLoc (positiveMotivicMilnorClass C hP.etaleAtOrigin)) =
-        algebraMap KRVar KRVarAffineLoc (positiveMotivicMilnorClass C hP.etaleAtOrigin) *
-          (↑(RealMilnorFiber.affineUnit ^ (1 - (g.dim : ℤ))) : KRVarAffineLoc))
-
-/-- Remark 3.21 uses the Bittner dual on `K RVar[[𝔸]⁻¹]`. Lean obtains it as a ring
-automorphism from the named Bittner duality hypothesis. -/
-def bittnerDual (h : BittnerDualityHypothesis) : KRVarAffineLoc ≃+* KRVarAffineLoc :=
-  Classical.choose h.existsDual
-
-/-- Remark 3.21 uses Bittner duality as an involution of the localized real variety ring. -/
-theorem bittnerDual_involutive (h : BittnerDualityHypothesis) :
-    Function.Involutive (bittnerDual h) :=
-  (Classical.choose_spec h.existsDual).1
-
-/-- The Bittner duality used in Remark 3.21 sends the class of a compact nonsingular
-real algebraic set to its class times `[𝔸]^{-dim V}`. Lean uses the pure-dimensional
-affine normalization of Remark 3.11 and states the equality in the localized ring. -/
-theorem bittnerDual_compactNonsingular (h : BittnerDualityHypothesis) {n d : ℕ}
-    (V : Set (Fin n → ℝ)) (hV : VirtualPoincare.IsCompactNonsingularAlgebraicSet V)
-    (hd : VirtualPoincare.dim V = d) :
-    bittnerDual h (algebraMap KRVar KRVarAffineLoc (VirtualPoincare.algebraicSetClass V)) =
-      algebraMap KRVar KRVarAffineLoc (VirtualPoincare.algebraicSetClass V) * krVarAffineInv ^ d :=
-  (Classical.choose_spec h.existsDual).2.1 n d V hV hd
-
-/-- Remark 3.21 gives the Bittner dual of `𝒮¹` as `𝒮¹ [𝔸]^{1-d}` for a germ of dimension
-`d`. This is the Milnor-class identity of the named duality hypothesis, with `𝒮¹`
-represented in a certified étale chart and mapped to the localized ring. -/
-theorem bittnerDual_positiveMotivicMilnorClass (h : BittnerDualityHypothesis) (g : SmoothGerm)
-    {C : GermChart} (hP : PresentsGerm g C) :
-    bittnerDual h (algebraMap KRVar KRVarAffineLoc (positiveMotivicMilnorClass C hP.etaleAtOrigin)) =
-      algebraMap KRVar KRVarAffineLoc (positiveMotivicMilnorClass C hP.etaleAtOrigin) *
-        (↑(RealMilnorFiber.affineUnit ^ (1 - (g.dim : ℤ))) : KRVarAffineLoc) :=
-  (Classical.choose_spec h.existsDual).2.2 g hP
-
-/-- Remark 3.21 identifies `Vol^ℝ_g([𝒳]) [𝔸]` with the Bittner dual of `𝒮¹`.
-The fiber and `𝒮¹` are formed using a certified chart of the germ, and the class `𝒮¹`
-is mapped to the localized coefficient ring before applying duality. -/
-theorem remark_3_21 (h : BittnerDualityHypothesis) (g : SmoothGerm) {C : GermChart}
-    (hP : PresentsGerm g C) :
+/-- Remark 3.21 for the class `𝒮¹`: the geometric volume of the Milnor fiber times `[𝔸]` is
+`𝒮¹ [𝔸]^{1-d}`, for a smooth germ of dimension `d` presented by a certified chart. The class `𝒮¹`
+is mapped into the affine-line localization. -/
+theorem remark_3_21 (g : SmoothGerm) {C : GermChart} (hP : PresentsGerm g C) :
     VolRealG (RealMilnorFiber.ordinaryClass C hP.etaleAtOrigin) *
         algebraMap KRVar KRVarAffineLoc krVarAffineClass =
-      bittnerDual h (algebraMap KRVar KRVarAffineLoc
-        (positiveMotivicMilnorClass C hP.etaleAtOrigin)) := by
+      algebraMap KRVar KRVarAffineLoc (positiveMotivicMilnorClass C hP.etaleAtOrigin) *
+        (↑(RealMilnorFiber.affineUnit ^ (1 - (g.dim : ℤ))) : KRVarAffineLoc) := by
   rw [remark_3_21_geometricVolume_ofGerm g hP, RealMilnorFiber.boundedVolume_eq_positiveClass,
-    bittnerDual_positiveMotivicMilnorClass h g hP, RealMilnorFiber.affineUnit_pow_one_sub, mul_assoc]
+    RealMilnorFiber.affineUnit_pow_one_sub, mul_assoc]
 
 end MotivicMilnor.Section3

@@ -9,11 +9,15 @@ project.
 
 ## Paper
 
-The formalization follows a revised version of Sections 1–4 in which errors and gaps of the arXiv
-version are corrected and cross-sections are replaced by finite Kummer coordinates, as in the
-formalized Forey–Yin papers. Its numbering agrees with the arXiv version, except that the statements
-3.7–3.9 are deleted (their numbers are kept) and a new Lemma 3.27A is added. The revised text
-is not yet in this repository.
+The formalization follows a revised version of Sections 1–4, which is in [`paper/`](paper)
+([PDF](paper/motivic-milnor-fiber.pdf), [LaTeX source](paper/motivic-milnor-fiber.tex)). In it
+errors and gaps of the arXiv version are corrected, and cross-sections are replaced by finite Kummer
+coordinates, as in the formalized Forey–Yin papers. Its numbering agrees with the arXiv version,
+except that the statements 3.7–3.9 are deleted (their numbers are kept) and a new Lemma 3.27A is
+added.
+
+The [`blueprint/`](blueprint) lists every numbered statement of Sections 2–4 with an outline of its
+proof, its dependencies, its Lean declarations and its status.
 
 ## Layout
 
@@ -71,14 +75,16 @@ of each package, in the namespaces `MotivicMilnor.Section2.Paper` to `MotivicMil
 - **Section 2** takes no hypothesis from the literature. Remark 2.10 needs the homomorphism Θ of
   Section 3 and is proved in the `section 3` package.
 - **Section 3** takes some results as named hypotheses, collected in the structure
-  `Section3Literature` with a source for each. One of them is Theorem 3.23 of the paper (the virtual
-  Poincaré polynomial over every real closed field), whose proof follows McCrory and Parusiński and
-  is not formalized here. The others include their theorem over R and Tarski's quantifier
+  `Section3Literature` with a source for each. One of them is Theorem 3.23 of the paper itself (the
+  virtual Poincaré polynomial over every real closed field), whose proof adapts that of McCrory and
+  Parusiński and is not formalized here. The others include their theorem over R and Tarski's quantifier
   elimination for real closed fields.
 - **Section 4** takes the structure `Section4Literature`, which contains that of Section 3, the named
-  inputs of generalized-Euler, three results of van den Dries on semialgebraic sets, and one result
-  of Milnor, used only in Theorem 4.23.
+  inputs of generalized-Euler, three results of van den Dries on semialgebraic sets, and one
+  consequence of Milnor's work and Poincaré duality, used only in Theorem 4.23: the boundary of the
+  complex topological Milnor fiber has Euler characteristic 0.
 
 ## Licence
 
-The Lean code and the scripts in this repository are licensed under the [Apache License 2.0](LICENSE).
+Everything in this repository, including the paper and the blueprint, is licensed under the
+[Apache License 2.0](LICENSE).

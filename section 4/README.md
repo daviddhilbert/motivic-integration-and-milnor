@@ -43,7 +43,9 @@ and the paper statements take the structure as a single argument `L`. The fields
   is its topological one: M. Coste, *Real algebraic sets*, §1.8). Used in Theorem 4.23 only.
 
 Apart from these fields, the theorems take as hypotheses only the data of the statements they
-formalize. The structure holds only published results and contains no step of a proof of the paper.
+formalize. The fields are published results, with two exceptions. Theorem 3.23 of the paper itself is
+assumed, inside `section3`. And `complexMilnorBoundary` is a consequence of published results in the
+form in which the proof of Theorem 4.23 uses it, for the germ charts of this package.
 
 ## Coverage
 

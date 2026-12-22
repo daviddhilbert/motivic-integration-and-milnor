@@ -33,8 +33,8 @@ existing declarations in `MilnorSection3`.
   `positiveZeta`, `theorem_3_19`, `theorem_3_19_quotient`, `theorem_3_19_vf`). The statements below
   present the paper's specializations with `Θ` and `Ξ ∘ Θ` (`Theorem319Theta.lean`,
   `Proposition316.lean`, `ChartIndependence.lean`).
-* Literature results (Bittner duality in Remark 3.21; McCrory–Parusiński and the mod-two singular
-  homology of the circle in Example 3.22) are supplied through the single structure
+* Literature results (McCrory–Parusiński and the mod-two singular homology of the circle in
+  Example 3.22) are supplied through the single structure
   `Section3Literature` (`Literature.lean`).
 * In Remark 3.17, Fichou's `μ_2`-equivariant motivic zeta function `Z^G(T)` and its limit at
   infinity are external constructions mentioned in passing and are not formalized.
@@ -95,10 +95,9 @@ existing declarations in `MilnorSection3`.
   (`MilnorSection3/Zeta/RealTheorem319.lean`), `positiveZetaVFTheta`, `RealZetaDaggerRing`,
   `localizedXiDaggerFinite` (`MilnorSection3/Zeta/Theorem319Theta.lean`), `realMotivicVolume`,
   `positiveMotivicMilnorClass` (`MilnorSection3/Zeta/MilnorClassComparison.lean`).
-* **Remarks 3.20–3.21 (real nonarchimedean Milnor fiber and Bittner duality)**:
+* **Remarks 3.20–3.21 (real nonarchimedean Milnor fiber and its geometric volume)**:
   `RealMilnorFiber.ordinaryObject`, `RealMilnorFiber.ordinaryClass`, `RealMilnorFiber.affineUnit`,
-  `realMilnorVFObject`, `BittnerDualityHypothesis`, `bittnerDual`
-  (`MilnorSection3/Milnor/RealMilnorFiber.lean`).
+  `realMilnorVFObject` (`MilnorSection3/Milnor/RealMilnorFiber.lean`).
 * **Example 3.22 (curves, classes, partition, integrals, volumes, and virtual Poincaré polynomial
   values)**: `unitCircle`, `twoPointSet`, `gmVariety`, `unitCircleClass`, `affineLineClass`,
   `gmClass`, `twoPointClass`, `RealCircleHomologyHypothesis`
@@ -1035,23 +1034,18 @@ theorem remark_3_20 :
   ⟨fun C hC => ⟨realMilnorVFObject_carrier C hC, MotivicMilnor.Section3.remark_3_20 C hC⟩,
    realPuiseuxIsRealClosed⟩
 
-/-! ### Remark 3.21 (geometric volume `Vol^ℝ_g([𝒳])` and Bittner duality) -/
+/-! ### Remark 3.21 (geometric volume `Vol^ℝ_g([𝒳])`) -/
 
-/-- **Remark 3.21 (geometric volume `Vol^ℝ_g([𝒳])` and Bittner duality, under
-`Section3Literature`)**:
+/-- **Remark 3.21 (geometric volume `Vol^ℝ_g([𝒳])`)**:
 
 1. Replacing `𝔼_b` by `𝔼_g` scales the real motivic volume of the nonarchimedean Milnor fiber by
    `[𝔸]^{-d}`: `Vol^ℝ_g([𝒳]) = Vol^ℝ([𝒳]) [𝔸]^{-d}` in `K RVar[[𝔸]^{-1}]` (for a chart of
    dimension `C.dim` and for a smooth germ `g` of dimension `g.dim`).
-2. Using Bittner duality from `L : Section3Literature` (`L.bittnerDuality`), there is a ring
-   involution `𝒟 = bittnerDual L.bittnerDuality` on `K RVar[[𝔸]^{-1}]` sending every compact
-   nonsingular real algebraic set `V` of dimension `d` to `[V] [𝔸]^{-d}` and sending `𝒮^1` to
-   `𝒮^1 [𝔸]^{1-d}`, whence `Vol^ℝ_g([𝒳]) [𝔸] = 𝒟(𝒮^1)`.
+2. Consequently `Vol^ℝ_g([𝒳]) [𝔸] = 𝒮^1 [𝔸]^{1-d}` for a smooth germ of dimension `d`.
 
 Lean form: the localization used in `VolRealG` is `KRVarAffineLoc = Localization.Away krVarAffineClass`
-(where `krVarAffineClass = Xi dihedralAffineClass = realAffineClass`), and Bittner duality is
-supplied through `L.bittnerDuality`. -/
-theorem remark_3_21 (L : Section3Literature) :
+(where `krVarAffineClass = Xi dihedralAffineClass = realAffineClass`). No literature input is used. -/
+theorem remark_3_21 :
     ((∀ (C : GermChart) (hC : C.EtaleAtOrigin),
         VolRealG (RealMilnorFiber.ordinaryClass C hC) =
           algebraMap KRVar KRVarAffineLoc (VolReal (RealMilnorFiber.ordinaryClass C hC)) *
@@ -1061,31 +1055,14 @@ theorem remark_3_21 (L : Section3Literature) :
           algebraMap KRVar KRVarAffineLoc
             (VolReal (RealMilnorFiber.ordinaryClass C hP.etaleAtOrigin)) *
             krVarAffineInv ^ g.dim)) ∧
-    (Function.Involutive (bittnerDual L.bittnerDuality) ∧
-      (∀ {n d : ℕ} (V : Set (Fin n → ℝ)),
-        VirtualPoincare.IsCompactNonsingularAlgebraicSet V →
-        VirtualPoincare.dim V = d →
-        bittnerDual L.bittnerDuality
-            (algebraMap KRVar KRVarAffineLoc (VirtualPoincare.algebraicSetClass V)) =
-          algebraMap KRVar KRVarAffineLoc (VirtualPoincare.algebraicSetClass V) *
-            krVarAffineInv ^ d) ∧
-      (∀ (g : SmoothGerm) {C : GermChart} (hP : PresentsGerm g C),
-        bittnerDual L.bittnerDuality
-            (algebraMap KRVar KRVarAffineLoc (positiveMotivicMilnorClass C hP.etaleAtOrigin)) =
-          algebraMap KRVar KRVarAffineLoc (positiveMotivicMilnorClass C hP.etaleAtOrigin) *
-            (↑(RealMilnorFiber.affineUnit ^ (1 - (g.dim : ℤ))) : KRVarAffineLoc)) ∧
-      (∀ (g : SmoothGerm) {C : GermChart} (hP : PresentsGerm g C),
-        VolRealG (RealMilnorFiber.ordinaryClass C hP.etaleAtOrigin) *
-            algebraMap KRVar KRVarAffineLoc krVarAffineClass =
-          bittnerDual L.bittnerDuality
-            (algebraMap KRVar KRVarAffineLoc
-              (positiveMotivicMilnorClass C hP.etaleAtOrigin)))) :=
+    (∀ (g : SmoothGerm) {C : GermChart} (hP : PresentsGerm g C),
+      VolRealG (RealMilnorFiber.ordinaryClass C hP.etaleAtOrigin) *
+          algebraMap KRVar KRVarAffineLoc krVarAffineClass =
+        algebraMap KRVar KRVarAffineLoc (positiveMotivicMilnorClass C hP.etaleAtOrigin) *
+          (↑(RealMilnorFiber.affineUnit ^ (1 - (g.dim : ℤ))) : KRVarAffineLoc)) :=
   ⟨⟨remark_3_21_geometricVolume,
     fun g {_} hP => remark_3_21_geometricVolume_ofGerm g hP⟩,
-   ⟨bittnerDual_involutive L.bittnerDuality,
-    fun V hV hd => bittnerDual_compactNonsingular L.bittnerDuality V hV hd,
-    fun g {_} hP => bittnerDual_positiveMotivicMilnorClass L.bittnerDuality g hP,
-    fun g {_} hP => MotivicMilnor.Section3.remark_3_21 L.bittnerDuality g hP⟩⟩
+   fun g {_} hP => MotivicMilnor.Section3.remark_3_21 g hP⟩
 
 /-! ### Example 3.22 (virtual Poincaré polynomial of the real Milnor fibre class) -/
 

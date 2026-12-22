@@ -13,8 +13,9 @@ its own (a structure of type `Prop`) in the file where it is first used. This fi
 them in one structure, `Section3Literature`, records the source of each field, and derives from
 it the consequences that are used in several places.
 
-The structure holds only published results and standard facts of real algebraic geometry and
-algebraic topology. It contains no step of a proof of the paper.
+All fields but one are published results and standard facts of real algebraic geometry and
+algebraic topology. The exception is `theorem323`: it is Theorem 3.23 of the paper itself, which is
+assumed here and not proved.
 
 Two inputs that earlier files take on their own are derived here from the quantifier elimination
 field: Tarski–Seidenberg (projections of semialgebraic sets are semialgebraic) and the transfer
@@ -43,8 +44,8 @@ namespace MotivicMilnor.Section3
   A. Parusiński, *Virtual Betti numbers of real algebraic varieties*, C. R. Math. Acad. Sci. Paris
   336 (2003)).
 * `theorem323`: the virtual Poincaré polynomial over an arbitrary real closed field, with
-  semialgebraic homology in place of singular homology (Theorem 3.23 of the paper, whose proof is
-  that of McCrory–Parusiński with the semialgebraic Poincaré duality of H. Delfs and M. Knebusch,
+  semialgebraic homology in place of singular homology (Theorem 3.23 of the paper, assumed; its proof
+  adapts that of McCrory–Parusiński, with the semialgebraic Poincaré duality of H. Delfs and M. Knebusch,
   *On the homology of algebraic varieties over real closed fields*, J. Reine Angew. Math. 335
   (1982)).
 * `singularComparison`: over `ℝ`, semialgebraic homology of a closed bounded semialgebraic set
@@ -62,9 +63,6 @@ namespace MotivicMilnor.Section3
   resolution of singularities (H. Hironaka, Ann. of Math. 79 (1964)), the second through the
   presentation of F. Bittner, *The universal Euler characteristic for varieties of characteristic
   zero*, Compos. Math. 140 (2004). They are used in Remark 3.24 and Corollary 3.27.
-* `bittnerDuality`: the duality involution on the localized Grothendieck ring of real varieties,
-  with its values on compact nonsingular classes and on the real motivic Milnor fiber (Bittner,
-  op. cit.; used in Remark 3.21).
 * `circleSingular`, `circleSemialgebraic`: the mod-two homology of the circle, singular over `ℝ`
   and semialgebraic over every real closed field (Bochnak–Coste–Roy, §11.7; Delfs–Knebusch, op.
   cit.). They give the values of the virtual Poincaré polynomial in Examples 3.22 and 3.28. -/
@@ -92,8 +90,6 @@ structure Section3Literature : Prop where
     [IsRealClosed R] [TopologicalSpace R] [OrderTopology R], ClosedBoundedNonsingularGeneration R
   /-- Real points of smooth projective varieties generate, over `ℝ`. -/
   smoothProjectiveGeneration : SmoothProjectiveRealPointGeneration
-  /-- Bittner's duality on the localized Grothendieck ring of real varieties. -/
-  bittnerDuality : BittnerDualityHypothesis
   /-- Singular homology of the circle mod two. -/
   circleSingular : RealCircleHomologyHypothesis
   /-- Semialgebraic homology of the circle mod two, over every real closed field. -/

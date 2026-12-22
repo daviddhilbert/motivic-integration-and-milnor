@@ -1,0 +1,20 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\ifdefined\XeTeXversion\else
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{mathtools,amssymb,amsthm,mathrsfs}
+\usepackage[hidelinks]{hyperref}
+\input{common}
+% In print, list the Lean declarations of each node under its heading.
+\newcommand{\lean}{\begingroup\catcode`\_=12\relax\printlean}
+\newcommand{\printlean}[1]{\raggedright\textit{Lean declarations}\par\texttt{#1}\par\endgroup}
+\newcommand{\leanok}{}
+\newcommand{\uses}[1]{}
+\allowdisplaybreaks
+
+\begin{document}
+\maketitle
+\tableofcontents
+\input{content}
+\end{document}

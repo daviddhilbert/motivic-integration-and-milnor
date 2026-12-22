@@ -1,0 +1,16 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage[thms=definition+lemma+proposition+theorem+corollary+remark+notation+example]{blueprint}
+\usepackage{source_links}
+\usepackage{dependency_graph}
+\input{common}
+\github{https://github.com/daviddhilbert/motivic-integration-and-milnor}
+\begin{document}
+\maketitle
+\noindent\href{dependency-graph.svg}{\textbf{Open the theorem dependency graph}}\par
+The graph shows dependencies among the numbered items of the paper. Each node links to its
+statement, where the available Lean declarations are linked to their source lines.
+\tableofcontents
+\input{content}
+\end{document}

@@ -1,0 +1,1880 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[12pt]{amsart}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-9> cmbx8 <9-11> cmbx10 <11-> cmbx12}{}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-6.5> cmr6 <6.5-7.5> cmr7 <7.5-9> cmr8 <9-11> cmr10 <11-> cmr12}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<-6.5> cmmi6 <6.5-7.5> cmmi7 <7.5-9> cmmi8 <9-11> cmmi10 <11-> cmmi12}{}
+\DeclareFontShape{OML}{cmm}{b}{it}{<-9> cmmib8 <9-> cmmib10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-7> cmsy6 <7-9> cmsy8 <9-> cmsy10}{}
+\DeclareFontShape{OMS}{cmsy}{b}{n}{<-7> cmsy6 <7-9> cmsy8 <9-> cmsy10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-9> cmex8 <9-> cmex10}{}
+\DeclareFontFamily{U}{msb}{}\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127 }\DeclareFontShape{U}{rsfs}{m}{n}{<-> rsfs10}{}
+\DeclareFontFamily{U}{euf}{}\DeclareFontShape{U}{euf}{m}{n}{<-8> eufm7 <8-> eufm10}{}
+\usepackage{amsthm,amssymb}
+\usepackage{mathtools, etoolbox}
+\newcommand\hmmax{0}
+\newcommand\bmmax{0}
+\usepackage{dsfont}
+\usepackage{mathrsfs} %
+\usepackage[all,cmtip]{xy}
+\usepackage{patchcmd}
+\input{diagxy}
+\usepackage{hyperref}
+\usepackage{bm}
+\makeatletter\let\RC@itemize\itemize\renewcommand{\itemize}[1][]{\RC@itemize}\let\RC@enumerate\enumerate\renewcommand{\enumerate}[1][]{\RC@enumerate}\makeatother
+\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage[top=2.3cm, bottom=2.3cm, left=2cm, right=2cm]{geometry}
+\usepackage{tikz}
+\allowdisplaybreaks
+
+
+\newcommand{\memph}[1]{{\color{magenta}\emph{#1}}}
+
+\makeatletter
+\patchcommand\@starttoc{\begin{quote}}{\end{quote}}
+\def\@tocline#1#2#3#4#5#6#7{\relax
+  \ifnum #1>\c@tocdepth %
+  \else
+    \par \addpenalty\@secpenalty\addvspace{#2}%
+    \begingroup \hyphenpenalty\@M
+    \@ifempty{#4}{%
+      \@tempdima\csname r@tocindent\number#1\endcsname\relax
+    }{%
+      \@tempdima#4\relax
+    }%
+    \parindent\z@ \leftskip#3\relax \advance\leftskip\@tempdima\relax
+    \rightskip\@pnumwidth plus4em \parfillskip-\@pnumwidth
+    #5\leavevmode\hskip-\@tempdima
+      \ifcase #1
+       \or\or \hskip 1em \or \hskip 2em \else \hskip 3em \fi%
+      #6\nobreak\relax
+    \dotfill\hbox to\@pnumwidth{\@tocpagenum{#7}}\par
+    \nobreak
+    \endgroup
+  \fi}
+\makeatother
+
+\newcommand{\quotnum}[1]{ \vspace{.1in} \refstepcounter{equation}%
+\noindent (\thesection.\arabic{equation}) \hspace{.6cm} \pbox{0.85\textwidth}{#1} \vspace{.1in}}
+
+ \theoremstyle{plain}
+ \newtheorem{thm}{Theorem}[section]
+ \newtheorem{cor}[thm]{Corollary}
+ \newtheorem{lem}[thm]{Lemma}
+ \newtheorem{fact}[thm]{Fact}
+ \newtheorem{prop}[thm]{Proposition}
+ \newtheorem{cla}[thm]{Claim}
+ \newtheorem{conj}[thm]{Conjecture}
+\theoremstyle{definition}
+ \newtheorem{defn}[thm]{Definition}
+ \newtheorem{test}[thm]{Test}
+ \newtheorem{hyp}[thm]{Hypothesis}
+ \newtheorem{crit}[thm]{Criterion}
+ \newtheorem{axio}[thm]{Axiom}
+\theoremstyle{remark}
+ \newtheorem{rem}[thm]{Remark}
+ \newtheorem{ques}[thm]{Question}
+ \newtheorem{quess}[thm]{Questions}
+ \newtheorem{ter}[thm]{Terminology}
+ \newtheorem{nota}[thm]{Notation}
+ \newtheorem{conv}[thm]{Convention}
+ \newtheorem{exam}[thm]{Example}
+
+ \numberwithin{equation}{section}
+ \renewcommand{\theequation}{\thesection.\arabic{equation}}
+
+\newtheorem*{incla}{Claim}
+\newtheorem*{sta}{\textbf{\textup{Claim}} $(\star)$}
+
+\theoremstyle{plain}
+\newtheorem*{theo}{Main Theorem}
+
+\DeclareMathOperator{\VF}{VF}
+\DeclareMathOperator{\ACVF}{ACVF}
+\DeclareMathOperator{\RV}{RV}
+\DeclareMathOperator{\DC}{DC}
+\DeclareMathOperator{\MM}{\mdl M}
+\DeclareMathOperator{\LL}{\mathcal{L}}
+\DeclareMathOperator{\OO}{\mdl O}
+\DeclareMathOperator{\II}{\mathcal{I}}
+\DeclareMathOperator{\CC}{\mathcal{C}}
+\DeclareMathOperator{\UU}{\mathfrak{U}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\otp}{otp}
+ \DeclareMathOperator{\ann}{Ann}
+ \DeclareMathOperator{\ran}{ran}
+ \DeclareMathOperator{\dom}{dom}
+ \DeclareMathOperator{\cod}{cod}
+ \DeclareMathOperator{\id}{id}
+ \DeclareMathOperator{\ad}{AD}
+ \DeclareMathOperator{\ed}{ED}
+ \DeclareMathOperator{\cd}{CD}
+ \DeclareMathOperator{\Th}{Th}
+ \DeclareMathOperator{\tp}{tp}
+ \DeclareMathOperator{\Hom}{Hom}
+ \DeclareMathOperator{\im}{im}
+ \DeclareMathOperator{\lh}{lh}
+ \DeclareMathOperator{\lcm}{lcm}
+ \DeclareMathOperator{\spec}{Spec}
+ \DeclareMathOperator{\ck}{coker}
+ \DeclareMathOperator{\aut}{Aut}
+ \DeclareMathOperator{\ext}{Ext}
+ \DeclareMathOperator{\maxlim}{max\,lim}
+ \DeclareMathOperator{\td}{tr\,deg}
+ \DeclareMathOperator{\tc}{tr\,cl}
+ \DeclareMathOperator{\ord}{Ord}
+ \DeclareMathOperator{\cha}{char}
+ \DeclareMathOperator{\ac}{\overline{ac}}
+ \DeclareMathOperator{\supp}{supp}
+ \DeclareMathOperator{\Graph}{Graph}
+ \DeclareMathOperator{\quot}{Quot}
+ \DeclareMathOperator{\acl}{acl}
+ \DeclareMathOperator{\dcl}{dcl}
+ \DeclareMathOperator{\pr}{pr}
+ \DeclareMathOperator{\alg}{ac}
+ \DeclareMathOperator{\avg}{avg}
+ \DeclareMathOperator{\tr}{tr}
+ \DeclareMathOperator{\mgl}{GL}
+\DeclareMathOperator{\msl}{SL}
+\DeclareMathOperator{\jcb}{Jcb}
+\DeclareMathOperator{\K}{\mathds{k}}
+\DeclareMathOperator{\dvn}{div}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\res}{res}  %
+
+\def\Xint#1{\mathchoice
+{\XXint\displaystyle\textstyle{#1}}%
+{\XXint\textstyle\scriptstyle{#1}}%
+{\XXint\scriptstyle\scriptscriptstyle{#1}}%
+{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$}
+\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+\def\ddashint{\Xint=}
+\def\dashint{\Xint-}
+
+
+\newcommand{\Z}{\mathds{Z}}
+\newcommand{\A}{\mathds{A}}
+\newcommand{\C}{\mathds{C}}
+\newcommand{\D}{\mathds{D}}
+\newcommand{\F}{\mathds{F}}
+\newcommand{\G}{\mathds{G}}
+\newcommand{\I}{\mathds{I}}
+\newcommand{\KK}{\mathds{K}}
+\newcommand{\Q}{\mathds{Q}}
+\newcommand{\N}{\mathds{N}}
+\newcommand{\M}{\mathds{M}}
+\newcommand{\R}{\mathds{R}}
+\newcommand{\dS}{\mathds{S}}
+\newcommand{\dO}{\mathds{O}}
+\newcommand{\PP}{\mathds{P}}
+\newcommand{\p}{$p$\nobreakdash}
+\newcommand{\omin}{$o$\nobreakdash}
+\newcommand{\bmin}{$b$\nobreakdash}
+\newcommand{\cmin}{$C$\nobreakdash}
+\newcommand{\vmin}{$V$\nobreakdash}
+\newcommand{\T}{$T$\nobreakdash}
+\newcommand{\NN}{$N$\nobreakdash}
+\newcommand{\aldash}{$\alpha$\nobreakdash}
+\newcommand{\bedash}{$\beta$\nobreakdash}
+\newcommand{\omdash}{$\omega$\nobreakdash}
+\newcommand{\gadash}{$\gamma$\nobreakdash}
+\newcommand{\lexp}[2]{{\vphantom{#2}}^{#1}{#2}}
+\newcommand{\dand}{\quad \text{and} \quad}
+\newcommand{\tand}{~\text{and}~}
+
+
+\newcommand{\gP}{\mathfrak{P}}
+\newcommand{\gR}{\mathfrak{R}}
+\newcommand{\gA}{\mathfrak{A}}
+\newcommand{\gB}{\mathfrak{B}}
+\newcommand{\gC}{\mathfrak{C}}
+\newcommand{\gD}{\mathfrak{D}}
+\newcommand{\gE}{\mathfrak{E}}
+\newcommand{\gF}{\mathfrak{F}}
+\newcommand{\gG}{\mathfrak{G}}
+\newcommand{\gH}{\mathfrak{H}}
+\newcommand{\gI}{\mathfrak{I}}
+\newcommand{\gJ}{\mathfrak{J}}
+\newcommand{\gM}{\mathfrak{M}}
+\newcommand{\gN}{\mathfrak{N}}
+\newcommand{\gO}{\mathfrak{O}}
+\newcommand{\gZ}{\mathfrak{Z}}
+\newcommand{\ga}{\mathfrak{a}}
+\newcommand{\gb}{\mathfrak{b}}
+\newcommand{\gc}{\mathfrak{c}}
+\newcommand{\gd}{\mathfrak{d}}
+\newcommand{\gee}{\mathfrak{e}}
+\newcommand{\gf}{\mathfrak{f}}
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\gh}{\mathfrak{h}}
+\newcommand{\gi}{\mathfrak{i}}
+\newcommand{\gj}{\mathfrak{j}}
+\newcommand{\gk}{\mathfrak{k}}
+\newcommand{\gl}{\mathfrak{l}}
+\newcommand{\gm}{\mathfrak{m}}
+\newcommand{\gn}{\mathfrak{n}}
+\newcommand{\go}{\mathfrak{o}}
+\newcommand{\gp}{\mathfrak{p}}
+\newcommand{\gq}{\mathfrak{q}}
+\newcommand{\gr}{\mathfrak{r}}
+\newcommand{\gs}{\mathfrak{s}}
+\newcommand{\gt}{\mathfrak{t}}
+\newcommand{\gu}{\mathfrak{u}}
+\newcommand{\gv}{\mathfrak{v}}
+\newcommand{\gw}{\mathfrak{w}}
+\newcommand{\gx}{\mathfrak{x}}
+\newcommand{\gy}{\mathfrak{y}}
+\newcommand{\gz}{\mathfrak{z}}
+
+\newcommand{\0}{\emptyset}
+
+
+\DeclareMathAlphabet{\mathpzc}{OT1}{pzc}{m}{it}
+
+\newcommand{\disa}{\mathpzc a}
+\newcommand{\disb}{\mathpzc b}
+\newcommand{\disc}{\mathpzc c}
+\newcommand{\disd}{\mathpzc d}
+\newcommand{\dise}{\mathpzc e}
+\newcommand{\dish}{\mathpzc h}
+\newcommand{\diso}{\mathpzc o}
+\newcommand{\disr}{\mathpzc r}
+\newcommand{\diss}{\mathpzc s}
+\newcommand{\pM}{\mathpzc M}
+\newcommand{\pF}{\mathpzc F}
+\newcommand{\pL}{\mathpzc L}
+
+\newcommand{\dbra}[1]{%
+  \,[\mkern-6.8mu[\, #1 \,]\mkern-6.8mu]}
+\newcommand{\dpar}[1]{%
+   (\mkern-4mu (#1 )\mkern-4mu )}
+
+\providecommand\given{}
+\newcommand\SetSymbol[1][]{%
+\nonscript \: #1 \vert
+\allowbreak
+\nonscript\:
+\mathopen{}}
+\DeclarePairedDelimiterX\set[1]\{\}{%
+\renewcommand\given{\SetSymbol[\delimsize]}
+#1
+}
+
+ \DeclarePairedDelimiter\abs{\lvert}{\rvert}
+ \newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\seq}[1]{\left<#1\right>}
+ \DeclarePairedDelimiterX\norm[1]\lVert\rVert{\ifblank{#1}{\:\cdot\:}{#1}}
+ \newcommand{\wt}[1]{\widetilde{#1}}
+ \newcommand{\wh}[1]{\widehat{#1}}
+ \newcommand{\usub}[2]{#1_{\textup{#2}}}
+ \newcommand{\dhat}[1]{\Hat{\Hat{#1}}}
+ \newcommand{\btd}{\bigtriangledown}
+ \newcommand{\btu}{\bigtriangleup}
+ \newcommand{\lan}[3]{\mathcal{L}_{#1 \textup{#2} #3}}
+ \newcommand{\psp}[3]{\prescript{#1}{#2}{#3}}
+
+\newcommand{\mdl}[1]{\mathcal{#1}}  %
+\newcommand{\bo}[1]{\mathbf{#1}}    %
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\comp}{\thicksim}
+
+
+\newcommand{\limplies}{\rightarrow}
+\newcommand{\lfollows}{\rightarrow}
+\newcommand{\liff}{\leftrightarrow}
+\newcommand{\ex}[1]{\exists #1 \;} %
+\newcommand{\fa}[1]{\forall #1 \;} %
+\newcommand{\lImplies}{\Rightarrow}
+\newcommand{\lFollows}{\Leftarrow}
+\newcommand{\lIff}{\Longleftrightarrow}
+
+\newcommand{\inot}{\mathord{\sim}}
+\newcommand{\lam}[1]{\lambda #1 \;} %
+
+\newcommand{\proves}{\vdash}
+\newcommand{\forces}{\Vdash}
+\newcommand{\nforces}{\nVdash}
+
+\newcommand{\wtbo}[1]{\widetilde{\mathbf{#1}}}
+\newcommand{\rest}{\upharpoonright}
+\newcommand{\lbar}{\vec}
+\newcommand{\ulin}{\underline}
+\newcommand{\fun}{\longrightarrow}
+\newcommand{\efun}{\longmapsto}
+\newcommand{\sub}{\subseteq}
+\newcommand{\esub}{\preceq}
+\newcommand{\mi}{\smallsetminus}
+\newcommand{\xfun}{\xrightarrow}
+\newcommand{\dbar}[1]{\bar{\bar{#1}}}
+\newcommand{\dia}{\diamond}
+\newcommand{\colim}[1]{\underset{#1}{\text{colim}}\,}  %
+
+\newcommand{\dash}{\mathalpha{\mbox{-}}} %
+\newcommand{\goedel}[1]{\ulcorner #1 \urcorner}
+
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\concat}{\mathord{\hat{\;}}}
+
+\newbox\gnBoxA
+\newdimen\gnCornerHgt
+\setbox\gnBoxA=\hbox{$\ulcorner$}
+\global\gnCornerHgt=\ht\gnBoxA
+\newdimen\gnArgHgt
+
+\def\code #1{%
+        \setbox\gnBoxA=\hbox{$#1$}%
+        \gnArgHgt=\ht\gnBoxA%
+        \ifnum \gnArgHgt<\gnCornerHgt
+                \gnArgHgt=0pt%
+        \else
+                \advance \gnArgHgt by -\gnCornerHgt%
+        \fi
+        \raise\gnArgHgt\hbox{$\ulcorner$} \box\gnBoxA %
+                \raise\gnArgHgt\hbox{$\urcorner$}}
+
+\DeclareMathOperator{\mVF}{{\mu}{\VF}}
+\DeclareMathOperator{\mgVF}{{\mu} {\VF}}
+\DeclareMathOperator{\mRV}{{\mu}{\RV}}
+\DeclareMathOperator{\mgRV}{{\mu}{\RV}}
+\DeclareMathOperator{\mG}{{\mu}{\Gamma}}
+\DeclareMathOperator{\RES}{RES}
+\DeclareMathOperator{\mgRES}{{\mu}{\RES}}
+\DeclareMathOperator{\mRES}{{\mu}{\RES}}
+\DeclareMathOperator{\isp}{I_{sp}}
+\DeclareMathOperator{\misp}{\mu I_{sp}}
+\DeclareMathOperator{\mgisp}{{\mu}{I_{sp}}}
+\DeclareMathOperator{\mispdb}{\mu D_{sp}}
+\DeclareMathOperator{\mgispdb}{{\mu_{\Gamma}}{D_{sp}}}
+\DeclareMathOperator{\mgD}{{\mu}{\bb D}}
+\DeclareMathOperator{\mgE}{{\mu}{\bb E}}
+\DeclareMathOperator{\mgL}{{\mu}{\bb L}}
+\DeclareMathOperator{\mL}{{\mu}{\bb L}}
+\DeclareMathOperator{\vgRES}{{\vol_{\Gamma}}{\RES}}
+\newcommand{\maRV}[1]{{\mu_{#1}}{\RV}}
+\newcommand{\maG}[1]{{\mu_{#1}}{\Gamma}}
+\newcommand{\maRES}[1]{{\vol_{#1}}{\RES}}
+
+
+\DeclareMathOperator{\rv}{rv}
+\DeclareMathOperator{\sn}{sn}
+\DeclareMathOperator{\stan}{st}
+\DeclareMathOperator{\csn}{csn}
+\DeclareMathOperator{\rcsn}{\overline {csn}}
+\DeclareMathOperator{\vv}{val}
+\DeclareMathOperator{\orb}{orb}
+\DeclareMathOperator{\vs}{vs}
+\DeclareMathOperator{\mor}{Mor}
+\DeclareMathOperator{\gsk}{\mathbf{K}_+}
+\DeclareMathOperator{\ggk}{\mathbf{K}}
+\DeclareMathOperator{\sgsk}{!\mathbf{K}_+}
+\DeclareMathOperator{\sggk}{!\mathbf{K}}
+\DeclareMathOperator{\ob}{Ob}
+\DeclareMathOperator{\fn}{FN}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\fin}{fin}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\ispt}{I_{sp}^{\times}}
+\DeclareMathOperator{\mR}{\mathsf{R}}
+\DeclareMathOperator{\mC}{\mathsf{C}}
+\DeclareMathOperator{\hen}{HEN}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\vcr}{vcr}
+\DeclareMathOperator{\vrv}{vrv}
+\DeclareMathOperator{\RVH}{RVH}
+\DeclareMathOperator{\MON}{MON}
+\DeclareMathOperator{\can}{\mathbf{c}}
+\DeclareMathOperator{\wgt}{\bm w}
+\DeclareMathOperator{\pvf}{pr_{\VF}}
+\DeclareMathOperator{\prv}{pr_{\RV}}
+\DeclareMathOperator{\der}{d}
+\DeclareMathOperator{\mds}{mod}
+\DeclareMathOperator{\gal}{Gal}
+\DeclareMathOperator{\ito}{int}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\sym}{Sym}
+\DeclareMathOperator{\RCVF}{RCVF}
+\DeclareMathOperator{\RCF}{RCF}
+\DeclareMathOperator{\db}{d \! b}
+\DeclareMathOperator{\bdd}{b \! d}
+\DeclareMathOperator{\var}{Var}
+\DeclareMathOperator{\TVF}{TVF}
+\DeclareMathOperator{\TRV}{TRV}
+\DeclareMathOperator{\TRES}{TRES}
+\DeclareMathOperator{\TCVF}{TCVF}
+\DeclareMathOperator{\RVV}{RV_\infty}
+\newcommand{\ol}[1]{\overline{#1}}
+\DeclareMathOperator{\lant}{\lan{T}{}{}}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\LT}{$\lan{T}{}{}$\nobreakdash}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\gra}{Gr}
+\newcommand{\pard}[1]{\tfrac{\partial}{\partial x_{#1}}}
+\newcommand{\pardy}[1]{\tfrac{\partial}{\partial y_{#1}}}
+\newcommand{\ddx}{\tfrac{d}{d x}}
+\DeclareMathOperator{\bfk}{\bf k}
+\DeclareMathOperator{\BSA}{BSA_{\R}}
+\DeclareMathOperator{\puR}{\tilde \R}
+\DeclareMathOperator{\puC}{\tilde \C}
+\DeclareMathOperator{\abv}{\abs{\vv}}
+\newcommand{\ticvf}[1]{\text{T}_{#1}\text{CVF}}
+\DeclareMathOperator{\ssin}{\Yright}
+\DeclareMathOperator{\mzG}{{\mu_0}{\Gamma}}
+\DeclareMathOperator{\mzRES}{{\mu_0}{\RES}}
+\DeclareMathOperator{\mzRV}{{\mu_0}{\RV}}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\mmdl}{\mdl R_{\rv}}
+\DeclareMathOperator{\TG}{T\Gamma}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\RVar}{\R \kern -3.3 pt \Var}
+\DeclareMathOperator{\tRVar}{\tilde{\R} \kern -3.3 pt \Var}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tbk}{tbk}
+\DeclareMathOperator{\gdv}{{\ggk}^{\hat \delta}\var_{\R}}
+\DeclareMathOperator{\gmv}{{\ggk}^{\hat \mu}\var_{\C}}
+\DeclareMathOperator{\gsv}{{\ggk}^{\mu_2}\RVar}
+\DeclareMathOperator{\kuq}{{\K^{\times}} \cup \Q}
+\newcommand{\vta}{\vartheta}
+\newcommand{\vare}{\varepsilon}
+
+
+\hypersetup{colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,bookmarksnumbered}
+
+\begin{document}
+
+\title[Motivic integration and Milnor fiber]{Motivic integration and Milnor fiber}
+
+
+\thanks{The research leading to the true claims in this paper has been partially supported by the grant ANR-15-CE40-0008 (D\'efig\'eo), CNRS, the SYSU grant 11300-18821101.  We also thank the Oberwolfach Research Institute for Mathematics and the Pacific Institute for the Mathematical Sciences at the University of British Columbia for their hospitality.}
+
+\keywords{Hrushovski-Kazhdan style motivic integration, equivariant Grothendieck ring, motivic zeta function, Denef-Loeser motivic Milnor fiber, \T-convex valued field}
+
+\subjclass[2010]{14E18, 12J25, 14B05}
+
+\date{Draft of 21 December 2026.}
+
+\dedicatory{In memory of Masahiro Shiota}
+
+
+\begin{abstract}
+We put forward in this paper a uniform narrative that weaves together several variants of the Hrushovski-Kazhdan style integral, and describe how it can facilitate the understanding of the Denef-Loeser motivic Milnor fiber and closely related objects. Our study  focuses on the so-called ``nonarchimedean Milnor fiber'' that was introduced by Hrushovski and Loeser, and  our thesis is that it is a richer embodiment  of the underlying philosophy of the Milnor construction.  The said narrative is first developed in the more natural complex environment, and is then extended to the real one via descent. In the process of doing so, we are able to provide more illuminating new proofs, free of resolution of singularities, of a few pivotal results in the literature, both complex and real. To begin with, the real motivic zeta function is shown to be rational, which yields the real motivic Milnor fiber; this is an analogue of the Hrushovski-Loeser construction. Finally, applying \T-convex integration after descent, matching  the Euler characteristics of the topological Milnor fiber and the motivic Milnor fiber becomes a matter of simple computation, which is not only free of resolution of singularities as in the Hrushovski-Loeser proof, but is also free of other sophisticated algebro-geometric machinery.
+\end{abstract}
+
+\maketitle
+
+
+\tableofcontents
+
+
+\section{Introduction}\label{sec:intro}
+
+Recent years have seen significant development in applying  Hrushovski-Kazhdan's integration theory to the  study of Denef-Loeser's motivic Milnor fiber and related topics. The main goal of this paper is to articulate a uniform narrative on such interactions, and thereby not only recover several fundamental results regarding motivic Milnor fiber but also subjugate them to the same principles afforded by the new perspective, and hopefully open up new fronts of inquiry in the process. This narrative is summarized in the diagram (\ref{sum:narr}) below.
+
+More concretely, we shall reconstruct motivic Milnor fibers  as motivic integrals and retrieve  invariants of the corresponding topological Milnor fibers, all without using resolution of singularities. In fact, there are several variants of the Hrushovski-Kazhdan style integration at play here and their synergy  is the driving force of our telling. Among these variants, the central one is of course the original construction as developed in \cite{hrushovski:kazhdan:integration:vf}. It works for any algebraically closed valued field of equal characteristic $0$ and is flexible enough to allow arbitrary choice of parameter spaces that satisfy certain mild conditions. Varying the parameter space enables one to study different categories of definable sets that are equipped with suitable Galois actions, which is highly desirable in the applications we are interested in (a list of the various pairs of ambient and parameter spaces is provided at the end of this introduction for the reader's convenience). Such a perspective is first put forward in  \cite{hru:loe:lef} for the purpose of  finding a resolution-free construction of the complex  motivic Milnor fiber, among other things  (see also \cite{Nic:Pay:trop:fub, Thuong} for further developments).
+
+To begin with, by an (algebraic) variety over a field $\bfk$, we mean a reduced separated $\bfk$-scheme of finite type. We denote by $\Var_{\bfk}$ the category of  varieties over $\bfk$.
+
+The Grothendieck semiring $\gsk \mdl C$ of a category $\mdl C$ is the free semiring generated by the isomorphism classes of $\mdl C$, subject to the usual scissor relation $[A \mi B] + [B] = [A]$ when $B$ is a subobject of $A$, where $[A]$, $[B]$ denote the isomorphism classes and ``$\mi$'' is a certain binary operation, usually just set subtraction; additional relations may be imposed, to be determined in context. Sometimes $\mdl C$ is also equipped with a binary operation --- for example, cartesian product of sets or (reduced) fiber product of varieties --- that induces multiplication in $\gsk \mdl C$, in which case $\gsk \mdl C$ becomes a commutative semiring. The formal groupification $\ggk \mdl C$ of  $\gsk \mdl C$ is then a commutative ring. If a group $G$ acts on the objects of $\mdl C$ and the morphisms of $\mdl C$ are $G$-equivariant, that is, they commute with $G$-actions, then the corresponding $G$-equivariant Grothendieck ring is denoted by $\ggk^G \mdl C$. If $G = \lim_n G_n$ is profinite then we shall always impose the condition that a $G$-action factor through some $G_n$-action. The archetypal example is the Grothendieck ring $\gmv$ of varieties over $\C$ with good $\hat \mu$-actions (with an additional condition that identifies linear actions on affine spaces with the trivial one), where $\hat \mu$ is the procyclic group of roots of unity.
+
+In this introduction, for simplicity, we shall just consider a nonconstant polynomial function $f : (\C^d, 0) \fun (\C, 0)$ such that $0$ is a singular point, that is, $\nabla f (0) = 0$. For $0 < \eta \ll \delta \ll 1$, the topological type (or even the diffeomorphism type) of the set $F_a = \bar B(0,  \delta) \cap f^{-1}(a)$, where $\bar B(0,  \delta)$ is the closed ball of radius $\delta$ centered at $0$, is independent of the choice of $\eta$, $\delta$, and  $a \in (0, \eta]$. This topological type, referred to as the (closed) \memph{Milnor fiber} of $f$,  is denoted by $F_{f}$. The open Milnor fiber, where the open ball $B(0,  \delta)$ is used, is also of interest, but more so in the real environment than in the complex one. We will come back to this later.
+
+
+Let $\mathscr L$ be the space of formal arcs on $\C^d$ at $0$. So each element in $\mathscr L$ is of the form $\gamma(t) = (\gamma_1(t), \ldots, \gamma_d(t))$, where $\gamma_i(t)$ is a complex formal power series with $\gamma_i(0) = 0$. Let $\mathscr L_m$ be the space of such arcs modulo $t^{m+1}$ (also referred to as ``truncated arcs''). Consider the  subset of $\mathscr L_m$:
+\begin{equation*}
+  \mdl X_{f,m}  = \set{\gamma(t) \in \mathscr L_m \given f(\gamma(t)) = t^m \mod t^{m+1} }.
+\end{equation*}
+It may be viewed as the set of closed points of an algebraic variety over $\C$ and carries a natural $\mu_{m}$-action. The motivic zeta function attached to $f$ is then the generating series whose coefficients are in effect the ``$\hat \mu$-equivariant motivic volumes'' of the sets of truncated arcs above:
+\begin{equation}\label{old:zeta}
+ Z_f(T) \coloneqq \sum_{m \geq 1} [\mdl X_{f,m}] [\A]^{-md}T^m \in \gmv[[\A]^{-1}] \dbra{T}.
+\end{equation}
+Here and below $\A$ denotes the affine line in question.
+
+It is  shown in \cite{denefloeser:arc, den:loe:2002} that $Z_f(T)$ is rational and the motivic Milnor fiber $\mathscr S_{f} \coloneqq - \lim_{T \limplies \infty} Z_{f}(T)$ is then extracted from this rational expression via a formal process of sending the variable $T$ to infinity (this process is also summarized in \cite[\S~8.4]{hru:loe:lef}). Of course, to justify calling $\mathscr S_{f}$ a ``Milnor so-and-so'' one needs to show, at the very least, that invariants of the topological Milnor fiber  $F_f$ can be recovered from it.  This is indeed the case for, say, the Euler characteristic and the Hodge characteristic.
+
+Originally, both the proof that $Z_f(T)$ is rational and the proof that the Euler (or Hodge) characteristics coincide rely on resolution of singularities.  More recently, in \cite{hru:loe:lef}, these results are established by way of a more conceptual construction, namely the Hrushovski-Kazhdan integration. To briefly outline the methodology, we work in  the field $\puC \coloneqq \bigcup_{m \in \Z^+} \C \dpar{ t^{1 / m} }$ of complex Puiseux series. This is the algebraic closure of the field $\C \dpar t$ of complex Laurent series, where a typical element  takes the form $x = \sum_{n \in \Z} a_n t^{n/m}$ for some $m \in \Z^+$ such that, for some $n' \in \Z$,  $a_n = 0$ for all $n < n'$. We think of $\bfk \coloneqq \C$ as a subfield of $\puC$ via the embedding $a \efun at^0$. There is an obvious  valuation map $\vv: \tilde \C^\times \fun \Q$ such that the valuation ring $\OO \coloneqq \C \dbra {t^{\infty}}$ consists of those series with nonnegative exponents and the maximal ideal $\MM$ consists of those series with positive exponents. Its residue field $\K$ admits a section onto $\bfk$ and hence is isomorphic to $\C$. It is well-known that $(\puC, \OO)$ is an algebraically closed valued field.
+
+For a series $x = \sum_{n \in \Z} a_n t^{n/m} \in \puC$ with $\vv(x) = p/m$, let $\rv(x) = a_p t^{p/m}$, which is called the \memph{leading term} of $x$. Then the motivic zeta function attached to $f$ may be expressed as
+\begin{equation}\label{intro:zeta:mot}
+Z_{f}(T) = \sum_{m \geq 1}  H_m([\mdl X_f]) T^m,
+\end{equation}
+where the coefficients $H_m([\mdl X_f])$ are certain Hrushovski-Kazhdan integrals of definable sets that take values in $\gmv [[\A]^{-1}]$,  and the so-called \memph{nonarchimedean Milnor fiber of $f$}
+\[
+\mdl X_f = \set{x \in \MM^d \given \rv(f(x)) = \rv(t) }
+\]
+is a definable set over the parameter space (the ``ground field'') $\bb S = \C \dpar t$. Formulated in this way, the rationality of $Z_{f}(T)$ essentially follows from  certain computation rules of (convergent) geometric series. That the Euler characteristics of $\mathscr S_{f}$ and $F_{f}$ coincide follows from the fact that we can express both the Euler characteristic of each coefficient of $Z_{f}(T)$ and the Euler characteristic of $F_{f}$ in terms of traces of the monodromy action on the cohomological groups of $F_{f}$, where the first expression relies on  the resolution-free proofs of the A'Campo-Denef-Loeser formula (this is the main point of \cite{hru:loe:lef}) and quasi-unipotence of local monodromy (see \cite[Remark~8.5.5]{hru:loe:lef}).
+
+
+It is this kind of more conceptual viewpoint --- no arbitrary choice of a resolution for computational purposes --- we aim to emulate and develop further in this paper. Our discussion will lean toward real geometry, because that is where some of our new results are more pronounced. Here ``real geometry'' is broadly construed and may mean the study of varieties over $\R$ or, more significantly, real varieties in the sense of  \cite{BCR} (real points of varieties over $\R$), or even semialgebraic (more generally, \omin-minimal) geometry. Accordingly,  there is the issue of choosing or formulating an appropriate variant of the Hrushovski-Kazhdan integration that reflects the choices of both the kind of  motivic Milnor fiber one wants to construct and the category in which such a construction is carried out. The results are described in  detail below.
+
+
+\begin{figure}[htb]
+\begin{equation}\label{sum:narr}
+\bfig
+\iiixiii(0,0)/->`->`->`->``->``->`->```/<1100,400>[{\ggk \mgVF^\diamond[*]}`{\ggk  \mgRV^{\db}[*] / J_{\mathrm{var}}}`{\sggk \RES}`{\ggk \VF_*}`{\ggk \RV[*] / (\bm P - 1)}`{\sggk \RES}`{\ggk \VF_{\puR}}`{\ggk \RV_{\puR}[*] / (\bm P - 1)}`{\sggk \RES_{\puR}};\int^{\diamond}`\bb E^{\diamond}````\int``-/ {\gF_{\puR}}`-/{\gR_{\puR}}```]
+\iiixii(0,-400)|mmmmmbb|/->``->`->`->`->`/<1100,400>[{\ggk \VF_{\puR}}`{\ggk \RV_{\puR}[*] / (\bm P - 1)}`{\sggk \RES_{\puR}}`{\ggk \TVF_*}`{\ggk \TRV[*] / (\bm P - 1)}`{\ggk \TRES};\int_{\puR}`````\int^T`]
+\morphism(1100, 400)|a|/@<25\ul>/<1100,0>[{\ggk \RV[*] / (\bm P - 1)}`{\sggk \RES};\bb E_b]
+\morphism(1100, 400)|b|/@{.>}@<-25\ul>/<1100,0>[{\ggk \RV[*] / (\bm P - 1)}`{\sggk \RES};\bb E_g]
+\morphism(1100, 0)|a|/@<25\ul>/<1100,0>[{\ggk \RV_{\puR}[*] / (\bm P - 1)}`{\sggk \RES_{\puR}};\bb E_{b, \puR}]
+\morphism(1100, 0)|b|/@{.>}@<-25\ul>/<1100,0>[{\ggk \RV_{\puR}[*] / (\bm P - 1)}`{\sggk \RES_{\puR}};\bb E_{g, \puR}]
+\morphism(1100, -400)|a|/@<25\ul>/<1100,0>[{\ggk \TRV[*] / (\bm P - 1)}`{\ggk \TRES};\bb E^T_{b}]
+\morphism(1100, -400)|b|/@{.>}@<-25\ul>/<1100,0>[{\ggk \TRV[*] / (\bm P - 1)}`{\ggk \TRES};\bb E^T_{g}]
+\square(2200, 400)|amrm|/->`->`->`->/<800,400>[{\sggk \RES}`\gdv`{\sggk \RES}`\gdv; \Theta`\id`\id`\Theta]
+\square(2200, 0)|amrm|/`->`->`->/<800,400>[{\sggk \RES}`\gdv`{\sggk \RES_{\puR}}`{\ggk\RVar}; `-/{\gR_{\puR}}`\Xi`\Theta_{\puR}]
+\square(2200, -400)/`->`->`->/<800,400>[{\sggk \RES_{\puR}}`{\ggk\RVar}`{\ggk \TRES}`\Z; ``\chi^{BM}`\chi]
+\efig
+\end{equation}
+\end{figure}
+
+Suppose that the nonconstant polynomial function $f$ is defined over $\R$.
+
+To begin with, we may still  work in the framework of \cite{hru:loe:lef}, that is, the original Hrushovski-Kazhdan integration theory as applied to the categories of definable sets in the $\lan{}{RV}{}$-structure $\puC$, which is an $\ACVF$-model. For the  formal definitions of the first-order language $\lan{}{RV}{}$ and the $\lan{}{RV}{}$-theory $\ACVF$ of algebraically closed valued fields of equal characteristic $0$, we refer the reader to \cite[\S~2]{Yin:special:trans}.  The two sorts $\VF$, $\RV$ of $\lan{}{RV}{}$ are  interpreted as  $\puC$,  $\tilde \C^\times / (1 + \MM)$ (or, equivalently, the group of leading terms) and the cross-sort function $\rv : \VF^\times \fun \RV$ as the quotient homomorphism (or the leading term map described above). The homomorphism from $\RV$ onto the value group $\Gamma = \Q$, also referred to as the $\Gamma$-sort, with the kernel $\K^\times$, is denoted by $\vrv$. All this is encapsulated in the commutative diagram
+\begin{equation}\label{LRV:diag}
+\bfig
+ \square(0,0)/>->`->>`->>`>->/<600, 400>[\OO \mi \MM`\VF^{\times}`\K^{\times}`
+\RV;`\text{quotient}`\rv`]
+ \morphism(600,0)/->>/<600,0>[\RV`\Gamma;\vrv]
+ \morphism(600,400)/->>/<600,-400>[\VF^{\times}`\Gamma;\vv]
+\efig
+\end{equation}
+where the bottom sequence is exact. There indeed exists a natural isomorphism $\RV \fun \Q \oplus \C^\times$ given by $a_qt^q \efun (q, a_q)$, though it is not definable.
+
+
+Since  we intend to study real geometry, the parameter space  for definable sets should not be $\C \dpar t$ as in \cite{hru:loe:lef} but rather $\R \dpar t$, and the Galois group $\gal(\puC / \R \dpar t)$ is then identified with the profinite group $\hat \delta \coloneqq \hat \mu \rtimes \gal(\puC / \puR)$, where $\puR$ is the field of real Puiseux series, that is, the real closure of $\R \dpar t$.
+
+The category $\VF_*$ consists of the definable subsets of $\VF^n$, $n \geq 0$, as objects (alternatively, the definable subsets of varieties over $\R \dpar t$) and the definable bijections between them as morphisms. The category $\RV[k]$ essentially consists of the finite covers of definable subsets of $\RV^k$ as objects and the definable bijections between them as morphisms. The category  $\RV[*]$  is the coproduct of $\RV[k]$, $k \geq 0$, and hence is equipped with a gradation by ambient dimensions. One of the  main results of \cite{hrushovski:kazhdan:integration:vf} is the canonical isomorphism $\int$ in (\ref{sum:narr}) between the   Grothendieck rings, where $\bm P$ stands for the element $[\rv(1 + \MM)] - [\rv(\MM \mi 0)]$  in $\ggk \RV[1]$ (so the principal ideal $(\bm P - 1)$ is not homogeneous).
+
+The structure of $\ggk \RV[*]$ can be significantly elucidated. To wit, it is isomorphic to a tensor product of two other Grothendieck rings $\ggk \RES[*]$ and $\ggk \Gamma[*]$, where  $\RES[*]$ is  the category of twisted constructible sets in the residue field $\K$  and $\Gamma[*]$ is the category of definable sets in the value group $\Gamma$ (as an \omin-minimal group), both are graded by ambient dimensions. The objects of $\RES[*]$ are twisted because the short exact sequence at the bottom of (\ref{LRV:diag}) does not admit a natural splitting, and $\ggk \Gamma[*]$ is not the Grothendieck ring of \omin-minimal groups because not all definable bijections are admitted as morphisms. Anyway, we have two retractions from $\ggk \RV[*]$ onto a quotient $\sggk \RES$ of $\ggk \RES$ (the gradation is forgotten), reflecting the fact that there are two Euler characteristics in the $\Gamma$-sort; these are labeled $\bb E_{b}$, $\bb E_{g}$ in (\ref{sum:narr}). Here $\bb E_{g}$ really takes values in $\sggk \RES[[\A]^{-1}]$; indeed, all the corresponding rings downstream thence should be localized at $[\A]$ (we take $[\A] = -1$ for $\Z$), but this is not shown for  brevity.
+
+The isomorphism $\Theta$ is constructed as in \cite[\S~4.3]{hru:loe:lef}.
+
+The motivic zeta function $Z_f(T)$ now resides in $\gdv[[\A]^{-1}] \dbra{T}$. However,  the coefficients of $Z_f(T)$ require a kind of crude volume form and the  integral $\int$ (or other variants in \cite{hrushovski:kazhdan:integration:vf}) is not adequate for the task. Significant modifications are in order. This work has been carried out in  \cite{Forey:Yin} in order to  correct a technical oversight in  \cite{hru:loe:lef}, resulting in the canonical isomorphism $\int^\diamond$ in (\ref{sum:narr}). The category $\mgVF^{\diamond}[*]$  consists of the proper invariant objects of $\VF_*$  and the category $\mgRV^{\db}[*]$ the doubly bounded objects of $\RV[*]$, all  equipped with $\Gamma$-volume forms (see \cite[Definitions~6.34, 4.9]{Forey:Yin}). The nonarchimedean Milnor fiber $\mdl X_f$ of $f$ is an object of $\mgVF^{\diamond}[*]$ (with the trivial volume form). Note that $\mgVF^{\diamond}[*]$  is also graded since, as in classical measure theory, gradation by ambient dimensions is a necessity in the presence of volume forms (a curve has volume zero if considered as a subset of a surface). Also, the ideal $J_{\mathrm{var}}$ in (\ref{sum:narr}) is homogeneous; it contains the ideal $(\bm P_\Gamma)$, which is no longer principal. We may again express $\ggk  \mgRV^{\db}[*]$ as a tensor product of two other Grothendieck rings $\ggk \mRES[*]$ and $\ggk \mG^{\db}[*]$. Since the objects of $\mG^{\db}[*]$ are doubly bounded, the two Euler characteristics coincide and consequently there is only one retraction onto $\sggk \RES$, which is labeled $\bb E^{\diamond}$ in (\ref{sum:narr}).
+
+The henselian field $\C \dpar{ t^{1/m} }$,  $m \in \Z^+$, is considered as an $\lan{}{RV}{}$-substructure of $\puC$ and, as such, its value group $\Gamma(\C \dpar{ t^{1/m} })$ is identified with $m^{-1} \Z$. Corresponding to each $\C \dpar{ t^{1/m} }$ there is a homomorphism $\bm h_m$ from a subring $\ggk^\natural \mgRV^{\db}[*]$ of $\ggk \mgRV^{\db}[*]$ into $\gdv[[\A]^{-1}]$ that vanishes on $J_{\mathrm{var}}$ (in \S~\ref{section:milnor}, where $\bm h_m$ is defined on the whole ring with values in a larger one, this is $\bm\eta \circ \bm h_m$). The integral $\int^\diamond [\mdl X_f]$ indeed lands in  $\ggk^\natural \mgRV^{\db}[*]$ and the coefficients $H_m([\mdl X_f])$ in (\ref{intro:zeta:mot}) are given by $\bm h_m ( \int^\diamond [\mdl X_f])$. Then $\mathscr S_{f}$, that is, $- \lim_{T \limplies \infty} Z_{f}(T)$, is equal to
+\[
+\Big( \Theta \circ \bb E^{\diamond} \circ \int^\diamond \Big)([\mdl X_f]) = \Big( \Theta \circ \bb E_b \circ \int \Big)([\mdl X_f]) \in \gdv[[\A]^{-1}].
+\]
+Of course the element $(\Theta \circ \bb E_b \circ \int)([\mdl X_f])$ may be attached to $f$ directly, but to establish its significance, we need to compare it with the zeta function construction. It is this reason that forces us to work with an integral whose target only involves doubly bounded sets in $\RV$, namely $\int^{\diamond}$, instead of $\int$, so as to facilitate the computation of the coefficients of $Z_f(T)$.
+
+Without the top row,  (\ref{sum:narr}) commutes with the dotted arrows too. The element $(\Theta \circ \bb E_g \circ \int)([\mdl X_f])$ may be attached to $f$ directly as well, but then its geometric significance is unclear, except in the bottom row. We will say more about this below.
+
+Let $\RVar$ be the category of real varieties in the sense of \cite{BCR}.  Taking real points and forgetting the $\hat\delta$-actions, we can specialize $H_m([\mdl X_f])$ to $\ggk \RVar$ and thereby obtain the real motivic Milnor fiber of $f$ in $\ggk \RVar[[\A]^{-1}]$; this is the homomorphism $\Xi$ in (\ref{sum:narr}).
+
+Since $f$ is assumed to be defined over $\R$, it may be realized as a real function $(\R^d, 0) \fun (\R, 0)$. The  open and closed Milnor fibers are constructed as before, but denoted by $F_f^+$, $\bar F_f^+$ since, in the absence of monodromy, replacing $(0, \eta]$ with $[-\eta, 0)$ will, in general, result in different  topological types $F_f^{-}$, $\bar F_f^{-}$. So the qualifiers  ``positive'' and ``negative'' should be tagged on in the terminology if we are to look at the whole picture. The difference between $F_f^+$ and $\bar F_f^+$ is more significant in real geometry.
+
+The sets of real truncated arcs are denoted by $\mathscr L_m(\R)$. Replacing $\mathscr L_m$ with $\mathscr L_m(\R)$ in $\mdl X_{f, m}$, we get a real variety $\mdl X_{f, m}^1$. The complexification $\mdl X_{f, m}^1 \otimes \C$ of $\mdl X_{f, m}^1$ is a variety over $\C$, which is isomorphic to $\mdl X_{f, m}$, and carries a natural $\delta_m$-action, where $\delta_m = \mu_m \rtimes \gal(\C / \R)$.
+
+
+As a subfield, $\puR$ inherits from $\puC$ a valuation map, a valuation ring, etc. The pair $(\puR, \OO(\puR))$ forms a henselian valued field. There is a general procedure to specialize the integral $\int$ to sets in any henselian subfield of $\puC$, in particular, for those in $\tilde \R $ over $\R \dpar t$. %
+The corresponding homomorphisms between the Grothendieck rings are marked in the third row of arrows in (\ref{sum:narr}).
+
+Applying $\Xi$ termwise to $Z_f(T)$ brings about a (positive) motivic zeta function $Z^1_f(T)$, which belongs to $\ggk\RVar[[\A]^{-1}] \dbra T$; there is of course a negative one too, obtained through the involution of Remark~\ref{rem-inv}. The rationality of  $Z_f^{1}(T)$ and hence the existence of the real motivic Milnor fiber $\mathscr S_{f}^1$ in $\ggk\RVar[[\A]^{-1}]$ follow, without resolution of singularities. Let $\mdl X_f^{1}$ be the $\puR$-trace of $\mdl X_f$. The image of $[\mdl X_f]$ in $\ggk \VF_{\puR}$ is $[\mdl X_f^{1}]$ and hence $\mathscr S_{f}^1$ may indeed be computed purely in the real algebraic environment as $(\Theta_{\puR} \circ \bb E_{b, \puR} \circ \int_{\puR})([\mdl X_f^1])$.
+
+
+The next step is to justify calling $\mathscr S_{f}^1$ a Milnor fiber by recovering invariants of $\bar F_f^+$ from $\mathscr S_{f}^1$. Actually the  only known additive invariant of $\bar F_f^+$ is the topological (or semialgebraic) Euler characteristic $\chi(\bar F_f^+)$. It is shown in \cite[Theorem~4.4]{Comte:fichou}  that $\chi(\bar F_f^+)$ does agree with  $\chi^{BM}(\mathscr S_{f}^{1})$, where $\chi^{BM}$ is the Borel-Moore Euler characteristic, also labeled as such in (\ref{sum:narr}); note that  the real motivic Milnor fiber in \cite{Comte:fichou} is $\mathscr S_{f}^{1}$. Their method relies on a real analogue of the A'Campo-Denef-Loeser formula, which  needs resolution of singularities. Unfortunately, upon the absence of  monodromy in the real environment, we cannot follow the method of \cite{hru:loe:lef} outlined above to get a resolution-free proof, at least  not without further elucidating the effect of the monodromy action on the complexification of the real Milnor fibers as suggested by \cite{McParu:mono}.
+
+Going through a different route, we use the theory of motivic integration for \T-convex valued fields as developed in \cite{Yin:tcon:I}. This theory is rich in expressive power and hence can handle all the definable objects in the algebraic environment. On the other hand, its expressive power is also its limitation in yielding algebro-geometric information since, in the corresponding categories of definable sets, there are many more morphisms that can cause loss of algebro-geometric data when passing to the Grothendieck rings. Nevertheless, it should retain much of the  numerical information.
+
+We work in $\puR$, which is now viewed as a real closed field equipped with both a total ordering and a valuation (or more generally a polynomially bounded \T-convex valued field). This structure is expressed in a first-order language $\lan{T}{RV}{}$, which still has two sorts $\VF$ and $\RV$. The categories $\TVF_*$, $\TRV[*]$, $\TRES[*]$, etc., are all defined similarly as before. Again, there are the canonical isomorphism $\int^T$ in (\ref{sum:narr}) between the Grothendieck rings (this is the so-called generalized Euler characteristic of definable sets in $\puR$), the tensor expression $\ggk \TRES[*] \otimes \ggk \TG[*]$ of $\ggk \TRV[*]$, and the two retractions $\bb E^T_b$, $\bb E^T_g$ in (\ref{sum:narr}). The definable sets in the residue field are precisely the semialgebraic sets and hence   $\ggk \TRES$ is canonically isomorphic to $\Z$; this is labeled $\chi$  in (\ref{sum:narr}) since it is indeed the semialgebraic Euler characteristic.
+
+Applying $\chi^{BM}$ termwise to  $Z^1_f(T)$, we obtain a power series in $\Z \dbra T$, which is understood as a topological zeta function attached to $f$. The fiber $\{x \in \mdl X^1_f : f(x) = t\}$ is the intersection of semialgebraic sets $\bar{\mdl F}_r$ over $\puR$, $r \in \R^+$, whose semialgebraic Euler characteristic is constant for small $r$. This constant is equal to, on the one hand, $\chi(\bar F_f^+)$ and, on the other hand, $(\chi \circ \bb E^T_{b} \circ \int^T) ([\mdl X_f^{1}])$ and hence $\chi^{BM}(\mathscr S_{f}^1)$.
+
+The same argument shows that $\chi(F_f^+) = -(\chi \circ \bb E^T_{g} \circ \int^T) ([\mdl X_f^{1}])$, where $\bar F_f^+$, $\bb E^T_{b}$ are replaced by $F_f^+$, $\bb E^T_{g}$; the sign comes from $\bb E^T_{g}([1]) = -1$ (see Lemma~\ref{recov:top:euler} and the proof of Theorem~\ref{thmX}), and $\chi(F_f^+)$ is the semialgebraic, that is, the Borel-Moore, Euler characteristic of the open fiber. As a corollary, we get
+\[
+\chi([\bar{F}_f^+]) = (-1)^{d+1} \chi([F_f^+]).
+\]
+This comes from an equality at the motivic level (the second and third rows in (\ref{sum:narr})).
+
+This approach also works in the complex setting, considering $\puC$ as $\tilde \R^2$ and hence $\mdl X_f$ as an object of $\TVF_*$. It shows in particular that $\chi(F_f)$ is equal to the Euler characteristic of $\mathscr S_{f}$, as in \cite[Remark~8.5.5]{hru:loe:lef}, but without using  even  quasi-unipotence of local monodromy. Note that, over $\C$, the Euler characteristics of the open and  closed Milnor fibers coincide, so if $\mathscr S_{f}$ encodes information on both of them, one cannot see it at this level.
+
+We can extend $\Theta \circ \bb E_b \circ \int$ further by composing the Hodge-Deligne polynomial map. According to  \cite[Remark~3.24]{Nic:Pay:trop}, this actually gives the Hodge-Deligne polynomial of the limit mixed Hodge structure associated with a variety over $\C \dpar t$. Extending $\Theta_{\puR} \circ \bb E_{b, \puR} \circ \int_{\puR}$ by composing the  virtual Poincar\'e polynomial map, we get a similar homomorphism into $\Z[u]$. It would be interesting to investigate if it too encodes information on limit structures. But of course  we are ahead of ourselves here because such limit structures are not yet available in the real setting.
+
+
+\subsubsection*{Ambient  and parameter spaces}
+For the general integration theory summarized in \S~\ref{sec:HK:main}, we work in a   sufficiently saturated $\ACVF$-model $\bb U$ with parameters in an arbitrary substructure $\bb S$ that is definably closed.
+
+Throughout \S~\ref{section:milnor}, the parameter space  $\bb S$ is $\R \dpar{ t }$. In \S~\ref{section:spec:hen} is described a general descent procedure from $\bb U$ to an arbitrary henselian substructure $\bb M$. For the rest of the section, the pair $(\bb U, \bb M)$ is specialized to $(\puC, \puR)$.
+
+In \S~\ref{sec:tcon}, we work in the $\TCVF$-model $\puR$ with all parameters allowed (restricting to $\R \dpar{ t }$ makes no sense in the presence of a total ordering). There also appears in \S~\ref{top:complex} the ambient space $\puC$ with the parameter space $\C \dpar{ t }$,  both as interpreted in $\puR$.
+
+The parameter space may change in context, which we do not always point out.
+
+Since $\ACVF$ and $\TCVF$ eliminate quantifiers, $\puC$ (respectively $\puR$) is an elementary substructure of a sufficiently saturated model, with the same $\bb S$-definable sets and maps. Compactness arguments below are carried out in such a model; the finitely many formulas they produce are over $\bb S$ and their properties hold in $\puC$ (respectively $\puR$).
+
+\section{Hrushovski-Kazhdan style integration}\label{sec:HK:main}
+
+The first part of the paper relies heavily on \cite{Forey:Yin}, and hence we shall make extensive use of the notations and terminologies therein, starting with those in \cite[\S~2.1]{Forey:Yin}; pointers will be provided along the way.
+
+In this section, following the tradition in the model-theoretic literature, we work in a sufficiently saturated model $\bb U$ of $\ACVF$, together with a fixed parameter space $\bb S $,  which is a substructure of $\bb U$. This is of course a matter of convenience, otherwise one needs to change the model one is working in whenever compactness is applied. As in \cite{Forey:Yin}, we assume that $\bb S$ is $\VF$-generated, that its value group $\Gamma(\bb S)$ is nontrivial, and that the definable closure $\dcl \bb S$ of $\bb S$ equals $\bb S$; the parameter space $\R \dpar t$ used from Section~\ref{section:milnor} on satisfies these assumptions. In particular, the map $\rv$ is surjective in $\bb S$, and the underlying valued field of $\bb S$ is henselian \cite[Lemma~2.11]{Forey:Yin}. So by a definable set  we shall always mean an $\bb S$-definable set, unless indicated otherwise.
+
+\begin{rem}\label{imag:Gam}
+Semantically, we shall treat the value group $\Gamma$ as a definable sort (the $\Gamma$-sort) consisting of imaginary elements, that is, classes of definable equivalence relations. However, syntactically, any reference to $\Gamma$ may be eliminated in the usual way and we can still work with $\lan{}{RV}{}$-formulas for the same purpose.
+
+If $\gamma \in \Gamma$ is definable then it is in the divisible hull $\Q \otimes \Gamma(\bb S)$ of $\Gamma(\bb S)$, and vice versa. This does not mean, though, that the definable set $\gamma^{\sharp} = \vrv^{-1}(\gamma) \sub \RV$ (see \cite[Notation~2.7]{Forey:Yin}) contains a definable point unless $\gamma \in \Gamma(\bb S)$.
+\end{rem}
+
+\begin{rem}\label{pillars}
+A pillar of the theory of definable sets in $\bb U$ is \memph{\cmin-minimality}, meaning that every definable subset of $\VF$ is a finite boolean combination of valuative discs, allowing additional parameters to name the individual discs. Another one is the so-called \memph{orthogonality} between the $\K$-sort and the $\Gamma$-sort, meaning that every definable subset $A$ of $\bb U^n$ with $\pr_{\leq k}(A)$ in $\K$ and $\pr_{> k}(A)$ in $\Gamma$ (see \cite[Notation~2.1, Terminology~2.3]{Forey:Yin}) is a finite union of products $A' \times A'' \sub \K^k \times \Gamma^{n-k}$; in particular, if $A$ is the graph of a function on $\pr_{\leq k}(A)$ or $\pr_{> k}(A)$ then its image is finite.
+
+Various regions in $\bb U$, such as the sorts $\RV$, $\K$, and $\Gamma$, are \memph{stably embedded}. In our context, this simply means that, for instance, if a set in $\RV$ is definable then it is $\RV(\bb S)$-definable.
+\end{rem}
+
+
+The definitions of the various categories of definable sets, with or without $\Gamma$-volume forms, are all listed in \cite[\S~3]{Forey:Yin} in full detail, which  shall not be repeated here. We only remark that ambient dimension plays a role in determining the volume, whatever that means, of a definable set, and this is why for an object $(A, \omega) \in \mgVF[k]$, $A_{\VF}$ is required to be a subset of $\VF^k$, whereas an object $A \in \VF[k]$ is only required to be of dimension  at most $k$.
+
+
+There is  a homomorphism of graded semirings
+\begin{equation}\label{tensor}
+  \Psi: \gsk \RES[*] \otimes_{\gsk \Gamma^{\fin}[*]} \gsk \Gamma[*] \fun \gsk \RV[*],
+\end{equation}
+which is determined by the assignment
+\begin{equation}\label{assgn:Psi}
+([(U, f)], [I]) \efun [(U \times I^\sharp, f \times \id)].
+\end{equation}
+There is also the version with volume form
+\[
+{\mu}\Psi: \gsk \mgRES[*] \otimes_{\gsk \mG^{\fin}[*]} \gsk \mG[*] \fun \gsk \mgRV[*].
+\]
+The groupifications of these homomorphisms are  denoted the same.
+
+
+\begin{prop}[{\cite[Proposition~3.18]{Forey:Yin}}]\label{red:D:iso}
+Both $\Psi$ and ${\mu}\Psi$ are surjective homomorphisms of graded semirings. Their kernel congruences are generated by the coefficient translations
+\[
+[\bm X] \otimes [U] \sim [\bm X] \otimes [U + \delta e_i],
+\]
+where $\delta$ ranges over the definable elements of $\Gamma$ for which there is a definable map $X \fun \delta^\sharp$, $X$ being the underlying set of $\bm X$, and $e_i$ is a coordinate vector; for ${\mu}\Psi$ the volume form $\sigma$ on $U$ is replaced on $U + \delta e_i$ by $\eta \efun \sigma(\eta - \delta e_i) - \delta$.
+\end{prop}
+
+Note that \cite[Proposition~10.10(2)]{hrushovski:kazhdan:integration:vf} does not hold. This oversight has caused issues for certain constructions in \cite{hru:loe:lef} that depend on it. These issues have now been resolved in \cite{Forey:Yin}. The modified construction will be  summarized below.
+
+
+Recall from \cite[Notation~3.20]{Forey:Yin} that  $\isp$ is the (nonhomogeneous) semiring congruence relation on $\gsk \RV[*]$ generated by the pair $([1], [\RV^{\circ\circ}_\infty])$ and hence the corresponding principal ideal of $\ggk \RV[*]$ is generated by the element $\bm P - 1 \in \ggk \RV[{\leq} 1]$, where $\bm P = [1] - [\RV^{\circ \circ}] \in \ggk \RV[1]$, as we have mentioned above. Similarly, $\mgisp$ is the  semiring congruence relation on $\gsk \mgRV[*]$ generated by the pair $([1], [\RV^{\circ\circ}])$, which is homogeneous, and hence the corresponding principal ideal of $\ggk \mgRV[*]$ is generated by the element $\bm P$ (the volume forms here are all $0$, see \cite[Notation~3.19]{Forey:Yin}).
+
+Recall from \cite[Notation~3.21]{Forey:Yin} the homomorphisms (and their groupifications)
+\[
+\mathbb{L} : \gsk \RV[*] \fun \gsk \VF_* \dand \mgL : \gsk \mgRV[*] \fun \gsk \mgVF[*].
+\]
+We have $\bb L ([1]) = [1 + \MM] = [\MM]$ and $\bb L ([\RV^{\circ\circ}])=[\MM \mi 0]$, and hence $\bb L (\bm P - 1)=0$. Moreover, $\mgL (\bm P)=0$ since $\MM$ and $\MM \mi 0$ are in essential bijection (see \cite[Definition~3.5]{Forey:Yin}). It so happens that these relations are the only ones needed to describe the kernels of $\bb L$ and $\mgL$.
+
+
+\begin{thm}\label{main:prop}
+For each $k \geq 0$ there is a canonical isomorphism of semigroups
+\[
+\int_{+} : \gsk  \VF[k] \fun \gsk  \RV[{\leq}k] /  \isp
+\]
+such that $ \int_{+} [A] = [\bm U]/  \isp$ if and only if $[A] = [{\bb L}{\bm U}]$. Passing to  the colimit of the groupifications, we obtain a canonical isomorphism of rings
+\[
+\int : \ggk \VF_* \fun \ggk  \RV[*] /  (\bm P - 1).
+\]
+Similarly, for each $k \geq 0$ there is a canonical isomorphism of semigroups
+\[
+\int_{+}^\mu : \gsk  \mgVF[k] \fun \gsk  \mgRV[k] /  \mgisp
+\]
+such that $\int_{+}^\mu [\bm A] = [\bm U]/  \mgisp$  if and only if $[\bm A] = [{\mgL}{\bm U}]$. Taking the direct sum of the groupifications, we obtain a canonical isomorphism of graded rings
+\[
+\int^\mu : \ggk \mgVF[*] \fun \ggk  \mgRV[*] /  (\bm P).
+\]
+\end{thm}
+
+This is a combination of two main theorems, Theorems~8.8 and 8.29, of \cite{hrushovski:kazhdan:integration:vf}. But it is not enough for our purpose. To recover motivic zeta function and thence motivic Milnor fiber, we shall need  the theory developed in \cite{Forey:Yin}, complementing the work in \cite{hru:loe:lef}.  We explain here only the gist of this theory. The reader should consult \cite{Forey:Yin} for full details.
+
+
+A set, possibly with $\Gamma$-coordinates, is \memph{bounded} if, after applying the maps $\vv$, $\vrv$, $\id$ in the $\VF$-, $\RV$-, $\Gamma$-coordinates, respectively, it is contained in a box of the form $[\gamma, \infty]^n$, and \memph{doubly bounded} if the box is of the form $[- \gamma, \gamma]^n$. An object $(A, \omega) \in \mgVF[k]$ is bounded  or doubly bounded if the graph of $\omega$ is so; similarly in the other categories. In particular, an object $(U, f, \omega) \in \mgRV[k]$ is bounded  if the graphs of $f$ and $\omega$ are both bounded; actually, by \cite[Lemma~2.41]{Forey:Yin}, if $U$ is doubly bounded then the images of these functions are necessarily doubly bounded.
+
+The full subcategories of  $\mgRV[*]$, $\mG[*]$ of  doubly bounded objects are denoted by $\mgRV^{\db}[*]$, $\mG^{\db}[*]$.
+The corresponding restriction of ${\mu}\Psi$ is a surjective homomorphism, see Proposition~\ref{red:D:iso} and \cite[Remark~4.10]{Forey:Yin}:
+\begin{equation}\label{bdd:to:2bdd}
+\gsk \mgRES[*] \otimes \gsk \mG^{\db}[*] \fun \gsk \mgRV^{\db}[*].
+\end{equation}
+
+
+For each $\gamma \in \Gamma$, let  $\MM_\gamma = \set{a \in \VF \given \vv(a) > \gamma }$.  If $\gamma = (\gamma_1, \ldots, \gamma_n) \in \Gamma^n$ then $\MM_{\gamma}$ denotes the product of  $\MM_{\gamma_i}$; each coset of $\MM_\gamma$ in $\VF^n$ is called a \memph{polydisc of radius $\gamma$}. A subset of $\VF^n$ is \memph{$\gamma$-invariant} if it is a union of polydiscs of radius $\gamma$. For example, finite subsets of $\VF$ are not invariant (or rather they are $\infty$-invariant, but $\infty$ is not allowed in the  definition), the maximal ideal $\MM$ is $\gamma$-invariant for every $\gamma \in \Gamma^+$, whereas $\MM \mi 0$ is not $\gamma$-invariant for any $\gamma \in \Gamma^+$, because the radii of its maximal open subdiscs tend to $\infty$ as they approach $0$. A \memph{proper invariant} set is an invariant set $A$ such that $A_{\VF}$ is bounded and $A_{\RV}$ is doubly bounded. For example,  if $\bm U \in \RV^{\db}[k]$ then $\bb L \bm U$ is a proper invariant set (it is actually doubly bounded).
+
+The subcategory $\mVF^{\diamond}[k]$ of $\mVF[k]$ consists of the proper invariant objects and the morphisms that are compositions of relatively unary proper covariant homeomorphisms. It is rather involved to make sense of what the morphisms are, the reader is referred to \cite[Definitions~6.1, 6.2, 6.24]{Forey:Yin} for detail. A crucial point to keep in mind is that every morphism in $\mVF^{\diamond}[k]$ is an honest  bijection, as opposed to merely an essential bijection, and is in effect required to admit an inverse.  So $\mgVF^{\diamond}[k]$ is already a groupoid and there is no need to pass to a quotient category as described in \cite[Remark~3.7]{Forey:Yin}, and it makes sense to speak of the forgetful homomorphism $\ggk \mgVF^\diamond[*] \fun \ggk \VF_*$.
+
+\begin{nota}\label{pgamma}
+For each $\gamma \in \Gamma^+(\bb S)$, let $\RV^{\circ \circ}_\gamma = \rv(\MM_{\gamma} \mi 0)$ and
+\[
+\bm P_\gamma = [\RV^{\circ \circ} \mi \RV^{\circ \circ}_{\gamma}] + [\{t_\gamma\}] - [1] \in \ggk \RV^{\db}[1],
+\]
+where $t_\gamma \in \gamma^\sharp$ is any definable point. So $[\{t_\gamma\}] = [1]$ in $\ggk \RV^{\db}[1]$.
+But $t_\gamma $ also stands for an element in $\ggk \mRV^{\db}[1]$ (with the constant volume form $0$), and $[\{t_\gamma\}] \neq [1]$ in $\ggk \mRV^{\db}[1]$  unless $\gamma = 0$.
+
+Observe that  $\bm P_\gamma$ does not depend on the choice of $t_\gamma \in \gamma^\sharp$. The ideal of $\ggk \mRV^{\db}[*]$   generated by the elements $\bm P_\gamma$, taken in $\ggk \mRV^{\db}[1]$ with the constant volume form $0$, is denoted by $(\bm P_\Gamma)$. The images of $(\bm P_\Gamma)$ are contained in $(\bm P - 1)$, $(\bm P)$ under, respectively, the natural (forgetful) homomorphisms
+\[
+\ggk  \mgRV^{\db}[*] \fun \ggk \RV[*], \quad \ggk  \mgRV^{\db}[*] \fun \ggk  \mgRV[*].
+\]
+\end{nota}
+
+We recall the relative annular ideal of \cite[Notation~4.17]{Forey:Yin}. Let $\bm U = (U, f, \omega) \in \mRV^{\db}[k]$, $k > 0$, and $1 \leq j \leq k$, and suppose that the projection of $f(U)$ that forgets the coordinate $j$ is finite-to-one. Let $\tau : U \fun \RV$ be a definable function with $0 \leq \gamma(u) \coloneqq \vrv(\tau(u)) \leq \Delta$ for some definable $\Delta \in \Gamma$. The relative annular object $\bm U^{\tau, j}$ has the underlying set
+\[
+U^{\tau,j} = \{(u,s) \in U \times \RV : 0 < \vrv(s) \leq \gamma(u)\} \uplus \{(u,\tau(u)) : u \in U\},
+\]
+the structural coordinates $s f_j(u)$ in position $j$ and $f_i(u)$ in every other position, and the volume form $\omega(u)$. The ideal of $\ggk \mgRV^{\db}[*]$ generated by the differences $[\bm U^{\tau, j}] - [\bm U]$ is denoted by $J_{\mathrm{var}}$. Constant apertures give $(\bm P_\Gamma) \sub J_{\mathrm{var}}$ (\cite[Remark~7.25]{Forey:Yin}); equality is not asserted.
+
+
+By  \cite[Corollary~6.37]{Forey:Yin}, the map ${\mu}\bb L$ induces a surjective homomorphism of graded Grothendieck rings $\ggk \mRV^{\db}[*] \epi \ggk \mVF^{\diamond}[*]$. By  \cite[Proposition~7.24, Remark~7.25]{Forey:Yin}, its kernel  is precisely $J_{\mathrm{var}}$.
+
+\begin{thm}[{\cite[Theorem~7.26, Corollary~7.27]{Forey:Yin}}]\label{main:prop:dia}
+There is a canonical isomorphism of graded Grothendieck rings:
+\[
+ \int^{\diamond} : \ggk \mgVF^\diamond[*] \fun \ggk  \mgRV^{\db}[*] / J_{\mathrm{var}}.
+\]
+It interpolates the two isomorphisms $\int$, $\int^\mu$ in the sense that the following diagram commutes:
+\begin{equation}\label{diag-diamond-interpol}
+\bfig
+  \hSquares(0,0)/<-`->`->`->`->`<-`->/<400>[{\ggk \VF_*}`{\ggk \mgVF^\diamond[*]}`{\ggk \mgVF[*]}`{\ggk \RV[*] / (\bm P - 1)}`{\ggk \mgRV^{\db}[*] / J_{\mathrm{var}}}`{\ggk \mgRV[*] / (\bm P)}; ``\int`\int^{\diamond}`\int^\mu``]
+\efig
+\end{equation}
+\end{thm}
+
+Next, in light of the surjection $\Psi$, we have a procedure to  replace classes of polytopes with numbers (\omin-minimal Euler characteristics, see \cite[Remark~4.2]{Forey:Yin}) and thereby construct two retraction maps from the Grothendieck ring in $\RV$ to that in $\RES$, which is dubbed ``uniform retraction to $\RES$'' (see Example~\ref{mil:exam} for an explicit  computation):
+
+\begin{prop}\label{base:Eb:Eg}
+There are two ring homomorphisms
+\[
+  \bb E_g : {\ggk} \RV[*] \fun \sggk \RES[[\A]^{-1}] \dand \bb E_b : {\ggk} \RV[*]  \fun \sggk \RES[[1]^{-1}] \cong \sggk \RES
+\]
+such that
+\begin{itemize}[leftmargin=*]
+  \item $\bm P - 1 \in \ggk \RV[*]$ vanishes under both of them,
+  \item for all $x \in \ggk \RES[k]$ and all $y \in \ggk \Gamma[l]$,
+  \begin{equation}\label{eb:eg:defn}
+      \bb E_{g}(x \otimes y) = \chi_g(y) x [\G_m]^l[\A]^{-(k+l)} \dand
+     \bb E_{b}(x \otimes y) = \chi_b(y)x [\G_m]^l [1]^{-(k+l)},
+  \end{equation}
+  where, for simplicity, $x \otimes y$ stands for the  element  $\Psi(x \otimes y) \in \ggk \RV[*]$; the right-hand sides are constant on the kernel congruence of $\Psi$, since $\chi_g$ and $\chi_b$ are invariant under definable translations.
+\end{itemize}
+\end{prop}
+
+By the first clause, they may be regarded as homomorphisms on ${\ggk} \RV[*] / (\bm P - 1)$.
+
+\begin{rem}\label{eg:eb:differ}
+For a proper invariant object $A$ of $\VF_*$ of dimension $n$, the homomorphisms  $\bb E_g \circ \int$, $\bb E_b \circ \int$ only differ by a factor in $\sggk \RES[[\A]^{-1}]$; see \cite[Remark~7.28]{Forey:Yin}. Consequently, we have
+\begin{equation}\label{off:fac:A}
+\bb E_g \Big (\int [A] \Big ) = \bb E_b \Big (\int [A] \Big )[\A]^{-n}.
+\end{equation}
+
+In \S~\ref{sec:tcon}, the \T-convex versions of $\bb E_b \circ \int$, $\bb E_g \circ \int$ yield the Euler characteristics of the closed and  open topological Milnor fibers. Then (\ref{off:fac:A}) may be specialized to one between these two numerical quantities; see Corollary~\ref{link:open:closed}.
+\end{rem}
+
+There is also  a version for the doubly bounded category with volume forms:
+
+\begin{prop}\label{prop:eu:retr:k:db}
+There is a graded ring homomorphism
+\[
+  \mgE^{\db}: \ggk \mgRV^{\db}[*] \fun \sggk \RES[*]
+\]
+such that $(\bm P_\Gamma)$ vanishes and, for all $x \in \ggk \mgRES[*]$, $\mgE^{\db}(x) = \phi(x)$, where $\phi$ is the forgetful homomorphism $\phi : \ggk \mgRES[*] \fun \sggk \RES[*]$.
+\end{prop}
+
+By \cite[Lemma~4.18]{Forey:Yin}, $\mgE^{\db}$ also vanishes on $J_{\mathrm{var}}$. See \cite[\S~4]{Forey:Yin} for the notation and a full explanation on how to obtain these results.
+
+
+The composition of $\mgE^{\db}$ with the forgetful homomorphism $\sggk \RES[*] \fun \sggk \RES$ is denoted by $\bb E^{\diamond}$.  By \cite[Remark~4.14]{Forey:Yin}, the diagram commutes:
+\begin{equation}\label{edb:eb:com}
+\bfig
+ \Vtriangle(0,0)/->`->`->/<400, 400>[{\ggk \mgRV^{\db}[*]}`{\ggk \RV[*]}`\sggk \RES; `\bb E^{\diamond}`\bb E_b]
+\efig
+\end{equation}
+which may serve as an alternative and more direct (but less comprehensive) construction of $\bb E^{\diamond}$.
+
+\begin{rem}\label{big:dia:up}
+Appending (\ref{edb:eb:com}) to the left square in (\ref{diag-diamond-interpol}), we obtain the upper portion of (\ref{sum:narr}) (the homomorphism $\Theta$ is given in (\ref{hom:theta})).
+\end{rem}
+
+\begin{rem}\label{eb:not:eg}
+The homomorphism $\bb E_b$ will be used in the construction of motivic Milnor fiber in \S~\ref{section:milnor}, but not  $\bb E_g$, because it does not quite commute with $\bb E^{\diamond}$ (say, by (\ref{off:fac:A}), $\bb E_g([1]) = [\A]^{-1}$ whereas $\bb E^{\diamond}([1]) = \bb E_b([1]) = 1$). It is intriguing to ponder how $\bb E_g$ fits in with the grand scheme of things (more on this in Remark~\ref{g:comm:alm} below).
+\end{rem}
+
+
+As in the formalized versions of \cite{Forey:Yin} and \cite{FY:Fubini}, objects of $\RES$ are realized as varieties through finite Kummer coordinates; no cross-section of $\Gamma$ is used. Suppose that $\bb S$ contains an element $t$ with $\vv(t) = 1$ and that $\vv(\VF(\bb S)) = \Z$ (in this paper $\bb S$ is $\C\dpar t$ or $\R \dpar t$). Every $a/N \in \Q$ is then definable, as the solution of $N\gamma = a$. For $q \in \Q$ let $L_q = q^\sharp \uplus \{0_q\}$ be the one-dimensional residue vector space whose nonzero part is $q^\sharp$. Every object of $\RES$ is a finite disjoint union of definable subsets of products $\prod_{j=1}^n L_{a_j/N}$ with $N \geq 1$ and $a_j \in \Z$.
+
+\begin{exam}\label{exam:pui:C}
+The procyclic group $\hat {\mu} = \lim_N \mu_N$, with the transition maps $\zeta \efun \zeta^{M/N}$ for $N \mid M$, is identified with the Galois group $\gal(\puC / \C \dpar t)$: if $\tau_N$ is an $N$th root of $t$, then $\sigma(\tau_N)/\tau_N \in \mu_N$ does not depend on the choice of $\tau_N$, and these ratios form a compatible system. The same group is identified with the group of automorphisms of $\RV(\puC)$ over $\RV(\C\dpar t)$ (\cite[Remark~7.2]{FY:Fubini}). If $r = \rv(\tau_N)$, then every $u \in \RV(\puC)$ of value $a/N$ is $c\,r^a$ for a unique $c \in \C^\times$, and $\sigma = (\sigma_N)_N$ sends $c\,r^a$ to $c\,\sigma_N^a r^a$.
+\end{exam}
+
+\begin{defn}\label{kummer:coord}
+Let $N \geq 1$ and
+\[
+T_N = \set{r \in \RV \given r^N = \rv(t)},
+\]
+on which $\mu_N$ acts simply transitively. For $r \in T_N$ and $a_1, \ldots, a_n \in \Z$, the \memph{Kummer coordinates} are the bijection
+\[
+g_r : \prod_{j=1}^n L_{a_j/N} \fun \K^n, \qquad (u_j)_j \efun (u_j / r^{a_j})_j,
+\]
+with $0_q \efun 0$. If $U \sub \prod_j L_{a_j/N}$ is definable, then $g_r(U)$ is constructible. Replacing $r$ by $\zeta r$, $\zeta \in \mu_N$, changes $g_r(U)$ by the linear automorphism $(x_j)_j \efun (\zeta^{-a_j} x_j)_j$; replacing $N$ by a multiple $M$, each $a_j$ by $a_jM/N$, and $r$ by an element of $T_M$ changes it by such an automorphism too.
+\end{defn}
+
+Instead of the bipolar twistoid decompositions of the arXiv version of \cite{Forey:Yin}, we use monomial decompositions. For a matrix $M = (m_{ab}) \in \mgl_n(\Z)$ write
+\[
+h_M : \RV^n \fun \RV^n, \qquad (h_M(u))_a = \prod_b u_b^{m_{ab}};
+\]
+thus $h_M^{-1} = h_{M^{-1}}$ and $\vrv(h_M(u)) = M\vrv(u)$. For $I \sub \Gamma^\ell$, let $I^\sharp$ be its full preimage in $\RV^\ell$ under $\vrv$. By \cite[Lemma~5.1]{Forey:Yin}, every definable set $U \sub \RV^n$ admits a \memph{monomial decomposition}: a finite definable partition $(U_i)_i$ of $U$, induced by a partition of $\vrv(U)$, together with matrices $M_i \in \mgl_n(\Z)$, integers $0 \leq m_i \leq n$, and nonempty definable sets $V_i \sub \RV^{m_i}$, $I_i \sub \Gamma^{\ell_i}$, where $\ell_i = n - m_i$, such that
+\[
+\vrv(V_i) = \{\beta_i\}, \qquad h_{M_i}(U_i) = V_i \times I_i^\sharp.
+\]
+The sets $U_i$ are called \memph{monomial pieces}. Since $h_{M_i}$ is a definable bijection, $V_i$ is an object of $\RES$ and $[U_i] = [V_i \times I_i^\sharp]$.
+
+
+\section{Motivic Milnor fiber}\label{section:milnor}
+
+In this section we first specialize the integration theory above to henselian subfields of $\bb U$, such as the field $\puR$ of  real Puiseux series. This is followed by a discussion on how to construct various Grothendieck rings, especially those in real algebraic geometry. We then adapt  \cite[\S~8]{Forey:Yin} to the current context and show that   the real motivic zeta function and thence the motivic Milnor fiber can be recovered from an object of  $\VF_*$, namely the nonarchimedean Milnor fiber. Our method, when combined with the virtual Poincar\'e polynomial of real varieties, yields a new invariant.
+
+
+\subsection{Specialization to henselian subfields}\label{section:spec:hen}
+
+The descent procedure described here is based on \cite[\S~12]{hrushovski:kazhdan:integration:vf}. We work in $\bb U$ with the parameter space $\bb S = \R \dpar{ t }$.
+
+It may seem at first glance that we may as well take $\bb S = \puR$  since every element in $\puR$ is, after all, definable over $\R \dpar t$. However, generally speaking, elements in $\puR$ are definable over $\R \dpar t$ only in $\puR$, not in $\bb U$, in other words, they are not quantifier-free definable over $\R \dpar t$ in $\puR$ (to define them one needs to use the ordering, which is not quantifier-free definable, and this point will come up again in \S~\ref{sec:tcon}).
+
+Let $\bb M$ be a  substructure of $\bb U$ in which the map $\rv$ is surjective. Recall that the substructure $\bb S = \R \dpar{ t }$ is regarded as a part of the language and hence all other substructures contain it. The main case of interest is $\bb M = \puR$ (see also \cite[\S~8.1]{Forey:Yin}).
+
+If $X \sub \VF^n  \times \RV^m$ is a definable (and hence quantifier-free definable) set then the \memph{trace} of $X$ in $\bb M$, denoted by $X(\bb M)$, is the set of $\bb M$-rational points of $X$, that is,
+\[
+X(\bb M) = X \cap (\VF(\bb M)^n  \times \RV(\bb M)^m).
+\]
+Such a trace is also called a \memph{constructible set} in $\bb M$ since it is indeed quantifier-free definable in $\bb M$. Note that, however, if $f : X \fun \Gamma$ is a definable function then the image $f(X(\bb M))$  is not necessarily a set in $\Gamma(\bb M)$, but rather a set in the divisible hull $\Q \otimes \Gamma(\bb M)$  of $\Gamma(\bb M)$. For instance, if $\bb M = \C \dpar t$ then $\Gamma(\bb M) = \Z$ and hence $\gamma \in \Gamma$ is definable if and only if $\gamma \in \Q \otimes \Gamma(\bb M) = \Q$. On the other hand, if $X$ is a set in $\Gamma$ and $f$ is a piecewise $\mgl_k(\Z)$-transformation on $X$ with constant $\Gamma(\bb M)$-terms then $f(X(\bb M))$ is of course a set in $\Gamma(\bb M)$; this is the situation in the $\Gamma$-categories (see \cite[Remark~3.15]{Forey:Yin}).
+
+
+Assume  that the valued field $(\VF(\bb M), \OO(\bb M))$  is henselian. This is equivalent to the condition that $\bb M$ is definably closed and $\Gamma(\bb M)$ is nontrivial (see \cite[Example~12.8]{hrushovski:kazhdan:integration:vf} or  \cite[Lemma~2.11]{Forey:Yin}). It follows that $\bb M$ is \memph{functionally closed}, that is,  for any definable sets $X$, $Y$ and any definable function $f : X \fun Y$ (no $\Gamma$-coordinates are allowed), $f(X(\bb M)) \sub Y(\bb M)$; in particular, a definable bijection restricts to a bijection between the traces, since its inverse is definable too. The image $f(X(\bb M))$ need not be constructible in $\bb M$: for $\bb M = \puR$ and $f(x) = x^2$ on $\VF$, it is the set of nonnegative elements of $\puR$, whereas a definable subset of $\VF$ contains or omits all nonzero points sufficiently close to $0$.
+
+
+The rest of this subsection is devoted to explaining the middle portion of (\ref{sum:narr}):
+\begin{equation}\label{hen:sum}
+\bfig
+  \hSquares(0,0)/->`->`->`->`->`->`->/<400>[{\ggk \VF_*}`{\ggk \RV[*]/(\bm P - 1)}`{\sggk \RES}`{\ggk \VF_{\bb M}}`{\ggk \RV_{\bb M}[*]/(\bm P - 1)}`{\sggk \RES_{\bb M}}; \int`\bb E_b`-/ {\gF_{\bb M}}`-/{\gR_{\bb M}}`-/{\gR_{\bb M}}`\int_{\bb M}`\bb E_{b, \bb M}]
+\efig
+\end{equation}
+where $\bb E_{b}$, $\bb E_{b, \bb M}$ can be replaced by  $\bb E_{g}$, $\bb E_{g, \bb M}$ if $[\A]$ is inverted in the right column.
+
+\begin{defn}[$\bb M$-constructible categories]\label{def:hen:cat}
+An object of the category $\RV_{\bb M}[k]$ is a pair of the form $\bm U(\bb M) = (U(\bb M),  f \rest U(\bb M))$, where $\bm U = (U, f) \in \RV[k]$. A morphism $\bm U(\bb M) \fun \bm V(\bb M)$ of $\RV_{\bb M}[k]$ is a bijection of the form $F \rest U(\bb M)$, where $F : \bm U' \fun \bm V'$ is an $\RV[k]$-morphism between the restrictions of $\bm U$, $\bm V$ to definable sets $U'$, $V'$ with $U(\bb M) \sub U' \sub U$ and $V(\bb M) \sub V' \sub V$; by functional closedness, $F$ restricts to a bijection $U(\bb M) = U'(\bb M) \fun V'(\bb M) = V(\bb M)$. There need not be any $\RV[k]$-morphism between $\bm U$ and $\bm V$ themselves.
+
+The categories $\VF_{\bb M} = \bigcup_k \VF_{\bb M}[k]$, $\Gamma_{\bb M}[k]$, $\RES_{\bb M}[k]$, etc., are formulated analogously.
+\end{defn}
+
+
+We call $\gsk \VF_{\bb M}$,  etc.,  \memph{$\bb M$-constructible Grothendieck semirings} associated with $\bb M$.
+
+Since $\bb M$ is functionally closed, the following binary relation is well-defined and is indeed a semiring congruence relation:
+\[
+\gF_{\bb M} = \set{([A], [B]) \in (\gsk \VF_*)^2 \given [A(\bb M)] = [B(\bb M)] \text{ in } \gsk \VF_{\bb M} }.
+\]
+The semiring congruence relations $\gR_{\bb M} \sub (\gsk \RV[*])^2$,  $\gG_{\bb M} \sub (\gsk \Gamma[*])^2$ are defined analogously. The restriction of $\gR_{\bb M}$ to $(\gsk \RES[*])^2$ and the corresponding ideal of $\sggk \RES$ are both still denoted by $\gR_{\bb M}$. We have $\gsk \VF_{\bb M} \cong {\gsk \VF_*} / \gF_{\bb M}$, etc.
+
+
+Suppose that $([A], [B]) \in \gF_{\bb M}$. By the definition of  $\VF_{\bb M}$, we can find a  $\VF_*$-morphism  $F : A'\fun B'$ with $A(\bb M) \sub A' \sub A$ and $B(\bb M) \sub B' \sub B$ that witnesses this (there may not exist a $\VF_*$-morphism between $A$ and $B$, though). Let $A'' = A \mi A'$ and $B'' = B \mi B'$. By Theorem~\ref{main:prop}, there are $\bm U, \bm V \in \RV[*]$ such that $[A''] = [{\bb L}{\bm U}]$ and $[B''] = [{\bb L}{\bm V}]$. By functional closedness, if $\bm U(\bb M) \neq \0$ then ${\bb L}\bm U (\bb M) \neq \0$ and hence $A''(\bb M) \neq \0$, which contradicts the choice of $A''$. So $\bm U(\bb M) = \0$ and similarly $\bm V(\bb M) = \0$. This means that $([\bm U], [\bm V]) \in \gR_{\bb M}$, in other words, $\int_+ [A''] = \int_+ [B'']$ modulo $\gR_{\bb M}$. Therefore,
+\[
+\int_+ [A] = \int_+ [A'] + \int_+ [A''] =_{\gR_{\bb M}} \int_+ [B'] + \int_+ [B''] = \int_+ [B].
+\]
+Conversely, by a similar reasoning, if $([\bm U], [\bm V]) \in \gR_{\bb M}$ then ${\bb L}{\bm U}(\bb M)$, ${\bb L}{\bm V}(\bb M)$ are isomorphic in $\VF_{\bb M}$, in other words, $([{\bb L}{\bm U}], [{\bb L}{\bm V}]) \in \gF_{\bb M}$. So $\int$ induces an isomorphism $\int_{\bb M}$ between $\ggk \VF_{\bb M}$ and $\ggk \RV_{\bb M}[*]/(\bm P - 1)$.
+
+Next, let $\gR_{\bb M} \otimes \gG_{\bb M}$ be the semiring congruence relation on $\gsk \RES[*] \otimes \gsk \Gamma[*]$ generated by $\gR_{\bb M}$ and $\gG_{\bb M}$. By the universal mapping property of tensor product, there exists a canonical isomorphism
+\[
+\gsk \RES[*] \otimes \gsk \Gamma[*] / \gR_{\bb M} \otimes \gG_{\bb M} \cong \gsk \RES_{\bb M}[*] \otimes_{\gsk \Gamma^{\fin}_{\bb M}[*]} \gsk \Gamma_{\bb M}[*].
+\]
+So the assignment (\ref{assgn:Psi})  induces a $\gsk \Gamma^{\fin}_{\bb M}[*]$-linear map
+\begin{equation*}
+  \Psi_{\bb M}: \gsk \RES[*] \otimes \gsk \Gamma[*] / \gR_{\bb M} \otimes \gG_{\bb M} \fun \gsk \RV[*] / \gR_{\bb M} \cong \gsk \RV_{\bb M}[*].
+\end{equation*}
+Since $\Psi$ is surjective (Proposition~\ref{red:D:iso}), so is $\Psi_{\bb M}$. Groupifying, $\Psi_{\bb M}$ induces a surjection onto $\ggk \RV_{\bb M}[*]$.
+
+Finally,  suppose that $\Gamma(\bb M)$ is divisible,  for instance, $\bb M=\puR$. By \omin-minimal cell decomposition and induction on dimension,  for any $I, J \in \Gamma [*]$, if $I(\bb M) = J(\bb M)$ then $\chi_b(I) = \chi_b(J)$ and $\chi_g(I) = \chi_g(J)$, and hence this is so if, more generally, $([I], [J]) \in \gG_{\bb M}$. So $\ggk \Gamma_{\bb M}[*]$ also admits two ring homomorphisms into $\Z$. The homomorphisms $\bb E_b$, $\bb E_g$ induce ring homomorphisms $\bb E_{b, \bb M}$, $\bb E_{g, \bb M}$ from $\ggk \RV_{\bb M}[*]/(\bm P - 1)$ into $\sggk \RES_{\bb M}$ (into $\sggk \RES_{\bb M}[[\A]^{-1}]$ for $\bb E_{g, \bb M}$), which are then given on the elements $\Psi_{\bb M}(x \otimes y)$ by (\ref{eb:eg:defn}). Indeed, it is enough to show that $\bb E_b$, $\bb E_g$ send the kernel of $\ggk \RV[*] \fun \ggk \RV_{\bb M}[*]$ into $\gR_{\bb M}$. If $\bm U(\bb M) \cong \bm V(\bb M)$, witnessed by $F : \bm U' \fun \bm V'$ as in Definition~\ref{def:hen:cat}, then $[\bm U] - [\bm V] = [\bm U \mi \bm U'] - [\bm V \mi \bm V']$ in $\ggk \RV[*]$, and $(U \mi U')(\bb M) = (V \mi V')(\bb M) = \0$. So the kernel is generated by the classes $[\bm U]$ with $\bm U(\bb M) = \0$. For such a $\bm U$, take a monomial decomposition $h_{M_i}(U_i) = V_i \times I_i^\sharp$ (see the paragraph after Definition~\ref{kummer:coord}). Since $h_{M_i}$ and its inverse are monomial maps, $V_i(\bb M) \times I_i^\sharp(\bb M) = \0$. The nonempty set $I_i$ is definable over $\Q \otimes \Gamma(\bb S)$, which is an elementary substructure of $\Gamma$ as a divisible ordered group and is contained in $\Gamma(\bb M)$; so $I_i$ has a point in $\Gamma(\bb M)$, and $I_i^\sharp(\bb M) \neq \0$ because $\rv$ is surjective in $\bb M$. Hence $V_i(\bb M) = \0$, that is, $[V_i] \in \gR_{\bb M}$, and so
+\[
+\bb E_b([\bm U]) = \sum_i \chi_b(I_i)[V_i][\G_m]^{\ell_i} \in \gR_{\bb M};
+\]
+likewise for $\bb E_g$.
+
+
+\subsection{Grothendieck rings in real and complex geometry}\label{sect:Groth:real}
+
+The complexification of a  variety $X$ over $\R$ is denoted by $X \otimes_{\R}\C$, which is a variety over $\C$ endowed with an antiholomorphic involution coming from the complex conjugation $\bm c$ over $\C$; the Grothendieck ring of the corresponding category is denoted by $\ggk^{\bm c} \Var_{\C}$. Conversely, to every quasi-projective variety $Y$ over $\C$ endowed with an antiholomorphic involution there corresponds a unique variety $X$ over $\R$ such that $Y \cong X \otimes_{\R}\C$. So extension of scalars induces an isomorphism $\ggk\Var_{\R} \to \ggk^{\bm c}\Var_{\C}$.
+
+Taking the fixed points of the set $X(\C)$ of the complex points of a variety $X$ over $\R$ under the complex conjugation gives a real
+variety in the sense of \cite{BCR}; this is denoted by $X(\R)$. Such sets of real points of varieties over $\R$, considered with their sheaves of regular functions over $\R$, form the category $\RVar$ of real  varieties, and taking  real points induces a surjective homomorphism $\ggk\Var_{\R} \to \ggk{\RVar}$ with kernel generated by the varieties without real points (see \cite[Corollary~1.11]{GF:MA}).
+
+
+We consider also an equivariant version of the Grothendieck ring of complexified varieties over $\R$, taking into account  group actions by roots of unity that are compatible with the complex conjugation.
+
+\begin{nota}
+Denote the dihedral group $\gal(\C / \R) \ltimes \mu_n$ by $\delta_n$, where the $\gal(\C / \R)$-action  on $\mu_n$ corresponds to taking the inverse. Set $\hat {\delta} = \lim_n \delta_n$, which is canonically isomorphic to $\gal(\puC / \puR) \ltimes \hat \mu$, where the action of $\gal(\puC / \puR)$ on $\hat \mu$ corresponds again to taking the inverse. It may also be identified with the Galois group $\gal(\puC / \R \dpar t)$. More explicitly, if $\sigma = (\sigma_n)_{n\geq 1}$ is a coherent system of roots of unity, then it acts on a complex Puiseux series $\phi=\sum_k a_k t^{k/m}$ by
+$\sigma \cdot \phi=\sum_k a_k \sigma_m^k t^{k/m}$. The conjugation automorphism of $\puC$ is also denoted by $\bm c$. It acts on $\phi$ by $\bm c \cdot \phi= \sum_k \overline a_k t^{k/m}$.
+\end{nota}
+
+\begin{lem}\label{chch} For any element $\sigma$ of $\hat \mu$, the relation $\bm c \sigma \bm c \sigma = 1$ holds in $\hat \delta$.
+\end{lem}
+
+\begin{proof} Denote by $\xi=(\xi_n)_{n\geq 1}$ the topological generator of $\hat \mu$ given by $\xi_n=\exp ({2i\pi /n})$. So the orbit of $\xi$ is dense in the topological group $\hat \mu$. The equality $\overline{\xi_n \overline{\xi_n z}} =z$ holds for any $n\geq 1$ and any  $z \in \C$, which implies that $\bm c \xi \bm c \xi = 1$ in $\hat \delta$. Moreover, for any integer $m \geq 0$,
+\[
+\bm c \xi^{m+1} \bm c  \xi^{m+1} =\bm c \xi^{m} (\xi \bm c \xi) \xi^m =\bm c \xi^{m} \bm c (\bm c \xi \bm c  \xi )\xi^{m} = \bm c \xi^{m} \bm c \xi^{m},
+\]
+and hence, by induction, the relation $\bm c \xi^{m} \bm c \xi^{m} = 1$ holds for any $m$. So the relation $\bm c \sigma \bm c \sigma = 1$ holds for any element of $\hat \mu$ because $\xi$ is a topological generator of $\hat \mu$.
+\end{proof}
+
+\begin{defn}\label{ct:var:over:R}
+A $\hat \delta$-action $\hat h$ on a complexified variety $X$ over $\R$ is \memph{good} if it factors through some $\delta_n$-action and the induced $\gal(\C / \R)$-action is the canonical antiholomorphic involution.
+
+The category of complexified varieties over $\R$ with good $\hat \delta$-actions consists of objects of the form $\bm X = (X, \hat h)$, where $X$ is a complexified quasi-projective variety over $\R$ and $\hat h$ is a good $\hat \delta$-action on $X$, and $\hat \delta$-equivariant morphisms between such objects.
+
+The Grothendieck ring of this category is denoted by  $\ggk^{\flat, \hat \delta}\Var_{\R}$. The ring $\gdv$ is the quotient of $\ggk^{\flat, \hat \delta}\Var_{\R}$ by the ideal generated by the elements of the form
+\begin{equation}\label{compl:flat}
+[\bm X \times ( \A^n_\C, \hat h)] - [\bm X \times (\A^n_\C, \bm c)],
+\end{equation}
+where $\hat h$ is a good linear $\hat \delta$-action.
+\end{defn}
+
+\begin{rem}\label{rem-inv}
+Fix a topological generator $\xi$ of $\hat\mu$. By Lemma~\ref{chch}, the assignment $\bm c \efun \bm c\xi$, $\sigma \efun \sigma$ for $\sigma \in \hat\mu$, defines an automorphism $\phi$ of $\hat\delta$, and $\phi^2$ is conjugation by $\xi^{-1}$. Let $\bm X = (X, \hat h)$ be a complexified variety over $\R$ with a good $\hat \delta$-action. Then $\hat h \circ \phi$ is a good $\hat\delta$-action on $X$ for the real structure $\bm c\,\hat h(\xi)$, which in general differs from the given one; write $\bm X^{\phi}$ for the resulting object. Since $\phi^2$ is inner, $\hat h(\xi^{-1})$ is an isomorphism from $\bm X$ onto $(\bm X^{\phi})^{\phi}$; another topological generator has the form $\xi\rho^2$, and changes $\bm X^{\phi}$ only by the isomorphism $\hat h(\rho^{-1})$. So $[\bm X] \efun [\bm X^{\phi}]$ is an involution that does not depend on $\xi$. It respects products and the scissor relations, and it sends the elements (\ref{compl:flat}) to elements of the same form, since an antilinear involution of $\C^n$ is linearly conjugate to the standard one. This gives a natural ring involution of $\ggk^{\flat, \hat \delta}\Var_{\R}$ and of $\gdv$.
+\end{rem}
+
+An arc $\spec \C \dbra t \fun X$ on a variety $X$ over $\C$ may have branches, which are represented by complex Puiseux series in $\puC$. Galois actions over $\C \dbra t$ on these branches encode certain information on the singularity in question and hence are an integral part of the construction in \cite{hru:loe:lef}. These Galois actions are gone when we restrict to real branches of real arcs, corresponding to the  pair $\puR$ and $\R \dbra t$, albeit a faint trace remains.
+
+
+\begin{rem}\label{shat:section}
+By Example~\ref{exam:pui:C}, $\hat \mu$ acts transitively, through $\mu_N$, on the $N$th roots of $t$ in $\puC$, and $\mu_N$ acts on them simply transitively; the group $\hat\delta \cong \gal(\puC / \R\dpar t)$ acts on them as well, the conjugation $\bm c$ fixing the real ones.
+
+In contrast, $\gal(\puR / \R \dpar t)$ is trivial: in $\puR$ the element $t$ has only one positive $N$th root, and only one $N$th root at all if $N$ is odd. Nevertheless, if $n$ is even then $\R \dpar{t^{1/n}}$ contains the two roots $\pm t^{1/n}$, and its automorphisms over $\R \dpar t$ form a group of order $2$, generated by $t^{1/n} \efun -t^{1/n}$, which fixes $\R \dpar{t^{2/n}}$.
+\end{rem}
+
+\refstepcounter{thm}\label{Rvar:mu2}
+\refstepcounter{equation}\label{real:flat}
+\refstepcounter{thm}
+\refstepcounter{thm}\label{def:mu2:var}
+
+\begin{lem}\label{mu2:var}
+Taking real points, $(X, \hat h) \efun X(\R)$, induces a surjective ring homomorphism
+\begin{equation}\label{down:mu2}
+ \Xi : \ggk^{\hat \delta}\Var_{\R} \fun \ggk \RVar.
+\end{equation}
+\end{lem}
+\begin{proof}
+Forgetting the $\hat\mu$-action turns a complexified variety over $\R$ with a good $\hat\delta$-action into a complexified variety over $\R$, that is, a variety over $\R$. This respects products and the scissor relations, and the two terms of (\ref{compl:flat}) have the same image $X \times \A^n_\C$, since a good linear action induces the canonical antiholomorphic involution on $\A^n_\C$. So forgetting the action gives a ring homomorphism $\Phi : \ggk^{\hat \delta}\Var_{\R} \fun \ggk \Var_{\R}$, and $\Xi$ is its composition with the surjective homomorphism $\Xi_{\R} : \ggk\Var_{\R} \fun \ggk\RVar$ of taking real points. It is surjective, since every quasi-projective variety over $\R$, with the trivial $\hat\mu$-action, is an object of the category of Definition~\ref{ct:var:over:R}.
+\end{proof}
+
+\begin{figure}[htb]
+\begin{equation}\label{tauhat:forget}
+\bfig
+\iiixii(0,0)/->`->`->`->`->`->`->/<800,400>[{\ggk^{\flat,\hat \delta}\Var_{\R}}`{\ggk^{\hat \delta}\Var_{\R}}`{\ggk\Var_{\R}}`{\ggk^{\flat, \hat \mu}\Var_{\C}}`{\ggk^{\hat \mu}\Var_{\C}}`{\ggk\Var_{\C}};`\Phi`````]
+\morphism(1600,400)/->/<800,0>[{\ggk\Var_{\R}}`{\ggk\RVar};\Xi_{\R}]
+\efig
+\end{equation}
+\end{figure}
+In \cite{hru:loe:lef}, similar Grothendieck rings $\ggk^{\flat, \hat \mu}\Var_{\C}$, $\ggk^{\hat \mu}\Var_{\C}$ are defined for categories of varieties over $\C$. We summarize the situation in the diagram (\ref{tauhat:forget}), where the horizontal arrows on the left are the quotient maps, those on the right are the forgetful homomorphisms, the vertical arrows are obtained by forgetting the antiholomorphic (that is, the real) structure, and $\Xi_{\R}$ is obtained by taking real points. The diagram commutes, and $\Xi = \Xi_{\R} \circ \Phi$.
+
+
+\begin{rem}[Polynomial realizations]\label{rem:beta}
+There is a unique ring homomorphism $\beta: \ggk \RVar \fun \Z[u]$ that coincides with the Poincar\'e polynomial
+$\sum_{i \in \N} \dim H_i(X,\F_2)u^i$ for compact nonsingular real varieties $X$; see \cite{mccrory:paru:virtual:poin}. We will say more about the virtual Poincar\'e polynomial in \S~\ref{vPp}.
+\end{rem}
+
+
+\subsection{Piecewise retraction to $\RES$}
+
+We now proceed to replicate the construction in \cite[\S~8]{hru:loe:lef} so as to recover the motivic zeta function with coefficients in $\gdv[[\A]^{-1}]$ and the corresponding motivic Milnor fiber; many arguments are formally the same, hence we shall be brief. We then take real points, which specializes these to $\ggk\RVar[[\A]^{-1}]$ and gives the real motivic zeta function and Milnor fiber without resolution of singularities.
+
+
+For the remainder of this section we  work in $\puC$ with $\bb S = \R \dpar t$.
+
+
+As in \cite[Notation~7.3]{FY:Fubini} (see also \cite[\S~4.3]{hru:loe:lef}), Kummer coordinates give a homomorphism
+\begin{equation}\label{hom:theta}
+\Theta : \sggk \RES \fun \gdv.
+\end{equation}
+For $U \in \RES$ contained in $\prod_j L_{a_j/N}$, let $r = \rv(t^{1/N})$, with $t^{1/N} \in \puR$ positive. Then $\Theta([U])$ is the class of the complexified variety $g_r(U(\puC)) \sub \C^n$ over $\R$, on which $\sigma \in \hat\mu$ acts by $x_j \efun \sigma_N^{a_j}x_j$ and $\bm c$ by complex conjugation; this is a good $\hat\delta$-action, since $\bm c$ fixes $r$ and $U$ is defined over $\R\dpar t$. The other real root $-t^{1/N}$, for $N$ even, changes the coordinates by the signs $(-1)^{a_j}$, which commute with this action, and a larger $N$ gives the same coordinates, so the class does not depend on these choices. As in \cite[Notation~7.3]{FY:Fubini}, the assignment respects products and the scissor relations, and the relation $[q^\sharp] = [\G_m]$ of $\sggk\RES$ goes into the ideal (\ref{compl:flat}), since $L_{a/N}$ goes to the line $\A^1_\C$ with the linear action $x \efun \sigma_N^a x$.
+
+\begin{rem}\label{first:theta}
+A variant of $\Theta$ over $\puR$ will appear below. To show that $\Theta$ is injective, we may simply follow the argument in the proof of \cite[Proposition~4.3.1]{hru:loe:lef}. For surjectivity, however, some modification is needed, and how much of it is needed varies.
+
+For $\Theta$ it is quite simple. Let $[(X,\hat h)] \in \ggk^{\hat \delta}\Var_{\R}$ with $\hat h$ factoring through a $\delta_n$-action. We may assume that $X$ is quasi-projective and that $\delta_n$ permutes its irreducible components transitively. The induced $\mu_n$-action on $X$ gives a quotient variety $X / \mu_n$, which is also quasi-projective and carries an antiholomorphic involution and hence is defined over $\R$. Then the Kummer-theoretic construction in the proof of \cite[Proposition~4.3.1]{hru:loe:lef} yields a $U \in \RES$ with $\Theta([U]) = [(X, \hat h)]$.
+
+The situation in $\puR$ is  trickier, due to how the category $\RES_{\puR}$ is formulated in Definition~\ref{def:hen:cat}. The same Kummer coordinates, with $t^{1/N} \in \puR$, carry $U(\puR)$, for $U \in \RES$, onto the set $g_r(U(\puC)) \cap \R^n$ of real points, so that $\Xi(\Theta([U])) = [g_r(U(\puR))]$. This class depends only on the isomorphism class of $U(\puR)$ in $\RES_{\puR}$:
+\begin{itemize}
+\item if $U' \sub U$ is definable and $U(\puR) \sub U'$, then $U'(\puR) = U(\puR)$, and so $\Xi(\Theta([U'])) = \Xi(\Theta([U]))$;
+\item a morphism from $U(\puR)$ to $V(\puR)$ is the restriction of a definable bijection $F : U' \fun V'$ with $U(\puR) \sub U' \sub U$ and $V(\puR) \sub V' \sub V$, and then $\Theta([U']) = \Theta([V'])$.
+\end{itemize}
+The scissor relations and products of $\RES_{\puR}$ are traces of those of $\RES$, and $\Xi \circ \Theta$ respects them and vanishes on $[\gamma^\sharp] - [\G_m]$. So $[U(\puR)] \efun \Xi(\Theta([U]))$ defines a ring homomorphism
+\begin{equation}\label{theta:puR}
+  \Theta_{\puR} : \sggk \RES_{\puR} \fun \ggk\RVar
+\end{equation}
+such that the diagram
+\begin{equation}\label{real:RV:com}
+\bfig
+\Square(0,0)/->`->`->`->/<400>[{\sggk \RES}`{\gdv}`{\sggk \RES_{\puR}}`{\ggk\RVar}; \Theta`\Xi_{\puR}`\Xi`{\Theta_{\puR}}]
+\efig
+\end{equation}
+commutes, where $\Xi_{\puR}$ is just the ring homomorphism $-/{\gR_{\puR}}$ with $\bb M = \puR$ in (\ref{hen:sum}). So $\Theta_{\puR}$ is surjective.
+\end{rem}
+
+\begin{rem}\label{note:vol}
+Appending (\ref{real:RV:com}) to (\ref{hen:sum}) with $\bb M = \puR$, we derive  two volume operators
+\[
+\Vol^{\R}: \ggk \VF_*\to^{\Vol^{\hat \delta} = \Theta \circ \bb E_{b} \circ \int} \gdv \to^{\Xi} \ggk\RVar
+\]
+and
+\[
+\Vol_{\puR} : \ggk \VF_{\puR} \to^{\Theta_{\puR} \circ \bb E_{b, \puR} \circ \int_{\puR}} \ggk\RVar,
+\]
+satisfying $\Vol^{\R} = \Vol_{\puR} \circ (- /\gF_{\puR})$. Also, by Proposition~\ref{base:Eb:Eg} (see \cite[Notation~5.2]{Forey:Yin}), for any $\bm U \in \RV[*]$ and any monomial decomposition $h_{M_i}(U_i) = V_i \times I_i^\sharp$ of $\bm U$ (see the paragraph after Definition~\ref{kummer:coord}), we have
+\begin{equation}\label{twist:C}
+  (\Theta \circ \bb E_b)([\bm U]) = \sum_i \chi_b(I_i)\, \Theta([V_i])[\G_m]^{\ell_i} \in \gdv.
+\end{equation}
+The right-hand side does not depend on the decomposition, since $\bb E_b$ does not.
+
+We can also consider changing $\bb E_b$ to $\bb E_g$ (see Remark~\ref{g:comm:alm}).
+\end{rem}
+
+For any ring $R$, let $R[T^{\Q}]$ denote the ring of Puiseux polynomials over $R$, that is, the group ring of $\Q$ over $R$.
+Consider the subring $\gdv[[\A]^{-1}][T, T^{-1}]$ of $\gdv[[\A]^{-1}][T^{\Q}]$. The canonical image of $\gdv[T^{\Q}]$ in  $\gdv[[\A]^{-1}][T^{\Q}]$ is still denoted as such. The assignment $T \efun [\A]$ determines a ring homomorphism
+\begin{equation}\label{pui:laurent}
+ \bm \eta: \gdv[[\A]^{-1}][T, T^{-1}] \fun \gdv[[\A]^{-1}].
+\end{equation}
+
+
+Let $\bm U = (U, f, \omega) \in \mgRV^{\db}[k]$, where $U \sub \RV^n$ and $f = (f_1, \ldots, f_k)$, and write $\omega_f(x) = \omega(x) + \sum_{j} \vrv(f_j(x))$ for $x \in U$. Following the discussion leading to \cite[(8.2)]{Forey:Yin}, the set $\omega_f(U \cap \vrv^{-1}(\gamma))$ is finite for every $\gamma \in \vrv(U)$, of size bounded uniformly in $\gamma$, because the $\K$-sort and the $\Gamma$-sort are orthogonal. Listing these values in increasing order gives a finite definable partition of $U$ on each piece of which $\omega_f$ $\vrv$-contracts. Applying the monomial decomposition to each piece, we obtain a finite definable partition $(U_i)_i$ of $U$ with $h_{M_i}(U_i) = V_i \times I_i^\sharp$, as in a monomial decomposition, such that each restriction $\omega_f \rest U_i$ $\vrv$-contracts to a function $\sigma_i : D_i = \vrv(U_i) \fun \Gamma$. Let $D_{i,m} = D_i \cap (m^{-1}\Z)^n$, which is finite since $D_i$ is doubly bounded. We assign to $\bm U$ the expression
+\begin{equation}\label{hm:ass}
+  h_m(\bm U) = \sum_i \Theta([V_i])[\G_m]^{\ell_i} \sum_{\gamma \in D_{i,m}} T^{-m \sigma_i(\gamma)} \in \gdv[[\A]^{-1}][T^{\Q}].
+\end{equation}
+
+
+The ``piecewise retraction'' formula (\ref{hm:ass}) is indeed quite similar to the ``uniform retraction'' formula (\ref{twist:C}). The difference is just that the coefficient $\chi_b(I_i)$ in the latter is replaced by a formal ``counting'' sum $\sum_{\gamma \in D_{i,m}} T^{-m \sigma_i(\gamma)}$ in the former, which also takes the volume form into account. That the ``uniform retraction'' formula does not depend on the choice of the monomial decomposition is simply a consequence of the construction of $\bb E_b$ itself. That  (\ref{hm:ass}) does not depend on the choice of the monomial decomposition and is invariant on isomorphism classes needs an argument. For $w \in \Gamma$ let
+\[
+U^{(m)}_w = \set{u \in U \given \vrv(u) \in (m^{-1}\Z)^n \text{ and } \omega_f(u) = w},
+\]
+an object of $\RES$, nonempty for only finitely many $w$. By \cite[Lemma~8.2]{Forey:Yin}, whose proof applies verbatim with $\bb S = \R \dpar t$,
+\[
+h_m(\bm U) = \sum_w \Theta([U^{(m)}_w])\, T^{-mw},
+\]
+and the right-hand side involves no decomposition (it is here  that we need functional closedness of $\C \dpar{ t^{1/m} }$). Therefore, we have constructed a ring homomorphism
+\[
+\bm h_m : \ggk \mgRV^{\db}[*] \fun  \gdv[[\A]^{-1}][T^{\Q}].
+\]
+
+Let $\ggk^\natural_m \mgRV^{\db}[*]$ denote the subring $(\bm h_m)^{-1}(\gdv[[\A]^{-1}][T, T^{-1}])$ of $\ggk \mgRV^{\db}[*]$. By \cite[Lemma~8.3]{Forey:Yin}, the homomorphism
+\[
+\bm \eta \circ \bm h_m : \ggk^\natural_m \mgRV^{\db}[*] \fun \gdv[[\A]^{-1}]
+\]
+vanishes on $J_{\mathrm{var}} \cap \ggk^\natural_m \mgRV^{\db}[*]$. Note that the ideal $(\bm P_\Gamma)$ of $\ggk \mgRV^{\db}[*]$ in Notation~\ref{pgamma} is now generated by the elements $\bm P_\gamma$ with $\gamma \in \Z^+ = \Gamma^+(\R \dpar t)$.
+
+
+\begin{rem}\label{dia:to:db:dag}
+If $\bm U = (U, f, l) \in \mgRV^{\db}[*]$ with $l \in m^{-1}\Z$ (constant volume form) then the exponents in (\ref{hm:ass}) are all integers and hence $[\bm U] \in \ggk^\natural_m \mgRV^{\db}[*]$. Actually we shall only need the case $l = 0$.
+
+The ring $\bigcap_{m \in \Z^+} \ggk^\natural_m \mgRV^{\db}[*]$ is denoted by $\ggk^\natural \mgRV^{\db}[*]$.
+
+If $\bm A = (A, l) \in \mgVF^\diamond[*]$ with $l$  constant then $\int^\diamond [\bm A]$ may be expressed as $[(U, f, l)]/ J_{\mathrm{var}}$, and hence if $l \in \Z$ then $\int^\diamond [\bm A]$ belongs to the image of $\ggk^\natural \mgRV^{\db}[*]$ in the quotient by $J_{\mathrm{var}}$. In that case,  for every $m \in \Z^+$, the expression $(\bm \eta \circ \bm h_m \circ \int^\diamond)([\bm A]) \in \gdv[[\A]^{-1}]$ makes sense  since $\bm \eta \circ \bm h_m$ vanishes on $J_{\mathrm{var}} \cap \ggk^\natural_m \mgRV^{\db}[*]$.
+\end{rem}
+
+
+Denote by $\RES_{m}$ the full subcategory of $\RES$ such that $U \in \RES_{m}$ if and only if every $\gamma \in \vrv(U)$ is a tuple in $m^{-1} \Z$, or equivalently, $U \in \RES_{m}$ if and only if the action on $U$ of the kernel of the canonical projection $\hat \delta \fun \delta_m$ is trivial.
+
+
+Let $\beta = (\beta_1, \ldots, \beta_n) \in (m^{-1} \Z)^n$ and $A \sub \OO^n \times \RV^l$ be a proper $\beta$-invariant definable set such that $\pvf \rest A$ is finite-to-one. Then $A[m;\beta]$ is an object of $\RES_m$, see \cite[\S~4.2]{hru:loe:lef} for detail. By \cite[Lemma~4.2.1]{hru:loe:lef} (see also \cite[Lemma~8.5]{Forey:Yin}), the element $[A[m;\beta]][\A]^{-m\sum\beta}$ of $\sggk \RES[[\A]^{-1}]$ does not depend on $\beta$; we denote it by $\tilde A[m]$. This fails in $\ggk \RES_m[[\A]^{-1}]$, since $L_\gamma$ is not isomorphic to $L_0$ when $\gamma \notin \Z$.
+
+The localization of $\Theta$ at $[\A]$ is still denoted by $\Theta$. The following result is crucial for recovering the motivic zeta function.
+
+\begin{lem}\label{inv:dir:com}
+$(\bm \eta \circ \bm h_m \circ \int^\diamond)([(A, 0)]) = \Theta (\tilde A[m])$ in $\gdv[[\A]^{-1}]$.
+\end{lem}
+
+To show this lemma, the statement of Theorem~\ref{main:prop:dia} itself is not quite enough. We need the fact that there exists a special $\mVF^\diamond[*]$-morphism $F : (A, 0) \fun (\bb L \bm U, 0)$, called a \memph{special covariant bijection}, with $\bm U \in \RV^{\db}[*]$; see the proof of \cite[Lemma~8.6]{Forey:Yin} for detail.
+
+
+Recall the diagrams (\ref{tauhat:forget}) and (\ref{real:RV:com}). Applying the ring homomorphism  $\Xi = \Xi_{\R} \circ \Phi$, localized at $[\A]$, to both sides of the equality in Lemma~\ref{inv:dir:com}, we get an equality in $\ggk{\RVar}[[\A]^{-1}]$.
+
+
+\subsection{Motivic zeta function and motivic Milnor fiber}\label{subsec:milnor}
+
+Let $X$ be a nonsingular connected variety of dimension $d$ over $\R$ and $f$ a nonconstant morphism, also over $\R$, from $X$ to the affine line. Let $z \in f^{-1}(0)$ be an $\R$-rational point.  Since $X$, $f$, and $z$ are fixed, we shall not always carry them in notation and terminology.
+Let $\pi$ be the reduction map $X(\OO) \fun X(\K)$. The \memph{nonarchimedean Milnor fiber} of $f$ is the set
+\begin{equation}\label{com:nonarch}
+\mdl X = \set{ x \in X(\OO) \given \rv(f(x)) = \rv(t) \text{ and } \pi(x) = z }.
+\end{equation}
+To regard $\mdl X$ as a definable set, choose an étale morphism $q$, defined over $\R$, from a Zariski neighborhood of $z$ in $X$ to $\A^d$ with $q(z) = 0$. By Hensel's lemma, $q$ induces a bijection between $\set{x \in X(\OO) \given \pi(x) = z}$ and $\MM^d$, and we identify $\mdl X$ with its image in $\MM^d$. Since $\mdl X$ is defined in an affine neighborhood of $z$ by conditions over $\R(t)$ and $q$ is defined over $\R$, its image is a definable subset of $\MM^d$, quantifier-free definable by quantifier elimination. In these coordinates $f$ is given on $\MM^d$ by a power series with real coefficients and no constant term, which converges at every point of $\MM^d$ (such a point lies in $(t^{1/n}\C\dbra{t^{1/n}})^d$ for some $n$), so that $f(x') - f(x) \in \MM_1$ whenever $x' - x \in \MM_1^d$. Since $\vv(f(x)) = 1$ for $x \in \mdl X$, it follows that $\mdl X$ is $\beta$-invariant for every $\beta \geq 1$. Thus, $\mdl X$ is an object of $\mgVF^\diamond[d]$ equipped with the constant volume form $0$. The chart $q$ is fixed; the coefficients computed in (\ref{z:coeff:change}) do not depend on it (see \cite[\S~8.2]{Forey:Yin}). We define the  \memph{positive motivic zeta function} of $f$ to be the power series
+\begin{equation}\label{real:zeta}
+Z^{1}(T) = \sum_{m \in \Z^+} \Big(\Xi \circ \bm \eta \circ \bm h_m \circ \int^{\diamond} \Big)([\mdl X]) T^m \in \ggk\RVar[[\A]^{-1}] \dbra T.
+\end{equation}
+
+
+Recall from \S~\ref{sec:intro}, for each $m \in \Z^+$, the set of truncated arcs at $z$:
+\[
+\mdl X_{m} = \set{ \varphi \in X(\C[t] / t^{m+1} ) \given f(\varphi) = t^m \mod t^{m+1} \tand \varphi(0) = z  },
+\]
+which may be considered as a complexified variety over $\R$ with a natural $\delta_m$-action. Taking real points gives rise to a real variety:
+\[
+\mdl X_{m}(\R) = \set{ \varphi \in X(\R[t] / t^{m+1} ) \given f(\varphi) = t^m \mod t^{m+1} \tand \varphi(0) = z  };
+\]
+we denote it by $\mdl X_{m}^1$ to emphasize the sign of $t^m$. Thus $\mdl X_m$ is the complexification of the variety over $\R$ of truncated arcs defined by the same equations (with its reduced structure), and $\mdl X_m^1$ is its set of real points, so that $\Xi([\mdl X_m]) = [\mdl X_m^1]$; the set $\mdl X_m^1$ may be empty while $\mdl X_m$ is not.
+
+\begin{prop}\label{prop:Z1}
+The coefficients of $Z^{1}(T)$ are the classes $[\mdl X^1_m][\A]^{-md}$. Thus $Z^{1}(T)$ is obtained from the zeta function (\ref{old:zeta}), with $[\mdl X_m]$ taken in $\gdv$, by applying $\Xi$ termwise.
+\end{prop}
+\begin{proof}
+By Remark~\ref{dia:to:db:dag}, the expression $(\bm \eta \circ \bm h_m \circ \int^{\diamond} )([\mdl X]) \in \gdv[[\A]^{-1}]$ makes sense, and by Lemma~\ref{inv:dir:com}, we have $(\bm \eta \circ \bm h_m \circ \int^{\diamond} )([\mdl X]) = \Theta(\tilde{\mdl X}[m])$. Notice that
+\[
+\mdl X_{m} \cong \set{ \varphi \in X(\C[t^{1/m}] / t^{(m+1)/m} ) \given \rv(f(\varphi)) = \rv(t) \tand \varphi(0) = z }.
+\]
+Here the truncations are taken in the coordinates of $q$, which identify, for $s = t$ and for $s = t^{1/m}$, the truncated arcs $\varphi \in X(\C[s]/s^{m+1})$ with $\varphi(0) = z$ with the elements of $(s\C[s]/s^{m+1})^d$. So  $\Theta (\tilde{\mdl X}[m]) = [\mdl X_{m}][\A]^{-md}$. So the coefficients of $Z^{1}(T)$ can be recast as
+\begin{equation}\label{z:coeff:change}
+\Big(\Xi \circ \bm \eta \circ \bm h_m \circ \int^{\diamond} \Big)([\mdl X]) = \Xi ([\mdl X_m][\A]^{-md}) = [\mdl X_m^1][\A]^{-md}. \qedhere
+\end{equation}
+\end{proof}
+
+\begin{rem}\label{mu2:failure}
+For $m$ even, the real arc space $\mdl X^1_m$ carries the $\mu_2$-action induced by $t \efun -t$; the motivic zeta function $Z^{G}(T)$ studied in \cite{Fseries} is built from these actions. They are not carried through $\Xi \circ \Theta$, since $\Xi$ forgets the $\hat\mu$-actions.
+
+The motivic zeta function $Z^{G}(T)$ of \cite{Fseries} is shown to be a rational series (the rational formula given therein needs to be revised, though) and hence  one can take the limit as $T$ goes to infinity, as we shall do to $Z^{1}(T)$ too below. In the examples we know, for instance $f = x^2$, where $-\lim_{T \to \infty} Z^G(T)$ is the class of two points with the trivial action, this process of ``taking the limit'' kills off the $\mu_2$-actions on the coefficients of $Z^G(T)$; we do not know whether this holds in general.
+\end{rem}
+
+
+There is the negative counterpart $Z^{-1}(T)$ of $Z^{1}(T)$, obtained by applying the involution of Remark~\ref{rem-inv} before $\Xi$ in (\ref{real:zeta}). Indeed, take for $\xi$ the topological generator in the proof of Lemma~\ref{chch}, with $\xi_m = \exp(2i\pi/m)$. The real points of $\mdl X_m$ for the real structure $\bm c\,\hat h(\xi)$ are the arcs $\gamma$ with $\overline{\gamma}(\bar\xi_m t) = \gamma(t)$, and $\gamma \efun \varphi$, $\varphi(t) = \gamma(e^{\pi i/m}t)$, is an isomorphism from $\mdl X_m$ onto the variety of the arcs $\varphi$ with $f(\varphi) = -t^m \mod t^{m+1}$ and $\varphi(0) = z$, which intertwines the real structures $\bm c\,\hat h(\xi)$ and $\bm c$; so it carries these real points onto the real arcs of this kind. Since the situation is the same, we shall concentrate on the positive one and drop the qualifier ``positive'' from the terminology. We do remark that, although complexification has seen success to some extent, for instance, the result on the Euler characteristics in \cite{McParu:mono} or the fact that the involution defined in Remark \ref{rem-inv} exchanges $Z^{1}(T)$ and $Z^{-1}(T)$ (as observed in \cite[Lemma 3.2]{F-Rfib} for truncated arcs), it is unclear how the duality of ``the positive'' and ``the negative'' here works.
+
+\begin{nota}
+Let $\ggk\RVar[[\A]^{-1}][T]_\dag$ be the localization of $\ggk\RVar[[\A]^{-1}][T]$ with respect to the multiplicative family generated by the elements $1 - [\A]^{a}T^b$, where $a \in \Z$ and $b \in \Z^+$; it may be regarded as a subring of  $\ggk\RVar[[\A]^{-1}] \dbra T$.
+\end{nota}
+
+By (\ref{z:coeff:change}), $Z^{1}(T) = \sum_{m} [\mdl X^1_m][\A]^{-md} T^m$. It is shown in \cite{F1}, using resolution of singularities, that $Z^{1}(T)$ belongs to  $\ggk{\RVar}[[\A]^{-1}][T]_\dag$.
+Letting ``$T$ go to infinity'' as described in \cite[\S~8.4]{hru:loe:lef}, we get a limit
+\begin{equation}\label{pos:mil:no:act}
+\mathscr S^{1} \coloneqq - \lim_{T \limplies \infty} Z^{1}(T) \in \ggk{\RVar}[[\A]^{-1}],
+\end{equation}
+which is understood as the \memph{real motivic Milnor fiber} of $f$. The following result proves the rationality without resolution of singularities, and computes the limit.
+
+
+\begin{thm}\label{direct:mil}
+The zeta function $Z^{1}(T)$ belongs to $\ggk\RVar[[\A]^{-1}][T]_\dag$ and
+\begin{equation}\label{upsi:to:eb}
+ - \lim_{T \limplies \infty} Z^{1}(T) = \Big( \Xi \circ \Theta \circ \bb E^{\diamond} \circ \int^{\diamond} \Big)([\mdl X]) \in \ggk\RVar[[\A]^{-1}].
+\end{equation}
+\end{thm}
+
+\begin{proof}
+The localization of $\Xi$ is a ring homomorphism $\gdv[[\A]^{-1}] \fun \ggk\RVar[[\A]^{-1}]$ that sends $[\A]$ to $[\A]$. So it is compatible with the localization at the elements $1 - [\A]^a T^b$, and with the limit as $T$ goes to infinity, which is computed from degrees and leading coefficients (see \cite[\S~8.4]{hru:loe:lef}).
+
+By Remark~\ref{dia:to:db:dag}, $\int^\diamond[\mdl X] = [\bm U]/J_{\mathrm{var}}$ for some $\bm U = (U, f, 0)$ with $[\bm U] \in \ggk^\natural\mgRV^{\db}[*]$. For such $\bm U$ consider the series
+\[
+Z([\bm U])(T) = \sum_{m \in \Z^+} (\Xi \circ \bm\eta \circ \bm h_m)([\bm U])\, T^m \in \ggk\RVar[[\A]^{-1}] \dbra T,
+\]
+which is $Z^{1}(T)$ for the chosen $\bm U$. It is enough to show that $Z([\bm U])(T)$ belongs to $\ggk\RVar[[\A]^{-1}][T]_\dag$ and that
+\[
+\lim_{T \limplies \infty} Z([\bm U])(T) = -(\Xi \circ \Theta \circ \bb E^\diamond)([\bm U]).
+\]
+
+Both sides are additive. So, taking a monomial decomposition as in (\ref{hm:ass}), we may assume that $h_M(U) = V \times I^\sharp$ with $M \in \GL_n(\Z)$, $\vrv(V) = \{\beta\}$ and $I \sub \Gamma^\ell$ bounded (since $\bm U$ is doubly bounded), and that $\omega_f$ $\vrv$-contracts to a function $\sigma : D = \vrv(U) \fun \Gamma$. Put $v = \Xi(\Theta([V])[\G_m]^\ell)$. By (\ref{edb:eb:com}) and (\ref{twist:C}), and since $\chi_b(I) = \chi(I)$ for the bounded set $I$,
+\[
+(\Xi \circ \Theta \circ \bb E^\diamond)([\bm U]) = \chi(I)\, v.
+\]
+By (\ref{hm:ass}),
+\[
+(\Xi \circ \bm\eta \circ \bm h_m)([\bm U]) = v \sum_{\gamma \in D_m} [\A]^{-m\sigma(\gamma)}, \qquad D_m = D \cap (m^{-1}\Z)^n.
+\]
+
+Let $N$ be the least positive integer such that $N\beta$ is a tuple in $\Z$. Since $M$ preserves the lattice $(m^{-1}\Z)^n$ and $MD = \{\beta\} \times I$, the set $D_m$ is empty unless $N$ divides $m$. If $m = Nm'$, then $\gamma \efun N\delta$, where $M\gamma = (\beta, \delta)$, is a bijection from $D_m$ onto $(NI)_{m'} = NI \cap (m'^{-1}\Z)^\ell$. The function $\sigma$ is the $\vrv$-contraction of the definable function $u \efun \prod_j f_j(u)$ on $U$, so by \cite[Remark~3.15]{Forey:Yin} it is piecewise $\Z$-affine with constant terms in $\Gamma(\bb S) = \Z$. Since $N\beta$ is a tuple in $\Z$ and $M^{-1}$ has entries in $\Z$, the function $\sigma'$ on $NI$ given by $\sigma'(N\delta) = N\sigma(\gamma)$ is also piecewise $\Z$-affine with constant terms in $\Z$, and $m\sigma(\gamma) = m'\sigma'(N\delta)$. Therefore
+\[
+Z([\bm U])(T) = v \sum_{m' \in \Z^+} \sum_{\delta' \in (NI)_{m'}} [\A]^{-m'\sigma'(\delta')}\, T^{Nm'} = v\, Z(\sigma')(T^N),
+\]
+where $Z(\sigma')$ is the series of \cite[Lemma~8.9]{Forey:Yin} over the ring $\ggk\RVar[[\A]^{-1}]$ with the unit $[\A]$.
+
+By that lemma, $Z(\sigma')(S)$ belongs to $\ggk\RVar[[\A]^{-1}][S]_\dag$ and has degree at most $0$, and
+\[
+\lim_{S \limplies \infty} Z(\sigma')(S) = -\chi(NI) = -\chi(I),
+\]
+since $\gamma \efun N\gamma$ is a definable bijection. Substituting $T^N$ for $S$ preserves the localization, multiplies degrees by $N$ and keeps leading coefficients. So $Z([\bm U])(T)$ belongs to $\ggk\RVar[[\A]^{-1}][T]_\dag$, and
+\[
+\lim_{T \limplies \infty} Z([\bm U])(T) = -\chi(I)\, v. \qedhere
+\]
+\end{proof}
+
+
+As  pointed out in \cite[Remark~8.14]{Forey:Yin}, we cannot really take  the motivic Milnor fiber $\mathscr S^{1}$ of $f$ in $\ggk\RVar$, at least not if $\mathscr S^{1}$ is viewed as something obtained through  $Z^{1}(T)$. On the other hand, in light of Theorem~\ref{direct:mil} and Remark~\ref{big:dia:up}, we can forego the zeta function point of view and recover $\mathscr S^{1}$ in $\ggk\RVar$ directly as
+\[
+\Vol^{\R}([\mdl X])= \Big( \Xi \circ \Theta \circ \bb E_{b} \circ \int \Big)([\mdl X]) = \Big( \Xi \circ \Theta \circ \bb E^{\diamond} \circ \int^{\diamond} \Big)([\mdl X]).
+\]
+
+
+\begin{rem}\label{comp:real:non}
+The \memph{real nonarchimedean Milnor fiber} $\mdl X^{1}$ of $f$ is the set $\mdl X(\puR)$ of $\puR$-rational points of $\mdl X$. We can calculate $\mathscr S^{1}$ directly  as $\Vol_{\puR}([\mdl X^1])$. This is sometimes much simpler than working with the complex nonarchimedean Milnor fiber $\mdl X$; see  Example~\ref{mil:exam} below. The reason is that $\puR$ is real closed (and indeed \omin-minimal). This additional structure does give rise to a variant of the Hrushovski-Kazhdan  construction, which we shall discuss in \S~\ref{sec:tcon}.
+\end{rem}
+
+
+\begin{rem}\label{g:comm:alm}
+By  (\ref{off:fac:A}),  the upper portion of (\ref{sum:narr}) almost commutes if $\bb E_b$ is replaced by $\bb E_g$. At any rate,  one can  consider the homomorphism $\Vol^{\R}_g$, using $\bb E_g$ instead of $\bb E_b$, and attach $\Vol^{\R}_g([\mdl X])$ to $f$ directly. This gives $\Vol^{\R}_g([\mdl X]) = \Vol^{\R}([\mdl X])[\A]^{-d}$.
+
+One cannot help but wonder if there is  a more geometric interpretation of  $\Vol^{\R}_g([\mdl X])$, on a par with that of the motivic Milnor fiber $\mathscr S^{1}$. In the opposite direction, going further down to the level of Euler characteristic, something definite can be said, see Corollary~\ref{link:open:closed}.
+\end{rem}
+
+
+\begin{exam}\label{mil:exam}
+Consider the polynomial function $f(x,y)=x^6+x^2y^2+y^6$ on the affine plane and take $z$ to be the origin. We decompose the real nonarchimedean Milnor fiber $\mdl X^1$ into the following subsets of $\VF(\puR)^2$:
+\begin{gather*}
+  A= \{y=0 \} \cap \{\rv(x^6) = \rv(t)\}, \quad A'= \{x=0\} \cap \{\rv(y^6) = \rv(t)\},\\
+  B= \{\infty > \vv (y^6) >1\} \cap \{\vv(x^2y^2)>1 \} \cap \{\rv(x^6) = \rv(t)\},\\
+    B'= \{\infty > \vv(x^6) >1\} \cap \{\vv(x^2y^2)>1\} \cap \{\rv(y^6) = \rv(t)\},\\
+  C= \{\vv(x^6) =\vv(x^2y^2) = 1 \} \cap \{\rv(x^6+x^2y^2)=\rv(t)\}, \\
+   C'= \{\vv(x^2y^2) = \vv (y^6) = 1\} \cap \{\rv(x^2y^2 + y^6) = \rv(t)\},\\
+   D= \{\vv (x^6) >1\} \cap \{\vv (y^6) >1\} \cap \{\rv(x^2y^2)= \rv(t)\}.
+\end{gather*}
+By symmetry, $[ A] = [A']$, $[B] = [B']$, and $[ C] = [C']$ in $\ggk \VF_{\puR}$. Observe that if we work with the complex nonarchimedean Milnor fiber $\mdl X$ then the first term in $C$ should be  $\{ \vv(x^6) =\vv(x^2y^2) \leq 1 \}$, but  the only possibility for $C$ over $\puR$ is the indicated condition because the leading terms of $x^6$ and $x^2y^2$ cannot cancel in $\puR$. This simplifies the computation tremendously.
+
+In terms of elements in $\ggk \RES_{\puR}[*] \otimes \ggk \Gamma_{\puR}[*]$ modulo $(\bm P - 1)$, the integrals $\int_{\puR}[A]$, $\int_{\puR}[B]$, and $\int_{\puR}[C]$ work out at, respectively,
+\begin{gather*}
+  [\{x^6 =\rv(t)\}]  \in \ggk \RES_{\puR}[1],\\
+  [\{x^6=\rv(t)\}] \otimes [(1/3,\infty)] \in \ggk \RES_{\puR}[1] \otimes \ggk \Gamma_{\puR}[1],\\
+  [\set{(x,y) \in (1/6)^\sharp \times (1/3)^\sharp \given x^6 + x^2y^2 = \rv(t) }] \in \ggk\RES_{\puR}[2],
+\end{gather*}
+where the sum $x^6 + x^2y^2$ is taken in the residue vector space $L_1$.
+The assignment $(x,y)\efun (xy,y)$ gives a definable bijection between $D$ and
+$$
+\set{(x,y)\in \MM^2 \given \rv(x^2) =\rv(t) \tand 1/6<\vv(y)<1/3}
+$$
+and hence $\int_{\puR}[D]$ works out at
+$$
+[\{x^2=\rv(t)\}] \otimes [(1/6,1/3)] \in \ggk \RES_{\puR}[1] \otimes \ggk \Gamma_{\puR}[1].
+$$
+Since $\chi_b((1/3,\infty))=0$ and $\chi_b((1/6,1/3))=-1$, we get, in $\ggk\RVar$,
+\begin{equation}\label{compu:6}
+\begin{split}
+ \Vol_{\puR}([\mathcal X^1]) &= 2 \Vol_{\puR} ([A])+ 2 \Vol_{\puR} ([B]) + 2 \Vol_{\puR}([C])+ \Vol_{\puR} ([D])\\
+    &= 2[\{x^6=1\}]+2[\{x^6+x^2y^2=1\}\cap \G_m^2]-[\G_m][\{x^2=1\}]\\
+    &= 2[\{x^6+x^2y^2=1\}]-[\G_m][\{x^2=1\}],
+\end{split}
+\end{equation}
+that is, $2[\{x^6+x^2y^2=1\}]-2[\G_m]$.%
+\refstepcounter{equation}\label{exam:equi:beta}%
+Taking the virtual Poincar\'e polynomial, we get $0$,
+since $\{x^6+x^2y^2=1\}$ has the same virtual Poincar\'e polynomial as the unit circle minus two points.
+\end{exam}
+
+\subsection{Concerning the virtual Poincar\'e polynomial}\label{vPp}
+
+Let $R$ be a real closed field. An $R$-variety is defined in the same way as a real  variety, but with  $\R$ replaced by $R$. The  corresponding  category of $R$-varieties is denoted by ${R}{\Var}$ and its Grothendieck ring by $\ggk {R}{\Var}$; we have seen the special case $R = \R$ in \S~\ref{sect:Groth:real}.
+
+The virtual Poincar\'e polynomial is an invariant of $\RVar$, which is defined in \cite{mccrory:paru:virtual:poin}. The proof for its existence there relies on the weak factorization theorem of \cite{WFT} and Poincar\'e duality; the former is  valid over any field of characteristic $0$ and the latter is available for singular homology of compact nonsingular real algebraic varieties with $\F_2$-coefficients. Replacing singular homology with semialgebraic homology $H^{sa}$ with $\F_2$-coefficients (see \cite{DelKne} or \cite[\S~11.7]{BCR}), Poincar\'e duality still holds (in the semialgebraic setting ``compact'' means ``closed and bounded''). Thus, the proof goes through almost verbatim for ${R}{\Var}$:
+
+\begin{thm}
+There exists a unique  homomorphism $\beta^{R}: \ggk {R}{\var} \fun \Z[u]$ that assigns to each compact nonsingular $R$-variety $X$ its Poincar\'e polynomial $\sum_{i \in \N} \dim H_i^{sa}(X,\F_2)u^i$.
+\end{thm}
+
+If $R = \R$ then we  denote $\beta^{\R}$ simply by $\beta$ as in Remark \ref{rem:beta}.
+
+\begin{rem}\label{poin:inv:ext}
+Let $R \to R'$ be a real closed field extension. Let $X$ be an $R$-variety. Then the virtual Poincar\'e polynomial of the extension $X(R')$ of $X$ to $R'$ is equal to the virtual Poincar\'e polynomial of $X$. Actually, for $X$  compact and nonsingular, this follows immediately from  the invariance of semialgebraic homology under real closed field extension. The general case follows from additivity, expressing the class of $X$ in terms of classes of compact nonsingular $R$-varieties via resolution of singularities.
+\end{rem}
+
+
+Recall the homomorphism $\Vol_{\puR} : \ggk\VF_{\puR} \fun \ggk\RVar$ of Remark~\ref{note:vol}. Let $\tRVar_{\bb S}$ be the category of $\puR$-varieties and isomorphisms defined over $\bb S = \R \dpar t$. An isomorphism $F : X \fun Y$ defined over $\bb S$, with inverse $G$, restricts to a definable bijection from the set of the points $x \in X(\puC)$ such that $F$ is defined at $x$, $F(x) \in Y(\puC)$, $G$ is defined at $F(x)$ and $G(F(x)) = x$ onto its image; this set contains $X(\puR)$, and its image contains $Y(\puR)$. So $\tRVar_{\bb S}$ is a subcategory of $\VF_{\puR}$ by Definition~\ref{def:hen:cat}, and there is a natural homomorphism $\ggk \tRVar_{\bb S} \fun \ggk \VF_{\puR}$. Composing this with $\Vol_{\puR}$ and then the virtual Poincar\'e polynomial map $\beta$, we obtain a homomorphism $\beta^{\lim} : \ggk \tRVar_{\bb S} \fun  \Z[u]$. Thus we have found two homomorphisms $\beta^{\lim}$, $\beta^{\puR}$ from $\ggk \tRVar_{\bb S}$ to  $\Z[u]$, the second through the forgetful homomorphism to $\ggk\tRVar$.
+
+
+\begin{rem}
+Over the algebraic closure of a henselian discretely valued field, it is shown in \cite[Proposition~3.23]{Nic:Pay:trop} that the analogue of $\beta^{\lim}$, defined with the Hodge-Deligne polynomial instead of the virtual Poincar\'e polynomial, gives the  Hodge-Deligne polynomial of the limit mixed Hodge structure associated with a variety. It would seem interesting to also compare $\beta^{\lim}$ with a similar map on limit structures, but such structures have yet to be constructed in the real framework.
+
+Also, the duality of $\bb E_b$ and $\bb E_g$ described in Remarks~\ref{eb:not:eg} and~\ref{g:comm:alm} yields another  homomorphism $\beta^{\lim}_g : \ggk \tRVar_{\bb S} \fun \Z[u, u^{-1}]$ (here $\bb E_g$ takes values in $\sggk\RES[[\A]^{-1}]$, and $\beta$ is extended by $\beta([\A]^{-1}) = u^{-1}$).
+\end{rem}
+
+
+\begin{lem}\label{comsmo:same}
+For every smooth projective variety $X$ over $\R$, $\Vol^{\hat \delta}([X(\puC)]) = [X(\C)]$ in $\gdv$ and hence $\Vol_{\puR}([X(\puR)]) = [X(\R)]$ in $\ggk\RVar$.
+\end{lem}
+\begin{proof}
+Let $n$ be the  dimension of $X$. Since $X$ is smooth, it is covered by Zariski open sets $W$ with \'etale morphisms $f_W : W \fun \A^n$ over $\R$. As in the proof of \cite[Lemma~13.3(2)]{hrushovski:kazhdan:integration:vf}, choose a definable finite-to-one map $f : X(\C) \fun \A^n$ over $\R$ such that, on each piece of a finite partition of $X(\C)$ into constructible sets, $f$ is the restriction of one of the maps $f_W$ translated by a constant, the constants being chosen so that $f$ takes values in $(\C^\times)^n$. Set $\bm X = (X(\C) , f)$, which is treated as an object of $\RES[n]$. We have $[X(\C)] = \Theta(\bb E_b([\bm X]))$ in $\gdv$, where $X(\C)$ carries the trivial $\hat\mu$-action, since $\bm X$ lies in the residue field. Thus, for the first clause, it is enough to show $\int [X(\puC)] = [\bm X] / (\bm P - 1)$. This is \cite[Lemma~13.3(2)]{hrushovski:kazhdan:integration:vf}, whose proof applies verbatim with $\bb S = \R\dpar t$, since $X$ and the maps $f_W$ are defined over the trivially valued subfield $\R$: since $X$ is projective, hence complete, $X(\puC) = X(\OO)$ by the valuative criterion of properness, and since each $f_W$ is \'etale, so are its translates, and the one that defines $f$ at a point $\alpha$ maps the points of $W(\OO)$ that reduce to $\alpha$ bijectively onto the polydisc $\rv^{-1}(f(\alpha))$. The second clause is immediate from (\ref{hen:sum}) and (\ref{real:RV:com}).
+\end{proof}
+
+Combining this lemma with Remark~\ref{poin:inv:ext}, and using that the real points of smooth projective varieties over $\R$ generate $\ggk\RVar$ (by resolution of singularities, as in Remark~\ref{poin:inv:ext}, since their classes generate $\ggk\Var_{\R}$), we get the following equality:
+\begin{cor}
+For any real algebraic variety $X$,
+\[
+\beta^{\lim} ([X(\puR)])= \beta([X]) = \beta^{\puR}([X(\puR)]).
+\]
+\end{cor}
+
+{\addtocounter{thm}{-1}\renewcommand{\thethm}{\thesection.\arabic{thm}A}\def\theHthm{\thesection.\arabic{thm}A}%
+\begin{lem}\label{fib:disc}
+Let $B \sub \VF(\bb S)$ be a subfield, let $a_0 \in \VF(\bb S)$ be nonzero with $\vv(a_0) \neq 0$, and put $u = \rv(a_0)$. Let $f : Y \fun \VF$ be a function with $Y \sub \VF^n$. Suppose that
+\begin{enumerate}
+  \item[(i)] $Y$ and $f$ are definable with parameters from $B$ alone;
+  \item[(ii)] every formula with parameters from $B \cup \RV$ alone that holds of $a_0$ also holds of every $a \in u^\sharp$.
+\end{enumerate}
+Then there is a definable bijection $\Phi : f^{-1}(u^\sharp) \fun u^\sharp \times f^{-1}(a_0)$ whose first coordinate is $f$. Consequently,
+\begin{gather*}
+[f^{-1}(u^\sharp)] = [u^\sharp]\,[f^{-1}(a_0)] \quad \text{in } \ggk \VF_*,\\
+\int [f^{-1}(u^\sharp)] = [1] \int [f^{-1}(a_0)] \quad \text{in } \ggk \RV[*]/(\bm P - 1).
+\end{gather*}
+\end{lem}
+\begin{proof}
+Let $\bb S_0 = \dcl(B \cup \{a_0\})$, the definable closure taken in the language without the constants for $\bb S$; it is contained in $\bb S$. The valued field $\VF(\bb S_0)$ is henselian: a root provided by Hensel's lemma is the unique root in a residue disc around a point of $\VF(\bb S_0)$, so it lies in $\bb S_0$. Since $\Gamma(\bb S_0)$ contains $\vv(a_0) \neq 0$, the substructure generated by $\VF(\bb S_0)$ is definably closed by \cite[Lemma~2.11]{Forey:Yin}, and so it is $\bb S_0$. Thus $\bb S_0$ is $\VF$-generated and definably closed, with nontrivial value group, and Theorem~\ref{main:prop} holds with $\bb S_0$ as the parameter space. It gives an $\bb S_0$-definable object $\bm U \in \RV[{\leq}n]$ and an $\bb S_0$-definable bijection $g : f^{-1}(a_0) \fun \bb L\bm U$. Since $\bb S_0 = \dcl(B \cup \{a_0\})$, the graph of $g$ is defined by a formula $\psi(x, y; a_0)$, where $\psi(x, y; z)$ has parameters from $B$ alone.
+
+By quantifier elimination, the only terms that link the two sorts are of the form $\rv(p)$, with $p$ a term of the $\VF$-sort. So the object $\bm U$, that is, for each $k \leq n$, its component $U_k$ in $\RV[k]$ and the map from $U_k$ to $\RV^k$, all of which are sets in $\RV$, is defined by formulas with parameters from $\RV(\bb S_0)$ alone (compare \cite[Remark~2.27]{Yin:tcon:I}). Let $\theta(z)$ be the formula, with parameters from $B \cup \RV(\bb S_0)$ alone, which says that $\psi(x, y; z)$ defines a bijection from $f^{-1}(z)$ onto $\bb L\bm U$. Since $\theta(a_0)$ holds, condition (ii) gives $\theta(a)$ for every $a \in u^\sharp$.
+
+For $x \in f^{-1}(u^\sharp)$, let $\Phi(x) = (f(x), g^{-1}(y))$, where $y$ is the unique element with $\psi(x, y; f(x))$. By the preceding paragraph, $\Phi$ is a bijection from $f^{-1}(u^\sharp)$ onto $u^\sharp \times f^{-1}(a_0)$, and it is definable over $B \cup \RV(\bb S_0) \cup \{a_0\} \sub \bb S$. This gives the first identity. The second follows, since $\int$ is a ring homomorphism and $\int [u^\sharp] = [\{u\}] = [1]$ in $\ggk \RV[*] / (\bm P - 1)$, the singletons $\{u\}$ and $\{1\}$ being isomorphic.
+\end{proof}
+}
+
+However, the two homomorphisms $\beta^{\lim}$ and $\beta^{\puR}$ do not coincide in general. Here is a counterexample:
+
+\begin{exam}\label{exam:two:poin}
+Consider the polynomial $f(x,y)=x^6+x^2y^2+y^6$ again. Let $X \sub \tilde \R^2$ be the $\puR$-variety given by the equation $f(x,y)=t$. Observe that we actually have $X \sub \MM(\puR)^2$ and hence $X$ is closed and bounded.
+
+Let again $\mdl X$, $\mdl X^1$ be the complex and real nonarchimedean Milnor fibers associated with $f$, at the origin. Lemma~\ref{fib:disc} applies with $B = \R$, $a_0 = t$, and $f$ restricted to $Y = \MM^2$, so that $f^{-1}(\rv(t)^\sharp) = \mdl X$ and $f^{-1}(t) = X(\puC) \cap \MM^2$. Indeed, let $a \in \rv(t)^\sharp$ and let $p = \sum_i c_i y^i \in \R[y]$ be nonzero, with first nonzero coefficient $c_j$. Since $\vv(c_i a^i) = i\vv(t)$ whenever $c_i \neq 0$, and $\vv(t) > 0$,
+\[
+\rv(p(a)) = \rv(c_j)\rv(t)^j = \rv(p(t)).
+\]
+By quantifier elimination, a formula in one $\VF$-variable $y$ with parameters from $\R \cup \RV$ is a boolean combination of equations $p(y) = 0$ and of formulas of the $\RV$-sort in terms $\rv(p_1(y)), \ldots, \rv(p_k(y))$, with $p, p_i \in \R[y]$. So condition (ii) of the lemma holds.
+
+Note that $X(\puC)$ is not contained in $\MM^2$: since $f$ is monic of degree $6$ in $y$, the curve $X(\puC)$ has a point over every $x \in \puC$, also when $\vv(x) < 0$. The lemma gives a definable bijection from $\mdl X$ onto $\rv(t)^\sharp \times (X(\puC) \cap \MM^2)$, and hence
+\begin{equation}\label{fib:thick}
+\int [\mdl X] = \int [\rv(t)^\sharp] \int [X(\puC) \cap \MM^2] =  [1]\int [X(\puC) \cap \MM^2].
+\end{equation}
+Since $X \sub \MM(\puR)^2$, this bijection restricts, by functional closedness, to a bijection from $\mdl X^1$ onto $\rv(t)^\sharp(\puR) \times X$. Hence $\int_{\puR} [\mdl X^1] = [1]\int_{\puR} [X]$.
+
+
+Now, since $X$ is  nonsingular and has only one connected component, it follows that $\beta^{\puR}([X])=1+u$.
+On the other hand,
+\[
+(\beta \circ \Vol_{\puR})([\mdl X^1]) = (\beta \circ \Vol_{\puR})([X]) = \beta^{\lim}([X]).
+\]
+The expression $\Vol_{\puR}([\mdl X^1])$  may be understood as the motivic Milnor fiber $\mathscr S^{1}$ of $f$ in (\ref{pos:mil:no:act}). The computation towards the end of Example~\ref{mil:exam} shows that its virtual Poincar\'e polynomial  is $0$. So  $\beta^{\lim}([X]) \neq \beta^{\puR}([X])$.
+\end{exam}
+
+
+\section{In $T$-convex valued fields}\label{sec:tcon}
+
+It is also shown in \cite[\S~8]{hru:loe:lef} that one can recover, in a localization of $\gmv[[\A]^{-1}]$, the motivic zeta function and then the motivic Milnor fiber $\mathscr S$ of $f$ from its nonarchimedean Milnor fiber $\mdl X$. In \cite[Remark~8.5.5]{hru:loe:lef}, these results yield a proof, without using resolution of singularities but still using other sophisticated algebro-geometric machinery, that the Euler characteristic of $\mathscr S$ equals that of the topological Milnor fiber of $f$ (whether finer invariants such as the Hodge-Deligne polynomial can be recovered in this way is still unknown). In this section, we aim to prove this equality and its real analogue using a geometric argument at the level of $T$-convex sets instead. Moreover, as is already mentioned in Remark~\ref{eg:eb:differ}, in the real environment, the difference between the bounded and the geometric Euler characteristics in the $\Gamma$-sort is manifested as an equality relating  the Euler characteristics of the closed and the open topological Milnor fibers.
+
+\subsection{The universal additive invariant}\label{intro:tcon}
+We first summarize the main result of \cite{Yin:tcon:I}. To begin with, let $T$ be a complete polynomially bounded \omin-minimal \LT-theory extending the theory $\usub{\textup{RCF}}{}$ of real closed fields. It is not necessary in \cite{Yin:tcon:I}, but here we assume that $\R$ is a \T-model. Let $\mdl R \coloneqq (R, <, \ldots)$ be a nonarchimedean  \T-model containing $\R$ and $\OO \sub R$ be the convex hull of $\R$. Then $\OO$ is a \memph{proper} \T-convex subring of $\mdl R$ in the sense of \cite{DriesLew95}, that is, $\OO$  is a convex subring of $\mdl R$ such that, for every definable (no parameters allowed) continuous function $f : R \fun R$, we have $f(\OO) \sub \OO$. According to \cite{DriesLew95}, the theory $T_{\textup{convex}}$ of the pair $(\mdl R, \OO)$, suitably axiomatized in the language $\lan{}{convex}{}$ that extends $\lan{T}{}{}$ with a new unary relation symbol, is complete. We further assume that $T$ admits quantifier elimination and is universally axiomatizable, which can always be arranged through definitional extension. Then $T_{\textup{convex}}$ admits quantifier elimination too. It also follows that  $\R$ is an elementary \LT-substructure of $\mdl R$.
+
+
+We may also view $\mdl R$ as an $\lan{}{RV}{}$-structure. To construct Hrushovski-Kazhdan style integrals in this environment, however, we need to work with a different language, which extends $\lan{}{RV}{}$. Since $1 + \MM$ is a convex subset of $R^{\times}$, the total ordering on $R^{\times}$ induces a total ordering on $\RV$. This turns $\RV$ into an ordered group and $\K$ into an ordered field. By the general theory of \T-convexity, there is a canonical way of turning $\K$ further into a \T-model, which is isomorphic to the \T-model  $\R$, with the isomorphism  given by the residue map $\res$. Let $\K^+$ be the set of positive elements of $\K$ (similarly for other totally ordered sets with a distinguished element), which forms a convex subgroup of $\RV$.
+
+\begin{nota}\label{TG:euler}
+Denote the quotient map $\RV \fun \Gamma \coloneqq \RV / \K^+$ by $\vrv$. The composition $\vv \coloneqq \vrv \circ \rv: R^\times \fun \Gamma$ is referred to as a \memph{signed} valuation map. The corresponding value group is a ``double cover'' of the  traditional value group. Consequently, the Euler characteristics, still denoted by $\chi_g$ and $\chi_b$, are slightly different from the ones in \cite[Remark~4.2]{Forey:Yin}.
+\end{nota}
+
+
+All of this structure can be expressed in a  two-sorted first-order language $\lan{T}{RV}{}$, in which $R$ is referred to as the $\VF$-sort and $\RV$ is taken as a new sort. The resulting theory $\TCVF$ (see \cite[Definition~2.7]{Yin:tcon:I}) is complete and weakly \omin-minimal, and admits quantifier elimination. Informally and for all practical purposes, the language $\lan{T}{RV}{}$ may be viewed as an extension of the language $\lan{}{convex}{}$.
+
+\begin{exam}\label{exam:RtQ}
+If $T = \RCF$ then we can turn $\puR$ into a model of $\TCVF$, with signed valuation, as follows. First note that $\rv$ is just the leading term map described in \S~\ref{sec:intro}, and  we may identify $\RV$ with $\Q \oplus \R^\times$. Then the ordering on $\RV$ restricts to the lexicographic ordering on $\Q \oplus \R^-$ and, with the ordering of $\Q$ reversed, on $\Q \oplus \R^+$ (but not both of them together due to the issue of sign). The quotient group $\Gamma = (\Q \oplus \R^\times) / \R^{+}$ is naturally isomorphic to the subgroup $\pm e^{\Q} \coloneqq e^{\Q} \cup - e^{\Q}$ of $\R^\times$, where $e=\exp(1)$, so that $\Q$ is identified with $e^\Q$ via the map $q \efun e^{-q}$. Adding a new symbol $\infty$ to $\RV$, now we interpret $\puR$ as an $\lan{T}{RV}{}$-structure, with the signed valuation given by
+\[
+x \efun \rv(x) = (q, a_q) \efun \sgn(a_q)e^{-q},
+\]
+where $\sgn(a_q)$ is the sign of $a_q$. It is also a model of $\TCVF$: all the axioms in \cite[Definition~2.7]{Yin:tcon:I} are more or less immediately derivable from the valued field structure, except (Ax.~7), which holds since $\RCF$ is polynomially bounded, and (Ax.~8), which follows from \cite[Proposition~2.20]{DriesLew95}. When $\puR$ is viewed as an $\lan{}{RV}{}$-structure, as in \S~\ref{section:milnor}, or as the real part of $\puC$, as in \S~\ref{top:complex}, $\vv$ still denotes the traditional valuation, with values in $\Q \cup \{\infty\}$.
+\end{exam}
+
+
+Henceforth we assume $T = \RCF$ and work in the $\TCVF$-model $\puR$, with all parameters allowed. The reason that here all parameters are allowed is that we really gain nothing by restricting to $\bb S = \R \dpar t$ since, as has been remarked at the beginning of \S~\ref{section:spec:hen},  every element in $\puR$ is definable over $\R \dpar t$.
+
+
+The categories $\VF[k]$, $\RV[k]$, $\RES[k]$, and $\RES$ are defined as before. Of course all notions are now formulated relative to $\TCVF$, in particular, ``definable'' means ``$\lan{T}{RV}{}$-definable,'' and so on. To distinguish them from the previous similar-looking categories, we shall write $\TVF[k]$, $\TRV[k]$, $\TRES[k]$, and $\TRES$ instead.
+
+The $\Gamma$-categories contain subtle differences, though.
+
+\begin{defn}[$\TG$-categories]\label{def:TGa:cat}
+The objects of the category $\TG[k]$ are the finite disjoint unions of definable subsets of $\Gamma^k$. Any definable bijection between two such objects is a \memph{morphism} of $\TG[k]$. The category $\TG^{\fin}[k]$ is the full subcategory of $\TG[k]$ such that $I \in \TG^{\fin}[k]$ if and only if $I$ is finite.
+\end{defn}
+
+Every $\TG[k]$-morphism is definably a piecewise $\mgl_k(\Q)$-transformation; compare with \cite[Remark~3.15]{Forey:Yin}.
+
+Observe that $\ggk \TG^{\fin}[k]$ is naturally isomorphic to $\Z$ for all $k$ and hence $\ggk \TG^{\fin}[*] \cong \Z[X]$. There is still a $\ggk \TG^{\fin}[*]$-linear map
+\[
+\Psi^T : \ggk \TRES[*] \otimes_{\ggk \TG^{\fin}[*] } \ggk \TG[*] \fun \ggk \TRV[*],
+\]
+which is an isomorphism of graded rings.
+
+\begin{rem}[Explicit description of ${\ggk \TRES}$]\label{expl:res}
+The semiring $\gsk \TRES$ is actually generated by isomorphism classes $[U]$ with $U$ a set in $\K^+$. We have the following explicit description of $\gsk \TRES$. Its underlying set is $\{(-\infty, 0)\} \cup (0 \times \N^+) \cup (\N^+ \times \Z)$, where the first coordinate indicates the dimension, with $\dim \0 = -\infty$, and the second the \omin-minimal Euler characteristic. For all $(a, b), (c, d) \in \gsk \TRES$,
+\[
+(a, b) + (c, d) = (\max\{a, c\}, b+d), \quad (a, b) \times (c, d) = (a + c, b \times d).
+\]
+The dimensional part is lost in the groupification $\ggk \TRES$ of $\gsk \TRES$, that is, $\ggk \TRES \cong \Z$, which is  much simpler than $\gsk \TRES$.
+\end{rem}
+
+The elements $[1]$, $\bm P$, and $[\A]$ in $\ggk \TRV[*]$, the lifting map $\bb L$, and the semiring congruence relation $\isp$ are also defined as before.
+
+Proposition~\ref{base:Eb:Eg} still holds in the current environment:
+
+\begin{prop}[{\cite[Proposition~4.24]{Yin:tcon:I}}]\label{prop:retr:TRES}
+There are two ring homomorphisms
+\[
+\bb E_{g}^T: \ggk \TRV[*] \fun \ggk \TRES \cong \Z \quad \text{and} \quad \bb E^T_{b}: \ggk \TRV[*] \fun \ggk \TRES \cong \Z
+\]
+such that
+\begin{itemize}[leftmargin=*]
+  \item $\bm P - 1$ vanishes under both of them,
+  \item for all $x \in \ggk \TRES[k]$ and all $y \in \ggk \TG[l]$,
+  \begin{equation*}
+    \bb E_{g}^T(x \otimes y) = (-1)^{k} \chi_g(y) x\dand \bb E_{b}^T(x \otimes y) = (-1)^l\chi_b(y)x,
+  \end{equation*}
+  where $x \otimes y$ stands in for the  element  $\Psi^T(x \otimes y)$ $\in \ggk \TRV[*]$.
+\end{itemize}
+\end{prop}
+
+We can also write the last two equalities in a form that is not simplified so as to make the similarity to Proposition~\ref{base:Eb:Eg} apparent (the classes are replaced by their Euler characteristics in the residue field):
+\begin{equation*}
+    \bb E_{g}^T(x \otimes y) = \chi_g(y) x (-1)^{l}(-1)^{-(k+l)} \dand \bb E_{b}^T(x \otimes y) = \chi_b(y)x (-1)^l 1^{-(k+l)}.
+\end{equation*}
+Note that $-1$ in the expression $(-1)^{l}$ is the Euler characteristic of the half torus (think $\R^+$), not the torus (think $\R^\times$); this is related to the use of signed valuation map, see Notation~\ref{TG:euler}. Both $\bb E^T_{b}$ and $\bb E^T_{g}$ will be relevant to  our construction below.
+
+\begin{thm}[{\cite[Theorem~5.40]{Yin:tcon:I}}]\label{main:prop:tcon}
+For each $k \geq 0$ there exists a canonical isomorphism of semigroups
+\[
+\int_{+}^T : \gsk  \TVF[k] \fun \gsk  \TRV[{\leq} k] /  \isp
+\]
+such that $\int_{+}^T [A] = [\bm U]/  \isp$ if and only if $[A] = [\bb L\bm U]$. Passing to the colimit yields a canonical isomorphism of semirings
+\[
+\int_{+}^T : \gsk \TVF_* \fun \gsk  \TRV[*] /  \isp.
+\]
+The induced isomorphism $\ggk \TVF_* \fun \ggk \TRV[*] / (\bm P - 1)$ of rings is denoted by $\int^T$.
+\end{thm}
+
+\begin{thm}\label{gen:Euler}
+There are a generalized Euler characteristic and two specializations to $\Z$:
+\[
+\chi^T_g, \chi^T_b : \ggk \TVF_* \to^{\int^T} \ggk \TRV[*] / (\bm P - 1) \two^{\bb E^T_{g}}_{\bb E^T_{ b}} \ggk \TRES \cong \Z.
+\]
+\end{thm}
+
+\begin{exam}\label{rem:MM}
+Let us compute the images of $[\MM]$ under these two generalized Euler characteristics. To begin with, $\int^T[\MM] = [1] / (\bm P - 1)$. Since $[1] + [\A] = 0$ in $\ggk \TRES[1]$, we have
+\[
+\chi^T_g([\MM]) = [1][\A]^{-1} = -1 \in (\ggk \TRES[*][[\A]^{-1}])_0 \cong \ggk \TRES.
+\]
+Similarly $\chi^T_b([\MM])=1$ in $(\ggk \TRES[*][[1]^{-1}])_0 \cong \ggk \TRES$. Thus  $\chi^T_g([\MM^+])= -1$ and $\chi^T_b([\MM^+])= 0$. It follows that, for any interval $(0,a]$ with $a \in \R^+$, by additivity, we have
+\[
+\chi^T_g([(0,a] \mi \MM^+])=1 \dand \chi^T_b([(0,a] \mi \MM^+])=0.
+\]
+\end{exam}
+
+\begin{rem}\label{relate:Tcon:alg}
+We can relate the isomorphism in Theorem~\ref{main:prop:tcon} to the ``purely algebraic'' isomorphism in Theorem~\ref{main:prop} via the following commutative diagram, extending (\ref{hen:sum}) with $\bb M = \puR$:
+\begin{equation}\label{uniadd:to:tcon}
+\bfig
+ \hSquares(0,0)/->`->`->`->`->`->`->/<400>[{\ggk \VF_{\puR}}`{\ggk \RV_{\puR}[*] / (\bm P - 1)}`{\sggk \RES_{\puR}}`{\ggk \TVF_*}`{\ggk \TRV[*] / (\bm P - 1)}`{\ggk \TRES}; \int_{\puR}`\bb E_{b, \puR}````\int^T`\bb E^T_b]
+\efig
+\end{equation}
+where the vertical arrows are all induced by the subcategory functors. If $\bb E_{b, \puR}$, $\bb E^T_b$ are replaced by $\bb E_{g, \puR}$, $\bb E^T_g$ then the diagram still commutes, and extends (\ref{hen:sum}) with   $\bb E_{g}$, $\bb E_{g, \puR}$ instead of $\bb E_{b}$, $\bb E_{b, \puR}$.
+
+To see this, note first that the left square commutes, since an isomorphism $A \cong \bb L \bm U$ in $\VF_{\puR}$ is an isomorphism in $\TVF_*$. For the right square, since $\Psi_{\puR}$ is surjective, it is enough to consider the elements $x \otimes [I]$ with $x \in \ggk \RES_{\puR}[k]$ and $I$ a set in $\Gamma^l$, where $\Gamma$ is the traditional value group, as in \S\ref{section:milnor}. Write $\chi(x)$ for the image of $x$ in $\ggk \TRES \cong \Z$. The image of $x \otimes [I]$ in $\ggk \TRV[*]$ is $x \otimes [I_T]$, where $I_T$ is the preimage of $I$ in the $l$-th power of the signed value group of Notation~\ref{TG:euler}.
+
+In \cite{Yin:tcon:I}, the Euler characteristics of the signed value group are induced by those of the traditional one through the double cover, sign component by sign component (see the paragraphs around \cite[Lemma~4.22]{Yin:tcon:I}). Each of the $2^l$ sign components of $I_T$ is thereby carried onto $I$, up to the inversion $\gamma \efun -\gamma$, which does not change $\chi_g$ and $\chi_b$. Hence
+\[
+\chi_b(I_T) = 2^l \chi_b(I) \dand \chi_g(I_T) = 2^l \chi_g(I).
+\]
+In $\ggk \TRES \cong \Z$, the classes $[\G_m]$ and $[\A]$ become $-2$ and $-1$. So Propositions~\ref{base:Eb:Eg} and~\ref{prop:retr:TRES} give
+\begin{align*}
+\bb E^T_b(x \otimes [I_T]) &= (-1)^l 2^l \chi_b(I)\, \chi(x) = \chi_b(I)\, \chi(x)\, (-2)^l, \\
+\bb E^T_g(x \otimes [I_T]) &= (-1)^k 2^l \chi_g(I)\, \chi(x) = \chi_g(I)\, \chi(x)\, (-2)^l (-1)^{-(k+l)},
+\end{align*}
+and the right-hand sides are the images of $\bb E_{b, \puR}(x \otimes [I])$ and $\bb E_{g, \puR}(x \otimes [I])$.
+\end{rem}
+
+
+\subsection{Link with the topological Milnor fiber}\label{sect:top}
+
+Denote by $\Def_T$ the category of \LT-definable sets and  \LT-definable bijections. So $\Def_T$ is a subcategory of $\TVF_*$ and we have an induced  homomorphism
+\[
+\bm i : \ggk \Def_T \fun \ggk \TVF_*.
+\]
+Let $\chi :  \ggk \Def_T \fun \Z$ be the \omin-minimal Euler characteristic, which is an isomorphism; see \cite{dries:1998}. On the other hand, $\ggk \Def_T$ is also canonically isomorphic to $\ggk \TRES$ (Remark~\ref{expl:res}). Since $\chi$, $\chi_g^T \circ \bm i $, and $\chi_b^T \circ \bm i$ all agree on the class of the singleton $\{1\}$, they must be equal.
+
+\subsubsection{The real case}\label{sec:Treal}
+
+In semialgebraic geometry, the Borel-Moore homology is defined for locally compact semialgebraic sets and satisfies a long exact sequence, which gives rise to an additive and multiplicative Euler characteristic $\chi^{BM}$. It is equal to the Euler characteristic of the singular cohomology with compact supports, also only defined for locally compact semialgebraic sets. One can compute $\chi^{BM}$ on a cell decomposition, and the formula obtained can be used  to extend the definition of $\chi^{BM}$ to any semialgebraic set; see \cite[\S~1.8]{cost:RAS}. Consequently, $\chi^{BM}$ coincides with $\chi$ (this holds in general for any \omin-minimal theory, but we do not know a reference that contains a complete account of it).
+
+\begin{rem}\label{eu:add}
+The Euler characteristic coming from, say, the singular cohomology on semialgebraic sets, is not additive in general. It is however the case if one restricts to varieties over $\C$, for which it actually coincides with $\chi^{BM}$.
+\end{rem}
+
+
+\begin{nota}\label{nota:top:mil}
+Let $X$, $f$, and $z$ be as in \S~\ref{subsec:milnor}.
+Recall that the (positive) closed topological Milnor fiber is instantiated  by \LT-definable sets (in $\R$) of the form
+$$
+\bar F_{a,r} = \set{x\in X(\R) \given \norm{x-z} \leq r \text{ and } f(x) =a }, \quad 0<a \ll r  \ll 1,
+$$
+where, replacing $X$ by an affine open neighborhood of $z$ in some $\A^N$, $\norm{} : \VF^N \fun \VF$ denotes the Euclidean norm, and also its restriction to $\R^N$. The (positive) open topological Milnor fiber is similarly instantiated  by \LT-definable sets $F_{a,r}$, but with $\norm{x-z} \leq r$ replaced by $\norm{x-z} < r$.
+
+Fix a $t\in \MM^+$. For each $r\in \VF^+$, the set $\bar{\mdl F}_r$ is defined as $\bar F_{a,r}$, but with $X(\R)$ replaced by $X(\VF)$ and $a$ by $t$ (since $t$ does not vary anymore, we drop it from the notation); similarly for $\mdl F_r$. Let
+$$
+\partial \bar{\mdl F}_r = \bar{\mdl F}_r \mi \mdl F_r = \set{x \in X(\VF) \given \norm{x-z} = r \text{ and } f(x)=t }.
+$$
+Set $\mdl F = \bigcap_{r\in \UU^+} \bar{\mdl F}_r = \bigcap_{r\in \UU^+} \mdl F_r$, where $\UU = \OO \mi \MM$, or equivalently,
+$$
+\mdl F = \set{x \in X(\OO) \given \norm{x-z} \in \MM \text{ and } f(x)=t }.
+$$
+Since $\OO$ is the convex hull of $\R$, we can also write $\mdl F = \bigcap_{r\in \R^+} \bar{\mdl F}_r = \bigcap_{r\in \R^+} \mdl F_r$. Note that $\mdl F$ is definable but is in general not \LT-definable.
+\end{nota}
+
+\begin{prop}\label{propF}
+The \omin-minimal Euler characteristic $\chi([\bar F_{a,r}])$ of the closed topological Milnor fiber is equal to $\chi^T_b ([\mdl F])$. Similarly, for the open topological Milnor fiber $F_{a,r}$,  we have $\chi([F_{a,r}]) = \chi_g^T ([\mdl F])$.
+\end{prop}
+
+The proof essentially consists of the following two lemmas.
+
+\begin{lem}\label{lem:hardt}
+If $r\in \UU^+$ is sufficiently small then, in $\ggk \TVF_*$,
+$$
+[\mdl F] = [\bar{\mdl F}_r]-[(0,r]\mi \MM^+][\partial \bar{\mdl F}_r] = [\mdl F_r]-[(0,r)\mi \MM^+][\partial \bar{\mdl F}_r].
+$$
+\end{lem}
+\begin{proof}
+The second equality is clear. For the first equality, we shall think of the \LT-definable subset
+$A =\bigcup_{r\in \VF^+} r \times \partial \bar{\mdl F}_r$ of $\VF \times \VF^N$
+as a fibration over $\VF^+$. By \omin-minimal trivialization (see \cite[\S~9.2.1]{dries:1998}), there is a finite partition of $\VF^+$ into points and open intervals such that the fibration $A$ is \LT-definably trivial over each of them. Let $c$ be the largest point of the partition in $\MM^+$, or $c = 0$ if there is none, and let $d$ be the smallest point of the partition not in $\MM^+$, or $d = \infty$ if there is none. Then $(c, d)$ is one of the open intervals of the partition. Since $c \in \MM$ and $d \notin \MM$, it contains an element $a \in \MM^+$ (for instance $2c$, if $c \neq 0$) and every $b \in \UU^+$ with $b < d$. Fix such $a$ and $b$; the condition $b < d$ is what ``sufficiently small'' means in the statement. Then $A$ is \LT-definably trivial over $[a,b]$, that is, there is an \LT-definable homeomorphism
+\[
+ h:[a,b]\times \partial \bar{\mdl F}_b \fun \bigcup_{r\in [a,b]} r \times \partial \bar{\mdl F}_r,
+\]
+compatible with the projections onto $[a,b]$. Now, by additivity, it suffices to compute $[\bar{\mdl F}_b \mi \mdl F]$ in ${\ggk}{\TVF_*}$. Since $h$ induces a definable bijection between $\bar{\mdl F}_b \mi \mdl F$ and the product $((0,b]\mi \MM^+) \times \partial \bar{\mdl F}_b$, the desired equality follows.
+\end{proof}
+
+\begin{lem}\label{lem:same:Euler}
+Let $r \in \R^+$. If $a \in \R^+$ is sufficiently small with respect to $r$ then $\chi([\bar F_{a,r}]) = \chi([\bar{\mdl F}_r])$ and $\chi( [F_{a,r}]) = \chi([\mdl F_r])$.
+\end{lem}
+
+Note that all the occurrences of $\chi$ here stand for the \omin-minimal Euler characteristic, but on one side of the equality it is taken in $\R$, and in $\mdl R$ on the other side.
+
+\begin{proof}
+By \omin-minimal trivialization in $\R$ (see \cite[\S~9.2.1]{dries:1998}), applied to the family of the sets $\bar F_{a,r}$ over $a \in \R^+$, there are $a_0, a_1 \in \R^+$ with $a_1 < a_0$ and a semialgebraic homeomorphism
+\[
+h : (0, a_0) \times \bar F_{a_1, r} \fun \bigcup_{a \in (0,a_0)} a \times \bar F_{a,r}
+\]
+compatible with the projections onto $(0, a_0)$. Let $a \in (0, a_0)$. Since $\RCF$ is model complete, $\R$ is an elementary substructure of $\mdl R$, so the same formulas define in $\mdl R$ a homeomorphism of the same kind over the interval $(0, a_0)$ of $\mdl R$, which contains $t$. Its fiber over $t$ is a definable bijection onto $\bar{\mdl F}_r$ from the set $\bar F_{a_1, r}(\mdl R)$ defined in $\mdl R$ by the formula that defines $\bar F_{a_1,r}$. The \omin-minimal Euler characteristic is invariant under definable bijections, and it does not change when a set defined over $\R$ is considered in $\mdl R$, since any cell decomposition in $\R$ is also one in $\mdl R$. Hence
+\[
+\chi([\bar F_{a,r}]) = \chi([\bar F_{a_1,r}]) = \chi([\bar F_{a_1,r}(\mdl R)]) = \chi([\bar{\mdl F}_r]).
+\]
+The second equality is proved in the same way.
+\end{proof}
+
+
+\begin{proof}[Proof of Proposition~\ref{propF}]
+By its proof, the identities of Lemma~\ref{lem:hardt} hold for every $r \in \UU^+$ with $r < d$, where $d \notin \MM^+$ (possibly $d = \infty$). Such a $d$ is greater than some $s \in \R^+$. Choose $r \in \R^+$ with $r < s$, so small that $\bar F_{a,r}$ and $F_{a,r}$ are the closed and the open topological Milnor fibers for all sufficiently small $a \in \R^+$. By Lemma~\ref{lem:same:Euler}, we may show  $\chi^T_b ([\mdl F])=\chi([\bar{\mdl F}_{r}])$ and $\chi_g^T ([\mdl F])=\chi([\mdl F_{r}])$ instead. Recall from the beginning of \S~\ref{sect:top} that $\chi^T_b$ and $\chi^T_g$ agree with $\chi$ on \LT-definable sets. So, by Lemma~\ref{lem:hardt} and Example~\ref{rem:MM} with $a = r$,
+\begin{align*}
+\chi^T_b([\mdl F]) &= \chi([\bar{\mdl F}_r]) - \chi^T_b([(0,r] \mi \MM^+])\, \chi([\partial \bar{\mdl F}_r]) = \chi([\bar{\mdl F}_r]),\\
+\chi^T_g([\mdl F]) &= \chi([\bar{\mdl F}_r]) - \chi^T_g([(0,r] \mi \MM^+])\, \chi([\partial \bar{\mdl F}_r]) = \chi([\bar{\mdl F}_r]) - \chi([\partial \bar{\mdl F}_r]),
+\end{align*}
+and the last difference is $\chi([\mdl F_r])$, by additivity.
+\end{proof}
+
+
+Recall the (positive) nonarchimedean Milnor fiber $\mdl X^{1}$ from Remark~\ref{comp:real:non}, which, in the presence of the Euclidean norm, may now be written as
+\[
+\set{x \in X(\OO) \given \norm{x-z} \in \MM \text{ and } \rv(f(x)) = \rv(t) }.
+\]
+
+\begin{thm}\label{thmX}
+We can recover the Euler characteristics of the closed and the open topological Milnor fibers by applying $\chi_b^T$, $\chi_g^T$ to  $\mdl X^{1}$. More precisely,
+\[
+\chi_b^T ([\mdl X^{1}]) = \chi([\bar{F}_{a,r}]) \dand \chi_g^T ([\mdl X^{1}]) = -\chi([F_{a,r}]).
+\]
+\end{thm}
+
+This follows from the equality:
+
+\begin{lem}\label{recov:top:euler}
+In $\ggk \TRV[*] / (\bm P - 1)$, $\int^T [\mdl X^{1}] = [1]\int^T [\mdl F]$.
+\end{lem}
+\begin{proof}
+Lemma~\ref{fib:disc} and its proof hold in the present setting, with $\int^T$, Theorem~\ref{main:prop:tcon} and \cite[Remark~2.27]{Yin:tcon:I} in place of $\int$, Theorem~\ref{main:prop} and quantifier elimination in $\ACVF$, and with $\bb S_0$ the substructure generated by $B \cup \{a_0\}$; this substructure is $\VF$-generated and has nontrivial value group, as \cite{Yin:tcon:I} requires. Apply it with $B = \R$, $a_0 = t$, and $f$ restricted to $Y = \set{x \in X(\OO) \given \norm{x - z} \in \MM}$, so that $f^{-1}(\rv(t)^\sharp) = \mdl X^1$ and $f^{-1}(t) = \mdl F$.
+
+It remains to check condition (ii) of the lemma. Let $a \in \rv(t)^\sharp$. For every $c \in \R$ we have $\rv(t - c) = \rv(a - c)$: both are $\rv(t)$ if $c = 0$, and $\rv(-c)$ otherwise. So, by \cite[Lemma~2.22]{Yin:tcon:I}, the identity of the substructure generated by $\R$ extends to an immediate isomorphism from the substructure generated by $\R \cup \{t\}$ onto the one generated by $\R \cup \{a\}$, sending $t$ to $a$. By \cite[Lemma~2.20]{Yin:tcon:I}, this isomorphism extends to an automorphism of a sufficiently saturated elementary extension of $\puR$ that fixes $\RV$ pointwise. Such an automorphism shows that every formula with parameters from $\R \cup \RV$ that holds of $t$ also holds of $a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmX}]
+Since $\bb E^T_b([1]) = 1$ and $\bb E^T_g([1]) = -1$, this is immediate by Lemma~\ref{recov:top:euler} and Proposition \ref{propF}.
+\end{proof}
+
+
+\begin{rem}\label{recov:xb:xg}
+Composing the two diagrams  (\ref{hen:sum}), (\ref{uniadd:to:tcon}) together, we  recover the real motivic Milnor fiber of $f$ as $\Vol_{\puR}([\mdl X^{1}])$ and its Euler characteristic as $\chi^T_b([\mdl X^{1}])$. In parallel with \cite[Remark~8.5.5]{hru:loe:lef}, the latter, by the preceding discussion, is equal to the (Borel-Moore) Euler characteristic of the closed topological Milnor fiber of $f$. This result has been previously obtained in \cite[Theorem 4.12]{Comte:fichou}, whose method involves a heavy dosage of resolution of singularities.
+
+We have also recovered the Euler characteristic of the open topological Milnor fiber of $f$ (up to sign) from $\mdl X^{1}$ (for another method, see \cite[Remark 4.10]{Comte:fichou}), but this happens solely in the \T-convex environment and, unlike the closed topological Milnor fiber, whether it comes from a geometric object, dual to $\Vol_{\puR}([\mdl X^{1}])$ in some sense, or not, is unclear; see Remark~\ref{g:comm:alm}. The following equality might be a faint trace of this perceived duality.
+\end{rem}
+
+\begin{cor}\label{link:open:closed}
+$\chi([\bar{F}_{a,r}]) = (-1)^{d-1} \chi([F_{a,r}])$.
+\end{cor}
+\begin{proof}
+The set $\mdl X$ is proper invariant (see \S\ref{subsec:milnor}). Since it is open in $X(\VF)$ and $X$ is nonsingular of dimension $d$, it is empty or of $\VF$-dimension $d$. So (\ref{off:fac:A}) gives
+\[
+\bb E_g\Big(\int[\mdl X]\Big) = \bb E_b\Big(\int[\mdl X]\Big)[\A]^{-d}.
+\]
+Pass to $\puR$ by (\ref{hen:sum}), and then to $\ggk \TRES \cong \Z$ by (\ref{uniadd:to:tcon}), with $\bb E_b$ and with $\bb E_g$ (Remark~\ref{relate:Tcon:alg}). Since $[\A] \efun -1$, we get
+\[
+\chi^T_g([\mdl X^1]) = (-1)^d \chi^T_b([\mdl X^1]).
+\]
+By Theorem~\ref{thmX}, this says that $-\chi([F_{a,r}]) = (-1)^d \chi([\bar F_{a,r}])$, which is the assertion.
+\end{proof}
+
+This result has  also been obtained in \cite[Theorem~4.4]{Comte:fichou}. It would be very interesting to categorify this equality, that is, lifting it to one between homology groups. One conceivable way to do this, as suggested by the work in \cite{fichou:shiota:pui}, is to develop a sort of homology theory for definable sets in   $\puR$, or in $\puC$, which might also shed light on the mystery alluded to in Remark~\ref{g:comm:alm}.  The existence of such a theory, however, is purely hypothetical.
+
+
+\begin{exam}
+Consider the polynomial function $f(x,y)=x^py^q$ on the affine plane, where $p,q \in \Z^+$, and take $z$ to be the origin. Let $m = \gcd(p, q)$. Write $p' = p/m$, $q' = q/m$ and choose $c, d \in \Z$ with $p'd - q'c = 1$. Then the assignment $(x, y) \efun (x^{p'}y^{q'}, x^c y^d)$, with inverse $(x, y) \efun (x^d y^{-q'}, x^{-c}y^{p'})$, gives a definable bijection between $\mdl X^1$ and
+$$
+\set{(x,y)\in (\VF^\times)^2 \given \rv(x^m) =\rv(t) \tand c/(mp') <\vv(y) < d/(mq')},
+$$
+which means that the integral $\int_{\puR}[\mdl X^1]$ works out, modulo $(\bm P - 1)$, at
+\[
+[\{x^m=\rv (t)\}] \otimes [(c/(mp'), d/(mq'))] \in \ggk \RES_{\puR}[1] \otimes \ggk \Gamma_{\puR}[1].
+\]
+So, in $\ggk \RVar[[\A]^{-1}]$,  we have
+\[
+\Vol_{\puR,b} ([\mdl X^1])=-[\G_m][\{x^m=1\}] \dand \Vol_{\puR,g} ([\mdl X^1])=-[\G_m][\{x^m=1\}][\A]^{-2},
+\]
+where the extra letters in the subscripts indicate which Euler characteristic is being used. Set $m'=1$ if $m$ is odd and $m'=2$ if $m$ is even. Then $\chi_b^T ([\mdl X^{1}]) = 2m'$ is the Euler characteristic of the closed topological Milnor fiber and $- \chi_g^T ([\mdl X^{1}])=-2m' $ is the Euler characteristic of the open topological Milnor fiber.
+\end{exam}
+
+
+The semialgebraic Euler characteristic $\chi : \ggk \RVar \fun \Z$ sends $[\A]$ to $\chi(\R) = -1$, and so extends to a homomorphism
+\[
+\chi : \ggk \RVar[[\A]^{-1}] \fun \Z.
+\]
+It is compatible with (\ref{uniadd:to:tcon}): the last vertical arrow there is $\chi \circ \Theta_{\tilde \R}$. Indeed, for $U \in \RES$, the Kummer coordinates restrict to a definable bijection from $U(\tilde \R)$ onto the set $g_r(U(\tilde \R))$ in $\K^n$, whose class in $\ggk \TRES \cong \Z$ is its \omin-minimal Euler characteristic, and $\Theta_{\tilde \R}([U(\tilde \R)]) = [g_r(U(\tilde \R))]$ by Remark~\ref{first:theta}. Applying $\chi$ termwise to the coefficients of the zeta function as defined in (\ref{real:zeta}), we obtain a power series $Z^{top}(T)$ in $\Z \dbra T$. This series is, up to sign, the positive topological zeta function considered in \cite{koiParu:moti}. In more detail, for each $m \geq 1$, let $\mdl X_{m}^+$ be the following set of  truncated arcs at $z$:
+\[
+\set{ \varphi \in X(\R[t] / t^{m+1}) \given f(\varphi) = a t^m \mod t^{m+1} \text{ with } a \in \R^+ \tand \varphi(0) = z }.
+\]
+
+\begin{prop}
+$Z^{top}(T) = -\sum_{m\geq 1} (-1)^{md} \chi (\mdl X_{m}^+) T^m \in \Z \dbra T$.
+\end{prop}
+\begin{proof}
+Since the map $\mdl X_{m}^+  \fun \R^+$ given by $\varphi \efun a$ is a trivial fibration by \cite[Remark~1.1]{koiParu:moti}, we have $\chi(\mdl X_{m}^+)=\chi(\R^+)\chi(\mdl X_{m}^{1})$. So the equality follows from (\ref{z:coeff:change}).
+\end{proof}
+
+
+\subsubsection{The complex case}\label{top:complex}
+We may consider the complex geometry in  $\puC$ over $\C \dpar t$ in the $\TCVF$-model $\puR$, since there is an interpretation, in the model-theoretic sense, of the $\lan{}{RV}{}$-structure $\puC$  in the $\lan{T}{RV}{}$-structure $\puR$; this is just a fancy way to say that, after fixing a square root $\sqrt{-1}$ of $-1$, $\puC$ may be identified with $\tilde \R^2$, $\C \dpar t$ with $\R \dpar t^2$, and so on. This identification does not carry $\RV(\puC)$ onto $\RV(\puR)^2$, since $\rv(a + \sqrt{-1}\,b)$ does not determine $\rv(b)$ when $\vv(a) < \vv(b)$. But, since $\vv(a + \sqrt{-1}\,b) = \min\{\vv(a), \vv(b)\}$, one checks that there is a definable injection $\iota : \RV_\infty(\puC) \fun \RV_\infty(\puR)^2$ with $\iota(\infty) = (\infty, \infty)$ and
+\[
+\iota(\rv(a + \sqrt{-1}\,b)) =
+\begin{cases}
+(\rv(a), \infty) & \text{if } \vv(a) < \vv(b),\\
+(\infty, \rv(b)) & \text{if } \vv(a) > \vv(b),\\
+(\rv(a), \rv(b)) & \text{if } \vv(a) = \vv(b).
+\end{cases}
+\]
+
+\begin{exam}
+We think of $c \in \puC$ as  $a+\sqrt{-1}b$ but write it simply as a pair $(a, b) \in \tilde \R^2$; also denote $a$ by  $\Re c$ and $b$ by $\Im c$. Let $f, g \in \C[x_1,\ldots,x_n]$. Then the definable set
+\[
+\set{c \in \tilde\C^n \given \vv f(c)\leq \vv g(c) } \eqqcolon \{\vv f\leq \vv g\}
+\]
+can also be described as the union of the following two subsets of $\tilde \R^{2n}$:
+\begin{gather*}
+ \{\vv \Re f \leq \vv \Re g \} \cap \{\vv \Re f \leq \vv \Im g \}, \quad
+  \{\vv \Im f \leq \vv \Re g \} \cap \{\vv \Im f \leq \vv \Im g \}.
+\end{gather*}
+\end{exam}
+
+Thus, definable sets in $\puC$ may be regarded as definable sets in $\puR$. Let $\VF_*$, $\RV[*]$, etc., be the categories in \cite[\S~3]{Forey:Yin} with $\bb S = \C \dpar t$. Then
+there is an induced faithful functor $\VF_* \fun \TVF_{*}$, which in turn yields a homomorphism $\gD_{\VF} : \ggk \VF_* \fun \ggk \TVF_{*}$.
+
+
+\refstepcounter{equation}\label{complex:RV:cat}%
+The injection $\iota$ carries every object of $\RES$ to a definable set in a power of $\RV_\infty(\puR)$ on which $\vrv$ takes finitely many values, and every isomorphism to a definable bijection, compatibly with disjoint unions and products. Let $\gD_{\RES}([x])$ be the \omin-minimal Euler characteristic of $\iota(x)$, that is, the image of its class in $\ggk \TRES \cong \Z$ (Remark~\ref{expl:res}). This defines a ring homomorphism
+\[
+\gD_{\RES} : \sggk \RES \fun \ggk \TRES \cong \Z,
+\]
+since $\gamma^\sharp$ and $\G_m$ are isomorphic in $\TRES$ by a scaling. The image of $\K(\puC)^\times$ under $\iota$ consists of $\K(\puR)^\times \times \{\infty\}$, $\{\infty\} \times \K(\puR)^\times$ and $(\K(\puR)^\times)^2$, with Euler characteristics $-2$, $-2$ and $4$. So $\gD_{\RES}([\G_m]) = 0$ and $\gD_{\RES}([\A]) = 1$.
+
+\begin{lem}\label{chi:C}
+The four homomorphisms
+\[
+\chi^T_b \circ \gD_{\VF}, \quad \chi^T_g \circ \gD_{\VF}, \quad \gD_{\RES} \circ \bb E_b \circ \int, \quad \gD_{\RES} \circ \bb E_g \circ \int
+\]
+from $\ggk \VF_*$ to $\Z$ are equal; in the last one, $\gD_{\RES}$ is extended to $\sggk \RES[[\A]^{-1}]$ by $[\A] \efun 1$.
+\end{lem}
+\begin{proof}
+By Theorem~\ref{main:prop} and Proposition~\ref{red:D:iso}, the group $\ggk \VF_*$ is generated by the classes $[\bb L(x \times I^\sharp)] = [\bb L x \times \bb L I^\sharp]$, with $x$ an object of $\RES[k]$ and $I$ a definable set in $\Gamma^l$, and $\int [\bb L(x \times I^\sharp)] = x \otimes [I]$. It is enough to show that the four homomorphisms take the value $\gD_{\RES}([x])$ on such a class if $l = 0$ and $I \neq \emptyset$, and the value $0$ if $l \geq 1$. For the last two, this follows from (\ref{eb:eg:defn}), since $\gD_{\RES}([\G_m]) = 0$ and $\gD_{\RES}([\A]) = 1$.
+
+Let $l \geq 1$. The \LT-definable map $c \efun ((\lvert c_i \rvert)_i, (c_i/\lvert c_i \rvert)_i)$ carries $\bb L I^\sharp \sub \puC^l$ bijectively onto $J \times (S^1)^l$, where $S^1 \sub \puR^2$ is the unit circle and
+\[
+J = \set{s \in (\puR^+)^l \given (\vv(s_i))_i \in I}.
+\]
+Since $S^1$ is \LT-definable, $\chi^T_b([S^1]) = \chi^T_g([S^1]) = \chi(S^1) = 0$, by the beginning of \S~\ref{sect:top}. So $\chi^T_b$ and $\chi^T_g$ vanish on $\gD_{\VF}([\bb L x \times \bb L I^\sharp])$.
+
+Let $l = 0$, so that the class is $[\bb L x]$. The object $x$ is a set in some $\RV^n$, on which $\vrv$ takes finitely many values, with a finite-to-one definable map to $\RV^k$. Replacing $x$ by the graph of this map, we may assume that $n \geq k$ and that the map is a coordinate projection. In $\RV[n]$, the object $x \times \{1\}^{n-k}$ is isomorphic to $x$ with its inclusion into $\RV^n$, whose lift is $\rv^{-1}(x)$. So
+\[
+[\bb L x]\,[1 + \MM]^{n-k} = [\rv^{-1}(x)] \quad \text{in } \ggk \VF_*.
+\]
+The four homomorphisms take the value $1$ on $[1 + \MM] = [\MM]$: by Example~\ref{rem:MM}, $\chi^T_b$ and $\chi^T_g$ take the values $1 \cdot 1$ and $(-1)(-1)$ on $\MM(\puR)^2$, and $\bb E_b$, $\bb E_g$ send $\int [\MM] = [1]$ to $[1]$ and $[1][\A]^{-1}$. So it is enough to show that $\chi^T_b$ and $\chi^T_g$ take the value $\gD_{\RES}([x])$ on $\gD_{\VF}([\rv^{-1}(x)])$. Partition $x$ according to the finitely many values of $\vrv$ on it, and multiply coordinates by powers $t^q$, $q \in \Q$; this is allowed in $\TVF_*$ and does not change $\gD_{\RES}([x])$. So we may assume that $x \sub (\K(\puC)^\times)^n$. Then $\rv^{-1}(x) = \res^{-1}(x)$, and in $\puR^{2n}$ this is $\res^{-1}(W)$, where $W \sub \K^{2n}$, with $\K = \K(\puR)$, is the set of real and imaginary parts of the points of $x$. The injection $\iota$ carries $x$ onto $W$, up to writing $\infty$ for $0$, so $\chi(W) = \gD_{\RES}([x])$. For every definable set $W \sub \K^m$,
+\[
+\chi^T_b([\res^{-1}(W)]) = \chi(W) \dand \chi^T_g([\res^{-1}(W)]) = (-1)^m \chi(W).
+\]
+Indeed, partition $W$ according to which coordinates vanish. On the piece where exactly the coordinates in a set $D$ vanish, $\res^{-1}$ is, up to the order of the coordinates, $\bb L W' \times \MM^{D}$, with $W' \sub (\K^\times)^{m - \lvert D \rvert}$ an object of $\TRES[m - \lvert D \rvert]$. By Proposition~\ref{prop:retr:TRES} and Example~\ref{rem:MM}, $\chi^T_b$ and $\chi^T_g$ take on it the values $\chi(W')$ and $(-1)^{m - \lvert D \rvert}\chi(W')(-1)^{\lvert D \rvert}$. With $m = 2n$, both values in the display are $\chi(W) = \gD_{\RES}([x])$.
+\end{proof}
+
+We denote this homomorphism by $\chi_{\C}$. This is perhaps another manifestation of the phenomenon  alluded to in Remark~\ref{eu:add}.
+
+
+Let $X$, $f$ be defined over $\C$ and $z$ a $\C$-rational point. In light of the complex version of (\ref{upsi:to:eb}) (see \cite[Remark~8.14]{Forey:Yin}), the  motivic Milnor fiber $\mathscr S$ of $f$ may be taken as $(\Theta \circ \bb E_{b} \circ \int)([\mdl X]) \in \gmv$, where $\mdl X$ is the nonarchimedean Milnor fiber of $f$ as defined in (\ref{com:nonarch}).
+
+Now, we proceed to recover the result  in \cite[Remark~8.5.5]{hru:loe:lef}. The sets $\bar F_{a,r}$, $\bar {\mdl F}_r$, $\partial \bar{\mdl F}_r$, and $\mdl F$ are defined as in Notation~\ref{nota:top:mil}, but with $X(\R)$ replaced by $X(\C)$ and $X(\VF)$ by $X(\puC)$. Then the computations in the real case still go through almost verbatim. In $\ggk \TVF_*$, we still have, for all sufficiently small $r\in \UU^+$,
+\[
+[\mdl F] = [\bar{\mdl F}_r]-[(0,r] \mi \MM^+(\puR)][\partial \bar{\mdl F}_r].
+\]
+Thus $\chi^T_b([\mdl F]) = \chi([\bar{\mdl F}_r])$. On the other hand, since $\chi(\partial \bar{\mdl F}_r)=\chi(\partial \bar F_{a,r})=0$ (the compact smooth manifold $\partial \bar F_{a,r} = \bar F_{a,r} \mi F_{a,r}$, if not empty, has odd real dimension $2d-3$), $\chi^T_g([\mdl F]) = \chi([\bar{\mdl F}_r])$ as well.
+Moreover, Lemma~\ref{fib:disc} and its proof hold with $\bb S = \C \dpar t$. Apply it with $B = \C$, $a_0 = t$, and $f$ restricted to
+\[
+Y = \set{x \in X(\OO) \given x - z \in \MM^N},
+\]
+in an affine chart as in Notation~\ref{nota:top:mil}; condition (ii) holds by the computation in Example~\ref{exam:two:poin}, with $\C$ in place of $\R$. Since $\norm{x - z} \in \MM(\puR)$ if and only if $x - z \in \MM(\puC)^N$, we have $f^{-1}(\rv(t)^\sharp) = \mdl X$ and $f^{-1}(t) = \mdl F$, so
+\[
+[\mdl X] = [\rv(t)^\sharp]\,[\mdl F] \quad \text{in } \ggk \VF_*.
+\]
+In $\puR^2$, the disc $\rv(t)^\sharp = t(1 + \MM(\puC))$ is $t(1 + \MM(\puR)) \times t\MM(\puR)$, whose image under $\int^T$ is $[1]^2$ by Example~\ref{rem:MM}. So, applying the ring homomorphism $\int^T \circ \gD_{\VF}$, we get
+\[
+\int^T [\mdl X] = [1]^2\int^T [\mdl F] \in \ggk \TRV[*] / (\bm P - 1),
+\]
+and hence it makes no difference which one of the generalized Euler characteristics $ {\chi^T_g}$, ${\chi^T_b}$ is used to relate $\mdl X$ and $\mdl F$.
+
+\begin{thm}
+The Euler characteristic of the topological Milnor fiber of $f$ is equal to $\chi^T_b([\mdl F])$ and $\chi^T_g([\mdl F])$,  which in turn are  equal to $\chi_{\C}([\mdl X])$.
+\end{thm}
+
+To see that this is indeed the result  in \cite[Remark~8.5.5]{hru:loe:lef}, we need to show  $\chi_{\C}([\mdl X]) = (\gD_{\RES} \circ \Theta^{-1})(\mathscr S) =  \chi_c(\mathscr S)$, where $\chi_c$ is the homomorphism
+\[
+ \gmv \fun \ggk \Var_{\C} \fun \ggk \Var_{\C} / ([\A] - 1) \fun \Z
+\]
+with the last arrow given by the compactly supported Euler characteristic, see \cite[(5.5.2)]{hru:loe:lef}. The first equality holds by Lemma~\ref{chi:C}, since $\mathscr S = (\Theta \circ \bb E_b \circ \int)([\mdl X])$. Since both $\gD_{\RES} \circ \Theta^{-1}$ and $\chi_c$ are induced by the topological Euler characteristic of varieties over $\C$, they must be equal.
+
+
+\begin{thebibliography}{10}
+
+\bibitem{WFT}
+Dan {Abramovich}, Kalle {Karu}, Kenji {Matsuki}, and Jaroslaw {Wlodarczyk},
+  \emph{{Torification and factorization of birational maps}}, {J. Am. Math.
+  Soc.} \textbf{15} (2002), no.~3, 531--572.
+
+
+\bibitem{BCR}
+Jacek Bochnak, Michel Coste, and Marie-Fran\c{c}oise Roy, \emph{Real algebraic
+  geometry}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) [Results in
+  Mathematics and Related Areas (3)], vol.~36, Springer-Verlag, Berlin, 1998,
+  Translated from the 1987 French original, Revised by the authors.
+
+\bibitem{Comte:fichou}
+Georges Comte and Goulwen Fichou, \emph{Grothendieck ring of semialgebraic
+  formulas and motivic real {M}ilnor fibers}, Geom. Topol. \textbf{18} (2014),
+  no.~2, 963--996.
+
+\bibitem{cost:RAS}
+Michel Coste, \emph{Real algebraic sets}, Arc spaces and additive invariants in
+  real algebraic and analytic geometry, Panor. Synth\`eses, vol.~24, Soc. Math.
+  France, Paris, 2007, pp.~1--32.
+
+\bibitem{DelKne}
+Hans Delfs and Manfred Knebusch, \emph{On the homology of algebraic varieties
+  over real closed fields}, J. Reine Angew. Math. \textbf{335} (1982),
+  122--163.
+
+
+\bibitem{denefloeser:arc}
+Jan Denef and Fran\c{c}ois Loeser, \emph{{Geometry on arc spaces of algebraic varieties}}, {3rd European
+  congress of mathematics (ECM), Barcelona, Spain, July 10--14, 2000. Volume
+  I}, Basel: Birkh\"auser, 2001, pp.~327--348.
+
+\bibitem{den:loe:2002}
+\bysame, \emph{Lefschetz numbers of iterates of the monodromy and truncated
+  arcs}, Topology \textbf{41} (2002), no.~5, 1031--1040.
+
+\bibitem{dries:1998}
+Lou van~den Dries, \emph{Tame topology and \omin-minimal structures}, LMS
+  Lecture Note Series, vol. 248, Cambridge University Press, Cambridge, UK,
+  1998.
+
+\bibitem{DriesLew95}
+Lou van~den Dries and Adam~H. Lewenberg, \emph{{$T$}-convexity and tame
+  extensions}, Journal of Symbolic Logic \textbf{60} (1995), no.~1, 74--102.
+
+\bibitem{F1}
+Goulwen {Fichou}, \emph{{Motivic invariants of arc-symmetric sets and blow-Nash
+  equivalence}}, {Compos. Math.} \textbf{141} (2005), no.~3, 655--688.
+
+\bibitem{Fseries}
+\bysame, \emph{{Equivariant virtual Betti numbers}}, {Ann. Inst. Fourier}
+  \textbf{58} (2008), no.~1, 1--27.
+
+\bibitem{F-Rfib}
+\bysame, \emph{{The motivic real Milnor fibres}}, {Manuscripta math.}
+  \textbf{139} (2012), 167--178.
+
+\bibitem{GF:MA}
+\bysame, \emph{{On Grothendieck rings and algebraically constructible functions}}, {Math. Annalen}
+  \textbf{369} (2017), 761--795.
+
+\bibitem{fichou:shiota:pui}
+Goulwen {Fichou} and Masahiro {Shiota}, \emph{{Real Milnor fibres and Puiseux
+  series}}, {Ann. Sci. \'Ec. Norm. Sup\'er. (4)} \textbf{50} (2017), no.~5,
+  1205--1240.
+
+\bibitem{Forey:Yin}
+Arthur Forey and Yimu Yin, \emph{Bounded  integral and motivic {M}ilnor fiber}, arXiv:1910.12764v2 (2019); revised version, formalized in the repository \url{https://github.com/daviddhilbert/diamond-integral}, release formalization-v1.0, file \texttt{paper/bounded-integral-motivic-milnor-fiber.tex}, whose numbering is used for the citations.
+
+\bibitem{FY:Fubini}
+Arthur Forey and Yimu Yin, \emph{Fubini theorems for motivic volume}, manuscript, formalized in the repository \url{https://github.com/daviddhilbert/Fubini-theorems}, tag v0.2.0, file \texttt{paper/fubini-theorems.tex}.
+
+\bibitem{hrushovski:kazhdan:integration:vf}
+Ehud Hrushovski and David Kazhdan, \emph{Integration in valued fields},
+  Algebraic geometry and number theory, Progr. Math., vol. 253, Birkh\"{a}user,
+  Boston, MA, 2006, math.AG/0510133, pp.~261--405.
+
+\bibitem{hru:loe:lef}
+Ehud Hrushovski and Fran{\c{c}}ois Loeser, \emph{Monodromy and the {L}efschetz
+  fixed point formula}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{48} (2015),
+  no.~2, 313--349.
+
+\bibitem{koiParu:moti}
+S.~Koike and A.~Parusi{\'n}ski, \emph{Motivic-type invariants of blow-analytic
+  equivalence}, Ann. Inst. Fourier (Grenoble) \textbf{53} (2003), no.~7,
+  2061--2104.
+
+\bibitem{Thuong}
+Quy~Thuong {L\^e}, \emph{{The motivic Thom-Sebastiani theorem for regular and
+  formal functions}}, {J. Reine Angew. Math.} \textbf{735} (2018), 175--198.
+
+
+\bibitem{McParu:mono}
+Clint McCrory and Adam Parusi\'{n}ski, \emph{Complex monodromy and the topology
+  of real algebraic sets}, Compositio Math. \textbf{106} (1997), no.~2,
+  211--233.
+
+\bibitem{mccrory:paru:virtual:poin}
+\bysame, \emph{Virtual {B}etti numbers of real algebraic varieties}, C. R.
+  Math. Acad. Sci. Paris \textbf{Ser. I 336} (2003), no.~9, 763--768,
+  arXiv:math/0210374.
+
+
+\bibitem{Nic:Pay:trop:fub}
+Johannes {Nicaise} and Sam {Payne}, \emph{A tropical motivic {F}ubini theorem
+  with applications to {D}onaldson-{T}homas theory}, arXiv:1703.10228
+  [math.AG], 2017.
+
+\bibitem{Nic:Pay:trop}
+Johannes {Nicaise}, Sam {Payne}, and Franziska {Schroeter}, \emph{Tropical
+  refined curve counting via motivic integration}, arXiv:1603.08424 [math.AG],
+  2016.
+
+\bibitem{Yin:special:trans}
+Yimu Yin, \emph{Special transformations in algebraically closed valued fields},
+  Annals of Pure and Applied Logic \textbf{161} (2010), no.~12, 1541--1564,
+  arXiv:1006.2467; formalized in the repository \url{https://github.com/daviddhilbert/special-transformations}, tag v1.2.
+
+
+\bibitem{Yin:tcon:I}
+\bysame, \emph{Generalized {E}uler characteristic in power-bounded {$T$}-convex
+  valued fields}, Compositio Mathematica \textbf{153} (2017), no.~12,
+  2591--2642; formalized in the repository \url{https://github.com/daviddhilbert/generalized-Euler}, tag v1.0.4.
+
+\end{thebibliography}
+
+
+\end{document}

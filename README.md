@@ -16,8 +16,10 @@ coordinates, as in the formalized Forey–Yin papers. Its numbering agrees with 
 except that the statements 3.7–3.9 are deleted (their numbers are kept) and a new Lemma 3.27A is
 added.
 
-The [`blueprint/`](blueprint) lists every numbered statement of Sections 2–4 with an outline of its
-proof, its dependencies, its Lean declarations and its status.
+The [`blueprint/`](blueprint)
+([website](https://daviddhilbert.github.io/motivic-integration-and-milnor/)) lists every numbered
+statement of Sections 2–4 with an outline of its proof, its dependencies, its Lean declarations and
+its status.
 
 ## Layout
 
@@ -28,7 +30,7 @@ There is one Lake package for each section of the paper, in Lean 4.35.0 with Mat
 | [`section 1`](section%201) | Introduction (nothing to formalize) | |
 | [`section 2`](section%202) | Hrushovski–Kazhdan style integration | `MilnorSection2` |
 | [`section 3`](section%203) | Motivic Milnor fiber | `MilnorSection3` |
-| [`section 4`](section%204) | In T-convex valued field | `MilnorSection4` |
+| [`section 4`](section%204) | In T-convex valued fields | `MilnorSection4` |
 
 Each package requires the previous one. Section 2 requires Mathlib and
 [diamond-integral](https://github.com/daviddhilbert/diamond-integral) at release
@@ -87,4 +89,4 @@ of each package, in the namespaces `MotivicMilnor.Section2.Paper` to `MotivicMil
 ## Licence
 
 Everything in this repository, including the paper and the blueprint, is licensed under the
-[Apache License 2.0](LICENSE).
+[Apache License 2.0](LICENSE), except `blueprint/src/dependency_graph.py`, which keeps its MIT notice.

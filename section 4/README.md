@@ -1,4 +1,4 @@
-# Section 4 · In T-convex valued field
+# Section 4 · In T-convex valued fields
 
 Lean 4 formalization of Section 4 of G. Fichou and Y. Yin, *Motivic integration and Milnor fiber*
 (arXiv:1810.03561), in the numbering of the revised text described in the

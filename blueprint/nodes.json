@@ -1,0 +1,2695 @@
+[
+  {
+    "id": "imag:Gam",
+    "label": "imag:Gam",
+    "section": 2,
+    "number": "Remark 2.1",
+    "kind": "remark",
+    "title": "",
+    "statement": "Semantically, we shall treat the value group $\\Gamma$ as a definable sort (the $\\Gamma$-sort) consisting of imaginary elements, that is, classes of definable equivalence relations. However, syntactically, any reference to $\\Gamma$ may be eliminated in the usual way and we can still work with $\\lan{}{RV}{}$-formulas for the same purpose.\n\nIf $\\gamma \\in \\Gamma$ is definable then it is in the divisible hull $\\Q \\otimes \\Gamma(\\bb S)$ of $\\Gamma(\\bb S)$, and vice versa. This does not mean, though, that the definable set $\\gamma^{\\sharp} = \\vrv^{-1}(\\gamma) \\sub \\RV$ (see [Forey--Yin, Notation~2.7]) contains a definable point unless $\\gamma \\in \\Gamma(\\bb S)$.",
+    "proof": null,
+    "uses": [],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized over any \\texttt{PaperGround}, which fixes a sufficiently saturated, strongly homogeneous model of $\\ACVF_{0,0}$ with canonical $\\lan{}{RV}{}$-structure and $\\dcl \\bb S = \\bb S$. The value group $\\Gamma$ is written multiplicatively, so membership of $\\gamma$ in $\\Q \\otimes \\Gamma(\\bb S)$ is stated as $\\gamma^n \\in \\Gamma(\\bb S)$ for some positive integer $n$. The imaginary-sort convention of the first paragraph is built into the quotient construction of $\\Gamma$ from $\\RV$, with \\texttt{gammaDefinable\\_BT\\_iff\\_raw} showing equivalence between sorted $\\Gamma$-definability and raw $\\lan{}{RV}{}$-definability of $\\gamma^\\sharp$.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.remark_2_1",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 117
+      },
+      {
+        "name": "MotivicMilnor.Section2.gammaDefinable_BT_iff_raw",
+        "file": "section 2/MilnorSection2/ValueHull.lean",
+        "line": 66
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_1_divisibleHull",
+        "file": "section 2/MilnorSection2/ValueHull.lean",
+        "line": 189
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_1_definablePoint_rv",
+        "file": "section 2/MilnorSection2/ValueHull.lean",
+        "line": 296
+      }
+    ]
+  },
+  {
+    "id": "pillars",
+    "label": "pillars",
+    "section": 2,
+    "number": "Remark 2.2",
+    "kind": "remark",
+    "title": "",
+    "statement": "A pillar of the theory of definable sets in $\\bb U$ is \\memph{\\cmin-minimality}, meaning that every definable subset of $\\VF$ is a finite boolean combination of valuative discs, allowing additional parameters to name the individual discs. Another one is the so-called \\memph{orthogonality} between the $\\K$-sort and the $\\Gamma$-sort, meaning that every definable subset $A$ of $\\bb U^n$ with $\\pr_{\\leq k}(A)$ in $\\K$ and $\\pr_{> k}(A)$ in $\\Gamma$ (see [Forey--Yin, Notation~2.1, Terminology~2.3]) is a finite union of products $A' \\times A'' \\sub \\K^k \\times \\Gamma^{n-k}$; in particular, if $A$ is the graph of a function on $\\pr_{\\leq k}(A)$ or $\\pr_{> k}(A)$ then its image is finite.\n\nVarious regions in $\\bb U$, such as the sorts $\\RV$, $\\K$, and $\\Gamma$, are \\memph{stably embedded}. In our context, this simply means that, for instance, if a set in $\\RV$ is definable then it is $\\RV(\\bb S)$-definable.",
+    "proof": null,
+    "uses": [
+      "imag:Gam"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized unconditionally over any \\texttt{PaperGround}. In \\cmin-minimality, valuative discs (\\texttt{IsValuativeDisc}) are $\\VF$ itself, closed discs (including singletons), and open discs, with centers in the ambient model and radii in the value group of the ground setting; \\texttt{remark\\_2\\_2\\_cMinimal\\_raw} gives the statement with radii named by elements of the ambient model. Orthogonality is stated for $\\bb S$-definable subsets of $\\K^k \\times \\Gamma^{n-k}$ ($k \\leq n$) via their $\\lan{}{RV}{}$-code preimages and yields $\\bb S$-definable factors. Stable embeddedness of $\\RV$, $\\K$, and $\\Gamma$ is proved over $\\bb S$ both in the pure sort languages and in $\\lan{}{RV}{}$, with ambient-parameter versions also established.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.remark_2_2",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 141
+      },
+      {
+        "name": "MotivicMilnor.Section2.IsValuativeDisc",
+        "file": "section 2/MilnorSection2/Pillars.lean",
+        "line": 68
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_2_cMinimal",
+        "file": "section 2/MilnorSection2/Pillars.lean",
+        "line": 1006
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_2_cMinimal_raw",
+        "file": "section 2/MilnorSection2/Pillars.lean",
+        "line": 1033
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_2_orthogonality",
+        "file": "section 2/MilnorSection2/Pillars.lean",
+        "line": 1200
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_2_stablyEmbedded_rv",
+        "file": "section 2/MilnorSection2/Pillars.lean",
+        "line": 1045
+      }
+    ]
+  },
+  {
+    "id": "red:D:iso",
+    "label": "red:D:iso",
+    "section": 2,
+    "number": "Proposition 2.3",
+    "kind": "proposition",
+    "title": "Forey--Yin, Proposition~3.18",
+    "statement": "Both $\\Psi$ and ${\\mu}\\Psi$ are surjective homomorphisms of graded semirings. Their kernel congruences are generated by the coefficient translations\n\\[\n[\\bm X] \\otimes [U] \\sim [\\bm X] \\otimes [U + \\delta e_i],\n\\]\nwhere $\\delta$ ranges over the definable elements of $\\Gamma$ for which there is a definable map $X \\fun \\delta^\\sharp$, $X$ being the underlying set of $\\bm X$, and $e_i$ is a coordinate vector; for ${\\mu}\\Psi$ the volume form $\\sigma$ on $U$ is replaced on $U + \\delta e_i$ by $\\eta \\efun \\sigma(\\eta - \\delta e_i) - \\delta$.",
+    "proof": "This is Proposition~3.18 of Forey--Yin. Decomposing definable subsets of $\\RV$ into pieces fibred over $\\Gamma$-polytopes with finite value projections represents every class in $\\gsk \\RV[*]$ or $\\gsk \\mgRV[*]$ as a sum of products of a $\\RES$-object with a pullback $I^\\sharp$. Thus $\\Psi$ and ${\\mu}\\Psi$ are surjective in every degree.\n\nGiven a definable map $c : X \\fun \\delta^\\sharp$, multiplying the $i$th coordinate of $U^\\sharp$ by $c(x)$ induces an isomorphism over $X$ between $U^\\sharp$ and $(U + \\delta e_i)^\\sharp$. In the measured case, the Jacobian of this shift replaces the volume form $\\sigma$ by\n\\[\n\\eta \\efun \\sigma(\\eta - \\delta e_i) - \\delta,\n\\]\nso every coefficient translation lies in the kernel congruence. Conversely, Forey--Yin show via common refinement of decompositions in $\\RV$ that any two presentations of the same class are linked by a finite chain of such translations.",
+    "uses": [
+      "imag:Gam"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized over any \\texttt{PaperGround} for both the positive semiring homomorphisms $\\Psi$, ${\\mu}\\Psi$ and their groupifications, including surjectivity in every degree and the groupified kernel ideals. Because $\\Gamma$ is written multiplicatively, coordinate translation multiplies coordinate $i$ by $\\delta$, and the shifted volume form multiplies by $\\delta^{-1}$ after shifting the argument by $\\delta^{-1}$ in coordinate $i$. Degree preservation of $\\Psi$ and ${\\mu}\\Psi$ is packaged separately in \\texttt{MotivicMilnor.Section2.Paper.tensor\\_maps}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.proposition_2_3",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 246
+      },
+      {
+        "name": "MotivicMilnor.Section2.psi",
+        "file": "section 2/MilnorSection2/Tensor.lean",
+        "line": 280
+      },
+      {
+        "name": "MotivicMilnor.Section2.muPsi",
+        "file": "section 2/MilnorSection2/Tensor.lean",
+        "line": 324
+      },
+      {
+        "name": "MotivicMilnor.Section2.psi_ker_eq_coefficientTranslationCongruence",
+        "file": "section 2/MilnorSection2/Tensor.lean",
+        "line": 949
+      },
+      {
+        "name": "MotivicMilnor.Section2.muPsi_ker_eq_coefficientTranslationCongruence",
+        "file": "section 2/MilnorSection2/Tensor.lean",
+        "line": 1244
+      }
+    ]
+  },
+  {
+    "id": "main:prop",
+    "label": "main:prop",
+    "section": 2,
+    "number": "Theorem 2.4",
+    "kind": "theorem",
+    "title": "",
+    "statement": "For each $k \\geq 0$ there is a canonical isomorphism of semigroups\n\\[\n\\int_{+} : \\gsk \\VF[k] \\fun \\gsk \\RV[{\\leq}k] / \\isp\n\\]\nsuch that $ \\int_{+} [A] = [\\bm U]/ \\isp$ if and only if $[A] = [{\\bb L}{\\bm U}]$. Passing to the colimit of the groupifications, we obtain a canonical isomorphism of rings\n\\[\n\\int : \\ggk \\VF_* \\fun \\ggk \\RV[*] / (\\bm P - 1).\n\\]\nSimilarly, for each $k \\geq 0$ there is a canonical isomorphism of semigroups\n\\[\n\\int_{+}^\\mu : \\gsk \\mgVF[k] \\fun \\gsk \\mgRV[k] / \\mgisp\n\\]\nsuch that $\\int_{+}^\\mu [\\bm A] = [\\bm U]/ \\mgisp$ if and only if $[\\bm A] = [{\\mgL}{\\bm U}]$. Taking the direct sum of the groupifications, we obtain a canonical isomorphism of graded rings\n\\[\n\\int^\\mu : \\ggk \\mgVF[*] \\fun \\ggk \\mgRV[*] / (\\bm P).\n\\]",
+    "proof": "This combines Theorems~8.8 and~8.29 of Hrushovski--Kazhdan (see also Forey--Yin, Theorem~3.22). By definable cell decomposition in $\\VF$, the lifting homomorphisms $\\bb L$ and ${\\mgL}$ are surjective in each degree.\n\nSince\n\\[\n\\bb L([1]) = [1 + \\MM] = [\\MM] \\dand \\bb L([\\RV^{\\circ\\circ}]) = [\\MM \\mi 0],\n\\]\nthe congruence $\\isp$ lies in the kernel of $\\bb L$. Similarly, $\\MM$ and $\\MM \\mi 0$ are in essential bijection, so $\\mgisp$ lies in the kernel of ${\\mgL}$.\n\nThe main argument of Hrushovski--Kazhdan uses special bijections and Jacobian calculations to show that $\\isp$ and $\\mgisp$ generate the full kernels of $\\bb L$ and ${\\mgL}$, yielding the semigroup isomorphisms $\\int_+$ and $\\int_+^\\mu$. Passing to the colimit or direct sum of the groupifications gives the ring isomorphisms $\\int$ and $\\int^\\mu$.",
+    "uses": [],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized unconditionally over any \\texttt{PaperGround}, including uniqueness of $\\int_+$ and $\\int_+^\\mu$, colimit compatibility of $\\int$, and direct-sum compatibility of $\\int^\\mu$. The characterization of $\\int_+^\\mu$ is stated with the measured positive integral \\texttt{theorem\\_2\\_4\\_muVFPositiveIntegral}. The graded ring isomorphism $\\int^\\mu$ is stated as a ring isomorphism together with mutually inverse graded ring homomorphisms (\\texttt{GradedRingHom}).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.theorem_2_4",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 321
+      },
+      {
+        "name": "MotivicMilnor.Section2.theorem_2_4_vfPositiveIntegral",
+        "file": "section 2/MilnorSection2/Integral.lean",
+        "line": 1393
+      },
+      {
+        "name": "MotivicMilnor.Section2.theorem_2_4_vfIntegral",
+        "file": "section 2/MilnorSection2/Integral.lean",
+        "line": 1473
+      },
+      {
+        "name": "MotivicMilnor.Section2.theorem_2_4_muVFPositiveIntegral",
+        "file": "section 2/MilnorSection2/Integral.lean",
+        "line": 1590
+      },
+      {
+        "name": "MotivicMilnor.Section2.theorem_2_4_muVFGradedIntegral",
+        "file": "section 2/MilnorSection2/Integral.lean",
+        "line": 1696
+      }
+    ]
+  },
+  {
+    "id": "pgamma",
+    "label": "pgamma",
+    "section": 2,
+    "number": "Notation 2.5",
+    "kind": "notation",
+    "title": "",
+    "statement": "For each $\\gamma \\in \\Gamma^+(\\bb S)$, let $\\RV^{\\circ \\circ}_\\gamma = \\rv(\\MM_{\\gamma} \\mi 0)$ and\n\\[\n\\bm P_\\gamma = [\\RV^{\\circ \\circ} \\mi \\RV^{\\circ \\circ}_{\\gamma}] + [\\{t_\\gamma\\}] - [1] \\in \\ggk \\RV^{\\db}[1],\n\\]\nwhere $t_\\gamma \\in \\gamma^\\sharp$ is any definable point. So $[\\{t_\\gamma\\}] = [1]$ in $\\ggk \\RV^{\\db}[1]$.\nBut $t_\\gamma $ also stands for an element in $\\ggk \\mRV^{\\db}[1]$ (with the constant volume form $0$), and $[\\{t_\\gamma\\}] \\neq [1]$ in $\\ggk \\mRV^{\\db}[1]$ unless $\\gamma = 0$.\n\nObserve that $\\bm P_\\gamma$ does not depend on the choice of $t_\\gamma \\in \\gamma^\\sharp$. The ideal of $\\ggk \\mRV^{\\db}[*]$ generated by the elements $\\bm P_\\gamma$, taken in $\\ggk \\mRV^{\\db}[1]$ with the constant volume form $0$, is denoted by $(\\bm P_\\Gamma)$. The images of $(\\bm P_\\Gamma)$ are contained in $(\\bm P - 1)$, $(\\bm P)$ under, respectively, the natural (forgetful) homomorphisms\n\\[\n\\ggk \\mgRV^{\\db}[*] \\fun \\ggk \\RV[*], \\quad \\ggk \\mgRV^{\\db}[*] \\fun \\ggk \\mgRV[*].\n\\]",
+    "proof": null,
+    "uses": [
+      "imag:Gam"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized over any \\texttt{PaperGround} with $\\Gamma$ written multiplicatively, so $\\gamma \\in \\Gamma^+(\\bb S)$ means $\\gamma \\in \\Gamma(\\bb S)$ with $\\gamma \\geq 1$, the constant volume form $0$ is multiplicative $1$, and $\\gamma = 0$ becomes $\\gamma = 1$. Both $\\ggk \\RV^{\\db}[*]$ and $\\ggk \\mRV^{\\db}[*]$ are formed over the base $(\\bb S, \\emptyset)$, and \\texttt{notation\\_2\\_5} states the independence of $\\bm P_\\gamma$ on $t_\\gamma$ in $\\ggk \\mRV^{\\db}[*]$ (with the unmeasured case proved in \\texttt{unmeasuredPGammaWithPoint\\_independent}). Non-equality $[\\{t_\\gamma\\}] \\neq [1]$ for $\\gamma \\neq 1$ is proved via a weighted residue trace, and the forgetful image of $(\\bm P_\\Gamma)$ in $\\ggk \\RV[*]$ is in fact $0$.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.notation_2_5",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 442
+      },
+      {
+        "name": "MotivicMilnor.Section2.rvPositiveGamma",
+        "file": "section 2/MilnorSection2/Radius.lean",
+        "line": 1760
+      },
+      {
+        "name": "MotivicMilnor.Section2.pGamma",
+        "file": "section 2/MilnorSection2/Radius.lean",
+        "line": 2031
+      },
+      {
+        "name": "MotivicMilnor.Section2.radiusIdeal",
+        "file": "section 2/MilnorSection2/Radius.lean",
+        "line": 2054
+      },
+      {
+        "name": "MotivicMilnor.Section2.measuredBoundedPoint_eq_one_iff",
+        "file": "section 2/MilnorSection2/Radius.lean",
+        "line": 1993
+      }
+    ]
+  },
+  {
+    "id": "main:prop:dia",
+    "label": "main:prop:dia",
+    "section": 2,
+    "number": "Theorem 2.6",
+    "kind": "theorem",
+    "title": "Forey--Yin, Theorem~7.26, Corollary~7.27",
+    "statement": "There is a canonical isomorphism of graded Grothendieck rings:\n\\[\n \\int^{\\diamond} : \\ggk \\mgVF^\\diamond[*] \\fun \\ggk \\mgRV^{\\db}[*] / J_{\\mathrm{var}}.\n\\]\nIt interpolates the two isomorphisms $\\int$, $\\int^\\mu$ in the sense that the following diagram commutes:\n\\[\n\\begin{array}{ccccc}\n{\\ggk \\VF_*} & \\longleftarrow & {\\ggk \\mgVF^\\diamond[*]} & \\longrightarrow & {\\ggk \\mgVF[*]}\\\\\n{\\scriptstyle\\int}\\big\\downarrow & & {\\scriptstyle\\int^{\\diamond}}\\big\\downarrow & & {\\scriptstyle\\int^\\mu}\\big\\downarrow\\\\\n{\\ggk \\RV[*] / (\\bm P - 1)} & \\longleftarrow & {\\ggk \\mgRV^{\\db}[*] / J_{\\mathrm{var}}} & \\longrightarrow & {\\ggk \\mgRV[*] / (\\bm P)}\n\\end{array}\\tag{2.4}\n\\]",
+    "proof": "This is Theorem~7.26 and Corollary~7.27 of Forey--Yin. By Forey--Yin, Corollary~6.37, the lifting map ${\\mgL}$ induces a surjective graded ring homomorphism\n\\[\n\\ggk \\mgRV^{\\db}[*] \\longrightarrow \\ggk \\mgVF^{\\diamond}[*].\n\\]\nBy Forey--Yin, Proposition~7.24 and Remark~7.25, its kernel is precisely the relative annular ideal $J_{\\mathrm{var}}$, so descending ${\\mgL}$ modulo $J_{\\mathrm{var}}$ gives a graded ring isomorphism whose inverse is $\\int^{\\diamond}$.\n\nThe forgetful homomorphisms out of $\\ggk \\mgRV^{\\db}[*]$ send $J_{\\mathrm{var}}$ into $(\\bm P - 1)$ and $(\\bm P)$, respectively, and commute with the lifting homomorphisms to $\\VF_*$ and $\\mgVF[*]$. By the defining properties of $\\int$ and $\\int^\\mu$ in Theorem~\\ref{main:prop}, both squares of (2.4) commute.",
+    "uses": [
+      "main:prop"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized unconditionally over any \\texttt{PaperGround}, characterizing $\\int^{\\diamond}$ as the unique ring isomorphism inverting the quotient of ${\\mgL}$ modulo $J_{\\mathrm{var}}$. As in Theorem~\\ref{main:prop}, the graded isomorphism is packaged as a ring equivalence together with mutually inverse \\texttt{GradedRingHom} maps, and both squares of (2.4) are proved as ring homomorphism equalities (with the right square also proved as graded homomorphisms). The ideal $J_{\\mathrm{var}}$ is defined using arbitrary upper bounds $\\Delta \\in \\Gamma$, which is proved equivalent to requiring definable upper bounds via definable completeness of $\\Gamma$.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.theorem_2_6",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 500
+      },
+      {
+        "name": "MotivicMilnor.Section2.relativeAnnularIdeal",
+        "file": "section 2/MilnorSection2/Radius.lean",
+        "line": 2286
+      },
+      {
+        "name": "MotivicMilnor.Section2.theorem_2_6_diamondIntegral",
+        "file": "section 2/MilnorSection2/Diamond.lean",
+        "line": 419
+      },
+      {
+        "name": "MotivicMilnor.Section2.theorem_2_6_diamondGradedIntegral",
+        "file": "section 2/MilnorSection2/Diamond.lean",
+        "line": 493
+      },
+      {
+        "name": "MotivicMilnor.Section2.theorem_2_6_diagram",
+        "file": "section 2/MilnorSection2/Diamond.lean",
+        "line": 772
+      }
+    ]
+  },
+  {
+    "id": "base:Eb:Eg",
+    "label": "base:Eb:Eg",
+    "section": 2,
+    "number": "Proposition 2.7",
+    "kind": "proposition",
+    "title": "",
+    "statement": "There are two ring homomorphisms\n\\[\n \\bb E_g : {\\ggk} \\RV[*] \\fun \\sggk \\RES[[\\A]^{-1}] \\dand \\bb E_b : {\\ggk} \\RV[*] \\fun \\sggk \\RES[[1]^{-1}] \\cong \\sggk \\RES\n\\]\nsuch that\n\\begin{itemize}\n \\item $\\bm P - 1 \\in \\ggk \\RV[*]$ vanishes under both of them,\n \\item for all $x \\in \\ggk \\RES[k]$ and all $y \\in \\ggk \\Gamma[l]$,\n \\[\n \\bb E_{g}(x \\otimes y) = \\chi_g(y) x [\\G_m]^l[\\A]^{-(k+l)} \\dand\n \\bb E_{b}(x \\otimes y) = \\chi_b(y)x [\\G_m]^l [1]^{-(k+l)},\\tag{2.5}\n\\]\n where, for simplicity, $x \\otimes y$ stands for the element $\\Psi(x \\otimes y) \\in \\ggk \\RV[*]$; the right-hand sides are constant on the kernel congruence of $\\Psi$, since $\\chi_g$ and $\\chi_b$ are invariant under definable translations.\n\\end{itemize}",
+    "proof": "This is constructed in Forey--Yin, \\S~4, using the \\omin-minimal Euler characteristics $\\chi_g$ and $\\chi_b$ of Forey--Yin, Remark~4.2. By Proposition~\\ref{red:D:iso}, the groupified map $\\Psi$ is surjective and its kernel is generated by coefficient translations.\n\nBecause $\\chi_g$ and $\\chi_b$ are invariant under definable translations in $\\Gamma$, the formulas (2.5) define ring homomorphisms on the tensor product that vanish on the kernel of $\\Psi$, and hence descend to $\\bb E_g$ and $\\bb E_b$ on $\\ggk \\RV[*]$.\n\nFor $\\bm P = [1] - [\\RV^{\\circ\\circ}]$, we have $\\chi_g((0, \\infty)) = -1$ and $\\chi_b((0, \\infty)) = 0$. Applying (2.5) with $[\\A] = [\\G_m] + 1$ yields\n\\[\n\\bb E_g(\\bm P) = (1 + [\\G_m])[\\A]^{-1} = 1 \\dand \\bb E_b(\\bm P) = [1][1]^{-1} = 1,\n\\]\nso $\\bm P - 1$ vanishes under both homomorphisms.",
+    "uses": [
+      "red:D:iso"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized unconditionally over any \\texttt{PaperGround}, including the isomorphism $\\sggk \\RES[[1]^{-1}] \\cong \\sggk \\RES$, the formulas (2.5), and translation invariance of $\\chi_g$ and $\\chi_b$.  The target $\\sggk \\RES[[1]^{-1}]$ is encoded as localization at $[1] = 1$ in $\\sggk \\RES$, with an additional comparison to the degree-zero homogeneous localization of $\\sggk \\RES[*]$ at $[1]$ in \\texttt{Retraction.retractionB\\_homogPointLoc\\_psiGroup}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.proposition_2_7",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 533
+      },
+      {
+        "name": "MotivicMilnor.Section2.retractionG",
+        "file": "section 2/MilnorSection2/Retraction.lean",
+        "line": 1138
+      },
+      {
+        "name": "MotivicMilnor.Section2.retractionB",
+        "file": "section 2/MilnorSection2/Retraction.lean",
+        "line": 1147
+      },
+      {
+        "name": "MotivicMilnor.Section2.retractionG_psiGroup",
+        "file": "section 2/MilnorSection2/Retraction.lean",
+        "line": 1224
+      },
+      {
+        "name": "MotivicMilnor.Section2.retractionBPointLoc_psiGroup",
+        "file": "section 2/MilnorSection2/Retraction.lean",
+        "line": 1310
+      }
+    ]
+  },
+  {
+    "id": "eg:eb:differ",
+    "label": "eg:eb:differ",
+    "section": 2,
+    "number": "Remark 2.8",
+    "kind": "remark",
+    "title": "",
+    "statement": "For a proper invariant object $A$ of $\\VF_*$ of dimension $n$, the homomorphisms $\\bb E_g \\circ \\int$, $\\bb E_b \\circ \\int$ only differ by a factor in $\\sggk \\RES[[\\A]^{-1}]$; see [Forey--Yin, Remark~7.28]. Consequently, we have\n\\[\n\\bb E_g \\Big (\\int [A] \\Big ) = \\bb E_b \\Big (\\int [A] \\Big )[\\A]^{-n}.\\tag{2.6}\n\\]\n\nIn \\S~4, the \\T-convex versions of $\\bb E_b \\circ \\int$, $\\bb E_g \\circ \\int$ yield the Euler characteristics of the closed and open topological Milnor fibers. Then (2.6) may be specialized to one between these two numerical quantities; see Corollary~\\ref{link:open:closed}.",
+    "proof": null,
+    "uses": [
+      "main:prop",
+      "base:Eb:Eg"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Equation (2.6) is formalized unconditionally over any \\texttt{PaperGround} for every proper invariant object $A$ of $\\VF_*$ of $\\VF$-dimension $n \\geq 0$ (which implies that $A$ is nonempty of ambient $\\VF$-arity $n$). The empty object, whose $\\VF$-dimension is $-\\infty$, is treated separately in \\texttt{remark\\_2\\_8\\_empty}, where both sides vanish for every $n \\geq 0$. The second paragraph is a forward pointer to Section~4 (Corollary~\\ref{link:open:closed}) and has no separate formal statement here.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.remark_2_8",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 577
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_8",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 743
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_8_of_arity",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 709
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_8_empty",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 762
+      },
+      {
+        "name": "MotivicMilnor.Section2.properInvariant_vfDimension_eq_iff",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 687
+      }
+    ]
+  },
+  {
+    "id": "prop:eu:retr:k:db",
+    "label": "prop:eu:retr:k:db",
+    "section": 2,
+    "number": "Proposition 2.9",
+    "kind": "proposition",
+    "title": "",
+    "statement": "There is a graded ring homomorphism\n\\[\n \\mgE^{\\db}: \\ggk \\mgRV^{\\db}[*] \\fun \\sggk \\RES[*]\n\\]\nsuch that $(\\bm P_\\Gamma)$ vanishes and, for all $x \\in \\ggk \\mgRES[*]$, $\\mgE^{\\db}(x) = \\phi(x)$, where $\\phi$ is the forgetful homomorphism $\\phi : \\ggk \\mgRES[*] \\fun \\sggk \\RES[*]$.",
+    "proof": "This is proved in Forey--Yin, \\S~4. Using the doubly bounded restriction (2.3) of ${\\mu}\\Psi$ from Proposition~\\ref{red:D:iso}, one defines $\\mgE^{\\db}$ on generators by\n\\[\n\\mgE^{\\db}(x \\otimes y) = \\chi_b(y)\\,\\phi(x)\\,[\\G_m]^l\n\\]\nfor $x \\in \\ggk \\mgRES[k]$ and $y \\in \\ggk \\mG^{\\db}[l]$.\n\nSince $\\chi_b$ is invariant under definable translations in $\\Gamma$ (as in Proposition~\\ref{base:Eb:Eg}), this assignment vanishes on coefficient translations and descends to a graded ring homomorphism $\\mgE^{\\db}$ restricting to $\\phi$ on $\\ggk \\mgRES[*]$.\n\nFor each $\\gamma \\in \\Gamma^+(\\bb S)$, the interval $(0, \\gamma]$ has $\\chi_b((0, \\gamma]) = 0$, while $\\phi([\\{t_\\gamma\\}]) = \\phi([1])$ in $\\sggk \\RES[1]$. Hence $\\mgE^{\\db}(\\bm P_\\gamma) = 0$ for every generator $\\bm P_\\gamma$ of $(\\bm P_\\Gamma)$ in Notation~\\ref{pgamma}.",
+    "uses": [
+      "pgamma"
+    ],
+    "proof_uses": [
+      "red:D:iso",
+      "base:Eb:Eg"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "Formalized unconditionally over any \\texttt{PaperGround} as a \\texttt{GradedRingHom} from $\\ggk \\mgRV^{\\db}[*]$ (over $(\\bb S, \\emptyset)$) to $\\sggk \\RES[*]$ (over $(\\bb S, \\Gamma(\\bb S))$), identifying the two bases via \\texttt{PaperGround.gamma\\_names}. In addition to vanishing on $(\\bm P_\\Gamma)$ and agreeing with $\\phi$ on $\\ggk \\mgRES[*]$, \\texttt{proposition\\_2\\_9} also establishes vanishing on $J_{\\mathrm{var}}$ (Forey--Yin, Lemma~4.18). The Lean construction factors $\\mgE^{\\db}$ through the forgetful homomorphism to $\\ggk \\RV[*]$ followed by the graded bounded Euler evaluation, so both $(\\bm P_\\Gamma)$ and $J_{\\mathrm{var}}$ already lie in the kernel of the forgetful map.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.proposition_2_9",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 597
+      },
+      {
+        "name": "MotivicMilnor.Section2.muRetractionDB",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 848
+      },
+      {
+        "name": "MotivicMilnor.Section2.muRetractionDB_radiusIdeal_zero",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 859
+      },
+      {
+        "name": "MotivicMilnor.Section2.muRetractionDB_on_muRES",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 884
+      },
+      {
+        "name": "MotivicMilnor.Section2.muRetractionDB_relativeAnnularIdeal_zero",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 937
+      }
+    ]
+  },
+  {
+    "id": "big:dia:up",
+    "label": "big:dia:up",
+    "section": 2,
+    "number": "Remark 2.10",
+    "kind": "remark",
+    "title": "",
+    "statement": "Appending (2.7) to the left square in (2.4), we obtain the upper portion of (1.3) (the homomorphism $\\Theta$ is given in (3.6)).",
+    "proof": null,
+    "uses": [
+      "main:prop:dia",
+      "base:Eb:Eg",
+      "prop:eu:retr:k:db"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized in Section~3 (\\texttt{MotivicMilnor.Section3.Paper.remark\\_2\\_10}), because the full diagram requires the equivariant realization isomorphism $\\Theta$ of (3.6) over $\\bb S = \\R \\dpar t$. Over any \\texttt{PaperGround}, the theorem establishes that $\\bb E^{\\diamond}$ descends modulo $J_{\\mathrm{var}}$ to match $\\bb E_b$ and yields\n\\[\n\\bb E^{\\diamond} \\circ \\int^{\\diamond} = \\bb E_b \\circ \\int \\circ \\mathrm{forget}.\n\\]\nOver $\\bb S = \\R \\dpar t$ (both in the fixed closed ambient and for every \\texttt{PuiseuxAmbient}), it establishes the composed diagram with $\\Theta$ and its further specialization under $\\Xi$, where dihedral varieties use affine orbit neighborhoods in place of quasi-projectivity.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_2_10",
+        "file": "section 3/MilnorSection3/PaperStatements33.lean",
+        "line": 1062
+      },
+      {
+        "name": "MotivicMilnor.Section3.diamondRetractionOnQuotient",
+        "file": "section 3/MilnorSection3/Theta/Remark210.lean",
+        "line": 52
+      },
+      {
+        "name": "MotivicMilnor.Section3.diagram_2_7_jVar",
+        "file": "section 3/MilnorSection3/Theta/Remark210.lean",
+        "line": 67
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_2_10_reducedRES",
+        "file": "section 3/MilnorSection3/Theta/Remark210.lean",
+        "line": 77
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_2_10",
+        "file": "section 3/MilnorSection3/Theta/Remark210.lean",
+        "line": 140
+      }
+    ]
+  },
+  {
+    "id": "eb:not:eg",
+    "label": "eb:not:eg",
+    "section": 2,
+    "number": "Remark 2.11",
+    "kind": "remark",
+    "title": "",
+    "statement": "The homomorphism $\\bb E_b$ will be used in the construction of motivic Milnor fiber in \\S~3, but not $\\bb E_g$, because it does not quite commute with $\\bb E^{\\diamond}$ (say, by (2.6), $\\bb E_g([1]) = [\\A]^{-1}$ whereas $\\bb E^{\\diamond}([1]) = \\bb E_b([1]) = 1$). It is intriguing to ponder how $\\bb E_g$ fits in with the grand scheme of things (more on this in Remark~\\ref{g:comm:alm} below).",
+    "proof": null,
+    "uses": [
+      "base:Eb:Eg",
+      "eg:eb:differ",
+      "prop:eu:retr:k:db"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized over any \\texttt{PaperGround}: Lean proves $\\bb E_g([1]) = [\\A]^{-1}$, $\\bb E^{\\diamond}([1]) = 1$, $\\bb E_b([1]) = 1$, $[\\A]^{-1} \\neq 1$, and that $\\bb E_g$ does not commute with $\\bb E^{\\diamond}$ after mapping into $\\sggk \\RES[[\\A]^{-1}]$. In Lean, the values on $[1]$ are computed directly from the tensor normalizations underlying Proposition~\\ref{base:Eb:Eg} rather than via (2.6). The forward commentary pointing to Section~3 and Remark~\\ref{g:comm:alm} has no separate formal statement.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.remark_2_11",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 634
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_11",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 1116
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_11_retractionG_one",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 1055
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_11_diamondRetraction_one",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 1089
+      },
+      {
+        "name": "MotivicMilnor.Section2.remark_2_11_retractionG_ne_diamondRetraction",
+        "file": "section 2/MilnorSection2/DiamondEuler.lean",
+        "line": 1099
+      }
+    ]
+  },
+  {
+    "id": "exam:pui:C",
+    "label": "exam:pui:C",
+    "section": 2,
+    "number": "Example 2.12",
+    "kind": "example",
+    "title": "",
+    "statement": "The procyclic group $\\hat {\\mu} = \\lim_N \\mu_N$, with the transition maps $\\zeta \\efun \\zeta^{M/N}$ for $N \\mid M$, is identified with the Galois group $\\gal(\\puC / \\C \\dpar t)$: if $\\tau_N$ is an $N$th root of $t$, then $\\sigma(\\tau_N)/\\tau_N \\in \\mu_N$ does not depend on the choice of $\\tau_N$, and these ratios form a compatible system. The same group is identified with the group of automorphisms of $\\RV(\\puC)$ over $\\RV(\\C\\dpar t)$ ([Forey--Yin (Fubini theorems), Remark~7.2]). If $r = \\rv(\\tau_N)$, then every $u \\in \\RV(\\puC)$ of value $a/N$ is $c\\,r^a$ for a unique $c \\in \\C^\\times$, and $\\sigma = (\\sigma_N)_N$ sends $c\\,r^a$ to $c\\,\\sigma_N^a r^a$.",
+    "proof": null,
+    "uses": [],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized directly for the Puiseux series field $\\puC$ over $\\C \\dpar t$, covering both identifications of $\\hat{\\mu}$, the Kummer ratios and their independence of $\\tau_N$, the unique representation $u = c\\,r^a$, and the action formula. The procyclic group $\\hat{\\mu}$ is encoded as the inverse limit \\texttt{CompatibleRoots} of $\\mu_N(\\C)$ and both identifications are proved as abstract group isomorphisms (\\texttt{MulEquiv}), without profinite topology. The automorphism group of $\\RV(\\puC)$ over $\\RV(\\C \\dpar t)$ is formalized as \\texttt{inducedRVAutSubgroup}, which \\texttt{example\\_2\\_12\\_rvAut\\_fixes\\_base\\_iff} identifies with all multiplicative automorphisms of $\\RV(\\puC)$ fixing $\\RV(\\C \\dpar t)$.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.example_2_12",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 675
+      },
+      {
+        "name": "MotivicMilnor.Section2.muHat",
+        "file": "section 2/MilnorSection2/Kummer.lean",
+        "line": 2019
+      },
+      {
+        "name": "MotivicMilnor.Section2.example_2_12_muHatEquivGalois",
+        "file": "section 2/MilnorSection2/Kummer.lean",
+        "line": 2091
+      },
+      {
+        "name": "MotivicMilnor.Section2.example_2_12_muHatEquivRVAut",
+        "file": "section 2/MilnorSection2/Kummer.lean",
+        "line": 2143
+      },
+      {
+        "name": "MotivicMilnor.Section2.example_2_12_rvAction_formula",
+        "file": "section 2/MilnorSection2/Kummer.lean",
+        "line": 2282
+      }
+    ]
+  },
+  {
+    "id": "kummer:coord",
+    "label": "kummer:coord",
+    "section": 2,
+    "number": "Definition 2.13",
+    "kind": "definition",
+    "title": "",
+    "statement": "Let $N \\geq 1$ and\n\\[\nT_N = \\set{r \\in \\RV \\given r^N = \\rv(t)},\n\\]\non which $\\mu_N$ acts simply transitively. For $r \\in T_N$ and $a_1, \\ldots, a_n \\in \\Z$, the \\memph{Kummer coordinates} are the bijection\n\\[\ng_r : \\prod_{j=1}^n L_{a_j/N} \\fun \\K^n, \\qquad (u_j)_j \\efun (u_j / r^{a_j})_j,\n\\]\nwith $0_q \\efun 0$. If $U \\sub \\prod_j L_{a_j/N}$ is definable, then $g_r(U)$ is constructible. Replacing $r$ by $\\zeta r$, $\\zeta \\in \\mu_N$, changes $g_r(U)$ by the linear automorphism $(x_j)_j \\efun (\\zeta^{-a_j} x_j)_j$; replacing $N$ by a multiple $M$, each $a_j$ by $a_jM/N$, and $r$ by an element of $T_M$ changes it by such an automorphism too.",
+    "proof": null,
+    "uses": [
+      "imag:Gam"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized over any \\texttt{KummerGround} (a \\texttt{PaperGround} with a uniformizer $t \\in \\VF(\\bb S)$ of positive value generating $\\Gamma(\\bb S)$), covering both $\\C \\dpar t$ and $\\R \\dpar t$. The Kummer coordinate map $g_r$ is constructed as a $\\K$-linear equivalence onto $\\K^n$. Constructibility of $g_r(U)$ is proved both over $\\K(\\bb S)$ and over $\\K$, via constructible subsets of prime spectra of polynomial rings. Change of level $N \\mid M$ is stated in \\texttt{definition\\_2\\_13} with a root $\\zeta \\in \\mu_N$ and weights $a_j$, while \\texttt{kummerCoord\\_change\\_level\\_upper} also gives the same automorphism with a root in $\\mu_M$ and weights $a_j M / N$.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section2.Paper.definition_2_13",
+        "file": "section 2/MilnorSection2/PaperStatements.lean",
+        "line": 725
+      },
+      {
+        "name": "MotivicMilnor.Section2.KummerRootTorsor",
+        "file": "section 2/MilnorSection2/Kummer.lean",
+        "line": 1241
+      },
+      {
+        "name": "MotivicMilnor.Section2.kummerCoord",
+        "file": "section 2/MilnorSection2/Kummer.lean",
+        "line": 1360
+      },
+      {
+        "name": "MotivicMilnor.Section2.kummerCoordImage_constructible",
+        "file": "section 2/MilnorSection2/Kummer.lean",
+        "line": 1563
+      },
+      {
+        "name": "MotivicMilnor.Section2.kummerCoord_change_level",
+        "file": "section 2/MilnorSection2/Kummer.lean",
+        "line": 1711
+      }
+    ]
+  },
+  {
+    "id": "def:hen:cat",
+    "label": "def:hen:cat",
+    "section": 3,
+    "number": "Definition 3.1",
+    "kind": "definition",
+    "title": "$\\bb M$-constructible categories",
+    "statement": "An object of the category $\\RV_{\\bb M}[k]$ is a pair of the form $\\bm U(\\bb M) = (U(\\bb M), f \\rest U(\\bb M))$, where $\\bm U = (U, f) \\in \\RV[k]$. A morphism $\\bm U(\\bb M) \\fun \\bm V(\\bb M)$ of $\\RV_{\\bb M}[k]$ is a bijection of the form $F \\rest U(\\bb M)$, where $F : \\bm U' \\fun \\bm V'$ is an $\\RV[k]$-morphism between the restrictions of $\\bm U$, $\\bm V$ to definable sets $U'$, $V'$ with $U(\\bb M) \\sub U' \\sub U$ and $V(\\bb M) \\sub V' \\sub V$; by functional closedness, $F$ restricts to a bijection $U(\\bb M) = U'(\\bb M) \\fun V'(\\bb M) = V(\\bb M)$. There need not be any $\\RV[k]$-morphism between $\\bm U$ and $\\bm V$ themselves.\n\nThe categories $\\VF_{\\bb M} = \\bigcup_k \\VF_{\\bb M}[k]$, $\\Gamma_{\\bb M}[k]$, $\\RES_{\\bb M}[k]$, etc., are formulated analogously.",
+    "proof": null,
+    "uses": [],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Formalized uniformly for any ground $\\bb S$ and henselian substructure $\\bb M$ containing $\\bb S$ with $\\rv$ surjective, covering $\\RV_{\\bb M}[k]$, $\\VF_{\\bb M}$, $\\VF_{\\bb M}[k]$, $\\RES_{\\bb M}[k]$, and $\\Gamma_{\\bb M}[k]$ (as well as $\\Gamma^{\\fin}_{\\bb M}[k]$). Morphisms are characterized as restrictions of ambient morphisms between definable subsets containing the traces, and non-isomorphic objects in $\\RV[1]$ and $\\VF_*$ over $\\R\\dpar t$ with isomorphic $\\puR$-traces are constructed.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.definition_3_1",
+        "file": "section 3/MilnorSection3/PaperStatements31.lean",
+        "line": 324
+      },
+      {
+        "name": "MotivicMilnor.Section3.TraceRVObj",
+        "file": "section 3/MilnorSection3/Trace.lean",
+        "line": 2594
+      },
+      {
+        "name": "MotivicMilnor.Section3.TraceVFObj",
+        "file": "section 3/MilnorSection3/Trace.lean",
+        "line": 2759
+      },
+      {
+        "name": "MotivicMilnor.Section3.TraceGammaObj",
+        "file": "section 3/MilnorSection3/Trace.lean",
+        "line": 3018
+      },
+      {
+        "name": "MotivicMilnor.Section3.traceRVHom_iff_exists_restriction",
+        "file": "section 3/MilnorSection3/Trace.lean",
+        "line": 2725
+      }
+    ]
+  },
+  {
+    "id": "s3-2",
+    "label": null,
+    "section": 3,
+    "number": "Notation 3.2",
+    "kind": "notation",
+    "title": "",
+    "statement": "Denote the dihedral group $\\gal(\\C / \\R) \\ltimes \\mu_n$ by $\\delta_n$, where the $\\gal(\\C / \\R)$-action on $\\mu_n$ corresponds to taking the inverse. Set $\\hat {\\delta} = \\lim_n \\delta_n$, which is canonically isomorphic to $\\gal(\\puC / \\puR) \\ltimes \\hat{\\mu}$, where the action of $\\gal(\\puC / \\puR)$ on $\\hat{\\mu}$ corresponds again to taking the inverse. It may also be identified with the Galois group $\\gal(\\puC / \\R \\dpar t)$. More explicitly, if $\\sigma = (\\sigma_n)_{n\\geq 1}$ is a coherent system of roots of unity, then it acts on a complex Puiseux series $\\phi=\\sum_k a_k t^{k/m}$ by\n$\\sigma \\cdot \\phi=\\sum_k a_k \\sigma_m^k t^{k/m}$. The conjugation automorphism of $\\puC$ is also denoted by $\\bm c$. It acts on $\\phi$ by $\\bm c \\cdot \\phi= \\sum_k \\overline a_k t^{k/m}$.",
+    "proof": null,
+    "uses": [
+      "exam:pui:C"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Mathlib writes semidirect products with the normal subgroup on the left rather than as $\\gal(\\C/\\R) \\ltimes \\mu_n$ and $\\gal(\\puC/\\puR) \\ltimes \\hat{\\mu}$, defining the same groups. All isomorphisms, the inverse-limit universal property of $\\hat{\\delta}$, and the explicit coefficientwise actions of $\\sigma \\in \\hat{\\mu}$ and $\\bm c$ on $\\puC$ are proved.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.notation_3_2",
+        "file": "section 3/MilnorSection3/PaperStatements32.lean",
+        "line": 241
+      },
+      {
+        "name": "MotivicMilnor.Section3.deltaN",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 640
+      },
+      {
+        "name": "MotivicMilnor.Section3.deltaHat",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 890
+      },
+      {
+        "name": "MotivicMilnor.Section3.deltaHatEquivSemidirect",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 1018
+      },
+      {
+        "name": "MotivicMilnor.Section3.deltaHatEquivGalois",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 1285
+      }
+    ]
+  },
+  {
+    "id": "chch",
+    "label": "chch",
+    "section": 3,
+    "number": "Lemma 3.3",
+    "kind": "lemma",
+    "title": "",
+    "statement": "For any element $\\sigma$ of $\\hat{\\mu}$, the relation $\\bm c \\sigma \\bm c \\sigma = 1$ holds in $\\hat{\\delta}$.",
+    "proof": "Let $\\xi = (\\xi_n)_{n \\geq 1}$ be the topological generator of $\\hat{\\mu}$ with $\\xi_n = \\exp(2i\\pi/n)$. Since $\\overline{\\xi_n \\overline{\\xi_n z}} = z$ for every $n \\geq 1$ and $z \\in \\C$, we have $\\bm c \\xi \\bm c \\xi = 1$ in $\\hat{\\delta}$.\n\nFor every integer $m \\geq 0$,\n\\[\n\\bm c \\xi^{m+1} \\bm c \\xi^{m+1} = \\bm c \\xi^m \\bm c (\\bm c \\xi \\bm c \\xi) \\xi^m = \\bm c \\xi^m \\bm c \\xi^m,\n\\]\nso $\\bm c \\xi^m \\bm c \\xi^m = 1$ by induction. Since the cyclic subgroup generated by $\\xi$ is dense in $\\hat{\\mu}$, the relation $\\bm c \\sigma \\bm c \\sigma = 1$ holds for every $\\sigma \\in \\hat{\\mu}$.",
+    "uses": [
+      "s3-2"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "The Lean proof checks $\\bm c \\sigma \\bm c \\sigma = 1$ directly componentwise from the semidirect-product inversion relation in each finite dihedral quotient $\\delta_n$, rather than passing through the topological generator $\\xi$ and density. The equivalent form $\\bm c \\sigma \\bm c = \\sigma^{-1}$ and the identity in $\\gal(\\puC/\\R\\dpar t)$ are also recorded.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.lemma_3_3",
+        "file": "section 3/MilnorSection3/PaperStatements32.lean",
+        "line": 287
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_3",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 1394
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_3_conj",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 1403
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_3_galois",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 1414
+      }
+    ]
+  },
+  {
+    "id": "ct:var:over:R",
+    "label": "ct:var:over:R",
+    "section": 3,
+    "number": "Definition 3.4",
+    "kind": "definition",
+    "title": "",
+    "statement": "A $\\hat{\\delta}$-action $\\hat h$ on a complexified variety $X$ over $\\R$ is \\memph{good} if it factors through some $\\delta_n$-action and the induced $\\gal(\\C / \\R)$-action is the canonical antiholomorphic involution.\n\nThe category of complexified varieties over $\\R$ with good $\\hat{\\delta}$-actions consists of objects of the form $\\bm X = (X, \\hat h)$, where $X$ is a complexified quasi-projective variety over $\\R$ and $\\hat h$ is a good $\\hat{\\delta}$-action on $X$, and $\\hat{\\delta}$-equivariant morphisms between such objects.\n\nThe Grothendieck ring of this category is denoted by $\\ggk^{\\flat, \\hat{\\delta}}\\Var_{\\R}$. The ring $\\gdv$ is the quotient of $\\ggk^{\\flat, \\hat{\\delta}}\\Var_{\\R}$ by the ideal generated by the elements of the form\n\\[\n[\\bm X \\times ( \\A^n_\\C, \\hat h)] - [\\bm X \\times (\\A^n_\\C, \\bm c)],\\tag{3.2}\n\\]\nwhere $\\hat h$ is a good linear $\\hat{\\delta}$-action.",
+    "proof": null,
+    "uses": [
+      "s3-2"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Varieties over $\\C$ are formalized as reduced separated schemes of finite type over $\\spec \\C$. In the working category \\texttt{DihedralVariety.Object}, quasi-projectivity is replaced by the condition that every $\\hat{\\delta}$-orbit is contained in an affine open subset; every quasi-projective variety satisfies this condition, and both categories yield the same Grothendieck rings via invariant affine stratifications.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.definition_3_4",
+        "file": "section 3/MilnorSection3/PaperStatements32.lean",
+        "line": 313
+      },
+      {
+        "name": "MotivicMilnor.Section3.IsGoodDeltaHatAction",
+        "file": "section 3/MilnorSection3/Variety/DihedralObject.lean",
+        "line": 246
+      },
+      {
+        "name": "MotivicMilnor.Section3.DihedralVariety.Object",
+        "file": "section 3/MilnorSection3/Variety/DihedralObject.lean",
+        "line": 328
+      },
+      {
+        "name": "MotivicMilnor.Section3.KFlatDeltaHatVarR",
+        "file": "section 3/MilnorSection3/Variety/DihedralRing.lean",
+        "line": 496
+      },
+      {
+        "name": "MotivicMilnor.Section3.KDeltaHatVarR",
+        "file": "section 3/MilnorSection3/Variety/DihedralLinearIdeal.lean",
+        "line": 748
+      }
+    ]
+  },
+  {
+    "id": "rem-inv",
+    "label": "rem-inv",
+    "section": 3,
+    "number": "Remark 3.5",
+    "kind": "remark",
+    "title": "",
+    "statement": "Fix a topological generator $\\xi$ of $\\hat{\\mu}$. By Lemma~\\ref{chch}, the assignment $\\bm c \\efun \\bm c\\xi$, $\\sigma \\efun \\sigma$ for $\\sigma \\in \\hat{\\mu}$, defines an automorphism $\\phi$ of $\\hat{\\delta}$, and $\\phi^2$ is conjugation by $\\xi^{-1}$. Let $\\bm X = (X, \\hat h)$ be a complexified variety over $\\R$ with a good $\\hat{\\delta}$-action. Then $\\hat h \\circ \\phi$ is a good $\\hat{\\delta}$-action on $X$ for the real structure $\\bm c\\,\\hat h(\\xi)$, which in general differs from the given one; write $\\bm X^{\\phi}$ for the resulting object. Since $\\phi^2$ is inner, $\\hat h(\\xi^{-1})$ is an isomorphism from $\\bm X$ onto $(\\bm X^{\\phi})^{\\phi}$; another topological generator has the form $\\xi\\rho^2$, and changes $\\bm X^{\\phi}$ only by the isomorphism $\\hat h(\\rho^{-1})$. So $[\\bm X] \\efun [\\bm X^{\\phi}]$ is an involution that does not depend on $\\xi$. It respects products and the scissor relations, and it sends the elements (3.2) to elements of the same form, since an antilinear involution of $\\C^n$ is linearly conjugate to the standard one. This gives a natural ring involution of $\\ggk^{\\flat, \\hat{\\delta}}\\Var_{\\R}$ and of $\\gdv$.",
+    "proof": "Fix a topological generator $\\xi$ of $\\hat{\\mu}$. By Lemma~\\ref{chch}, sending $\\bm c \\efun \\bm c\\xi$ and $\\sigma \\efun \\sigma$ for $\\sigma \\in \\hat{\\mu}$ defines an automorphism $\\phi$ of $\\hat{\\delta}$ whose square is conjugation by $\\xi^{-1}$. Twisting $\\bm X = (X, \\hat h)$ by $\\phi$ gives a good $\\hat{\\delta}$-action $\\hat h \\circ \\phi$ for the real structure $\\bm c\\,\\hat h(\\xi)$, defining $\\bm X^\\phi$.\n\nBecause $\\phi^2$ is inner, $\\hat h(\\xi^{-1})$ gives an isomorphism $\\bm X \\cong (\\bm X^\\phi)^\\phi$, while another topological generator $\\xi\\rho^2$ alters $\\bm X^\\phi$ only by the isomorphism $\\hat h(\\rho^{-1})$. Thus $[\\bm X] \\efun [\\bm X^\\phi]$ is an involution independent of $\\xi$ that respects products, scissor relations, and the ideal (3.2), since every antilinear involution of $\\C^n$ is linearly conjugate to standard conjugation.",
+    "uses": [
+      "s3-2",
+      "chch",
+      "ct:var:over:R"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Every step at the group, variety, linear-ideal, and Grothendieck-ring levels is proved unconditionally. As in Definition~\\ref{ct:var:over:R}, the working dihedral category uses affine neighborhoods of $\\hat{\\delta}$-orbits in place of quasi-projectivity.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_5",
+        "file": "section 3/MilnorSection3/PaperStatements32.lean",
+        "line": 376
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_5_aut",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 1586
+      },
+      {
+        "name": "MotivicMilnor.Section3.DihedralVariety.twist",
+        "file": "section 3/MilnorSection3/Variety/DihedralTwist.lean",
+        "line": 100
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_5_involutionRaw",
+        "file": "section 3/MilnorSection3/Variety/DihedralTwist.lean",
+        "line": 367
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_5_involution",
+        "file": "section 3/MilnorSection3/Variety/DihedralTwistIdeal.lean",
+        "line": 714
+      }
+    ]
+  },
+  {
+    "id": "shat:section",
+    "label": "shat:section",
+    "section": 3,
+    "number": "Remark 3.6",
+    "kind": "remark",
+    "title": "",
+    "statement": "By Example~\\ref{exam:pui:C}, $\\hat{\\mu}$ acts transitively, through $\\mu_N$, on the $N$th roots of $t$ in $\\puC$, and $\\mu_N$ acts on them simply transitively; the group $\\hat{\\delta} \\cong \\gal(\\puC / \\R\\dpar t)$ acts on them as well, the conjugation $\\bm c$ fixing the real ones.\n\nIn contrast, $\\gal(\\puR / \\R \\dpar t)$ is trivial: in $\\puR$ the element $t$ has only one positive $N$th root, and only one $N$th root at all if $N$ is odd. Nevertheless, if $n$ is even then $\\R \\dpar{t^{1/n}}$ contains the two roots $\\pm t^{1/n}$, and its automorphisms over $\\R \\dpar t$ form a group of order $2$, generated by $t^{1/n} \\efun -t^{1/n}$, which fixes $\\R \\dpar{t^{2/n}}$.",
+    "proof": "By Example~\\ref{exam:pui:C}, $\\hat{\\mu}$ acts transitively, through $\\mu_N$, on the $N$th roots of $t$ in $\\puC$, and $\\mu_N$ acts on them simply transitively. The action extends to $\\hat{\\delta} \\cong \\gal(\\puC/\\R\\dpar t)$, with $\\bm c$ fixing the real roots.\n\nIn the ordered field $\\puR$, every $\\R\\dpar t$-automorphism preserves squares and hence the ordering. Since $t$ has a unique positive $N$th root for every $N$ (and a unique $N$th root when $N$ is odd), every automorphism fixes all $t^{1/N}$, so $\\gal(\\puR/\\R\\dpar t)$ is trivial. At a finite even level $n$, the only $n$th roots of $t$ in $\\R\\dpar{t^{1/n}}$ are $\\pm t^{1/n}$, so its $\\R\\dpar t$-automorphism group has order $2$, generated by $t^{1/n} \\efun -t^{1/n}$ with fixed field $\\R\\dpar{t^{2/n}}$.",
+    "uses": [
+      "exam:pui:C",
+      "s3-2"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Proved unconditionally using the canonical ordering on $\\puR$ inherited from lexicographic Hahn series (which is proved to be its unique field ordering).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_6",
+        "file": "section 3/MilnorSection3/PaperStatements32.lean",
+        "line": 471
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_6_muHat_acts_through_muN",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 1906
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_6_gal_realPuiseux_trivial",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 2163
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_6_realPuiseux_unique_pos_root",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 2086
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_6_even_level_aut_order_two",
+        "file": "section 3/MilnorSection3/Dihedral.lean",
+        "line": 2383
+      }
+    ]
+  },
+  {
+    "id": "mu2:var",
+    "label": "mu2:var",
+    "section": 3,
+    "number": "Lemma 3.10",
+    "kind": "lemma",
+    "title": "",
+    "statement": "Taking real points, $(X, \\hat h) \\efun X(\\R)$, induces a surjective ring homomorphism\n\\[\n \\Xi : \\ggk^{\\hat{\\delta}}\\Var_{\\R} \\fun \\ggk \\RVar.\\tag{3.4}\n\\]",
+    "proof": "Forgetting the $\\hat{\\mu}$-action sends a complexified variety over $\\R$ with a good $\\hat{\\delta}$-action to its underlying complexified variety over $\\R$, respecting products and scissor relations. Because a good linear action induces canonical complex conjugation on $\\A^n_\\C$, both terms of (3.2) have the same image $X \\times \\A^n_\\C$, so this descends to a ring homomorphism $\\Phi : \\gdv \\fun \\ggk\\Var_\\R$.\n\nComposing $\\Phi$ with the surjective real-points homomorphism $\\Xi_\\R : \\ggk\\Var_\\R \\fun \\ggk\\RVar$ gives $\\Xi$. Equipping every quasi-projective variety over $\\R$ with the trivial $\\hat{\\mu}$-action yields an object of the category of Definition~\\ref{ct:var:over:R}, so $\\Phi$ and hence $\\Xi$ are surjective.",
+    "uses": [
+      "ct:var:over:R"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "The ring $\\ggk\\RVar$ is formalized in its quotient presentation \\texttt{KRVar} (quotient of $\\ggk\\Var_\\R$ by the ideal of varieties without real points), and $\\gdv$ uses affine orbit neighborhoods in place of quasi-projectivity. In this presentation $\\Xi = \\Xi_\\R \\circ \\Phi$ and its surjectivity are proved unconditionally. The comparison of \\texttt{KRVar} with Bochnak--Coste--Roy real algebraically constructible sets is recorded separately in \\texttt{section\\_3\\_2\\_real\\_points\\_comparison} using G. Fichou, \\emph{On Grothendieck rings and algebraically constructible functions}, Math. Ann. 369 (2017), Corollary 1.11.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.lemma_3_10",
+        "file": "section 3/MilnorSection3/PaperStatements32.lean",
+        "line": 529
+      },
+      {
+        "name": "MotivicMilnor.Section3.Phi",
+        "file": "section 3/MilnorSection3/Variety/DihedralForgetful.lean",
+        "line": 275
+      },
+      {
+        "name": "MotivicMilnor.Section3.Xi",
+        "file": "section 3/MilnorSection3/Variety/DihedralForgetful.lean",
+        "line": 292
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_10",
+        "file": "section 3/MilnorSection3/Variety/DihedralForgetful.lean",
+        "line": 358
+      },
+      {
+        "name": "MotivicMilnor.Section3.KRVar",
+        "file": "section 3/MilnorSection3/Variety/RealPointQuotient.lean",
+        "line": 230
+      }
+    ]
+  },
+  {
+    "id": "rem:beta",
+    "label": "rem:beta",
+    "section": 3,
+    "number": "Remark 3.11",
+    "kind": "remark",
+    "title": "Polynomial realizations",
+    "statement": "There is a unique ring homomorphism $\\beta: \\ggk \\RVar \\fun \\Z[u]$ that coincides with the Poincar\\'e polynomial\n$\\sum_{i \\in \\N} \\dim H_i(X,\\F_2)u^i$ for compact nonsingular real varieties $X$; see [McCrory--Parusi\\'nski]. We will say more about the virtual Poincar\\'e polynomial in \\S~3.5.",
+    "proof": null,
+    "uses": [],
+    "proof_uses": [],
+    "lean_status": "assumed",
+    "scope_note": "Existence and uniqueness of $\\beta$ are taken as the named hypothesis \\texttt{McCroryParusinskiTheorem} (C. McCrory and A. Parusi\\'nski, \\emph{Virtual Betti numbers of real algebraic varieties}, C. R. Math. Acad. Sci. Paris 336 (2003), Theorem 1.1). In the Lean encoding, $\\ggk\\RVar$ is the quotient \\texttt{KRVar}, compact nonsingular real varieties are pure-dimensional compact nonsingular real algebraic subsets of $\\R^n$, and the Poincar\\'e polynomial is summed over $0 \\leq i \\leq n$ using Mathlib's singular homology with $\\F_2$-coefficients.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_11",
+        "file": "section 3/MilnorSection3/PaperStatements32.lean",
+        "line": 585
+      },
+      {
+        "name": "MotivicMilnor.Section3.McCroryParusinskiTheorem",
+        "file": "section 3/MilnorSection3/Variety/VirtualPoincare.lean",
+        "line": 158
+      },
+      {
+        "name": "MotivicMilnor.Section3.beta",
+        "file": "section 3/MilnorSection3/Variety/VirtualPoincare.lean",
+        "line": 163
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_11",
+        "file": "section 3/MilnorSection3/Variety/VirtualPoincare.lean",
+        "line": 177
+      },
+      {
+        "name": "MotivicMilnor.Section3.VirtualPoincare.IsCompactNonsingularAlgebraicSet",
+        "file": "section 3/MilnorSection3/Variety/VirtualPoincare.lean",
+        "line": 114
+      }
+    ]
+  },
+  {
+    "id": "first:theta",
+    "label": "first:theta",
+    "section": 3,
+    "number": "Remark 3.12",
+    "kind": "remark",
+    "title": "",
+    "statement": "A variant of $\\Theta$ over $\\puR$ will appear below. To show that $\\Theta$ is injective, we may simply follow the argument in the proof of [Hrushovski--Loeser, Proposition~4.3.1]. For surjectivity, however, some modification is needed, and how much of it is needed varies.\n\nFor $\\Theta$ it is quite simple. Let $[(X,\\hat h)] \\in \\ggk^{\\hat{\\delta}}\\Var_{\\R}$ with $\\hat h$ factoring through a $\\delta_n$-action. We may assume that $X$ is quasi-projective and that $\\delta_n$ permutes its irreducible components transitively. The induced $\\mu_n$-action on $X$ gives a quotient variety $X / \\mu_n$, which is also quasi-projective and carries an antiholomorphic involution and hence is defined over $\\R$. Then the Kummer-theoretic construction in the proof of [Hrushovski--Loeser, Proposition~4.3.1] yields a $U \\in \\RES$ with $\\Theta([U]) = [(X, \\hat h)]$.\n\nThe situation in $\\puR$ is trickier, due to how the category $\\RES_{\\puR}$ is formulated in Definition~\\ref{def:hen:cat}. The same Kummer coordinates, with $t^{1/N} \\in \\puR$, carry $U(\\puR)$, for $U \\in \\RES$, onto the set $g_r(U(\\puC)) \\cap \\R^n$ of real points, so that $\\Xi(\\Theta([U])) = [g_r(U(\\puR))]$. This class depends only on the isomorphism class of $U(\\puR)$ in $\\RES_{\\puR}$:\n\\begin{itemize}\n\\item if $U' \\sub U$ is definable and $U(\\puR) \\sub U'$, then $U'(\\puR) = U(\\puR)$, and so $\\Xi(\\Theta([U'])) = \\Xi(\\Theta([U]))$;\n\\item a morphism from $U(\\puR)$ to $V(\\puR)$ is the restriction of a definable bijection $F : U' \\fun V'$ with $U(\\puR) \\sub U' \\sub U$ and $V(\\puR) \\sub V' \\sub V$, and then $\\Theta([U']) = \\Theta([V'])$.\n\\end{itemize}\nThe scissor relations and products of $\\RES_{\\puR}$ are traces of those of $\\RES$, and $\\Xi \\circ \\Theta$ respects them and vanishes on $[\\gamma^\\sharp] - [\\G_m]$. So $[U(\\puR)] \\efun \\Xi(\\Theta([U]))$ defines a ring homomorphism\n\\[\n \\Theta_{\\puR} : \\sggk \\RES_{\\puR} \\fun \\ggk\\RVar\\tag{3.7}\n\\]\nsuch that the diagram\n\\[\n\\begin{array}{ccc}\n{\\sggk \\RES} & \\stackrel{\\Theta}{\\longrightarrow} & {\\gdv}\\\\\n{\\scriptstyle\\Xi_{\\puR}}\\big\\downarrow & & \\big\\downarrow{\\scriptstyle\\Xi}\\\\\n{\\sggk \\RES_{\\puR}} & \\stackrel{\\Theta_{\\puR}}{\\longrightarrow} & {\\ggk\\RVar}\n\\end{array}\\tag{3.8}\n\\]\ncommutes, where $\\Xi_{\\puR}$ is just the ring homomorphism $-/{\\gR_{\\puR}}$ with $\\bb M = \\puR$ in (3.1). So $\\Theta_{\\puR}$ is surjective.",
+    "proof": "Injectivity of $\\Theta$ follows the argument of Hrushovski--Loeser, Proposition~4.3.1. For surjectivity, take a quasi-projective $(X, \\hat h)$ with $\\hat h$ factoring through a $\\delta_n$-action that permutes the irreducible components transitively: the quotient $X/\\mu_n$ is quasi-projective with an antiholomorphic involution, hence defined over $\\R$, and the Kummer construction of Hrushovski--Loeser, Proposition~4.3.1 produces $U \\in \\RES$ with $\\Theta([U]) = [(X, \\hat h)]$.\n\nOver $\\puR$, Kummer coordinates with $t^{1/N} \\in \\puR$ carry $U(\\puR)$ onto $g_r(U(\\puC)) \\cap \\R^n$, so $\\Xi(\\Theta([U])) = [g_r(U(\\puR))]$. Passing to a definable subset $U' \\sub U$ containing $U(\\puR)$ leaves $U(\\puR)$ and hence $\\Xi(\\Theta([U]))$ unchanged, while any $\\RES_{\\puR}$-morphism extends to a definable bijection $U' \\fun V'$ between such subsets, for which $\\Theta([U']) = \\Theta([V'])$.\n\nSince scissor relations, products, and $[\\gamma^\\sharp] - [\\G_m]$ are preserved, $[U(\\puR)] \\efun \\Xi(\\Theta([U]))$ descends to $\\Theta_{\\puR}$ in (3.7) making diagram (3.8) commute. Surjectivity of $\\Theta$ and $\\Xi$ then implies that $\\Theta_{\\puR}$ is surjective.",
+    "uses": [
+      "def:hen:cat",
+      "ct:var:over:R",
+      "mu2:var",
+      "kummer:coord"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Bijectivity of $\\Theta$, the real-point identity $\\Xi(\\Theta([U])) = [g_r(U(\\puR))]$, the descent to $\\Theta_{\\puR}$ in (3.7), diagram (3.8), and surjectivity of $\\Theta_{\\puR}$ are all proved unconditionally. Rather than using quasi-projective quotients $X/\\mu_n$, the Lean proof establishes surjectivity of $\\Theta$ via finite invariant diagonal affine presentations and Kummer descent, using affine orbit neighborhoods in $\\gdv$ and the quotient presentation \\texttt{KRVar} for $\\ggk\\RVar$.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_12",
+        "file": "section 3/MilnorSection3/PaperStatements33.lean",
+        "line": 430
+      },
+      {
+        "name": "MotivicMilnor.Section3.Theta",
+        "file": "section 3/MilnorSection3/Theta/Theta.lean",
+        "line": 556
+      },
+      {
+        "name": "MotivicMilnor.Section3.Theta_bijective",
+        "file": "section 3/MilnorSection3/Theta/Theta.lean",
+        "line": 572
+      },
+      {
+        "name": "MotivicMilnor.Section3.ThetaPuR",
+        "file": "section 3/MilnorSection3/Theta/ThetaPuR.lean",
+        "line": 538
+      },
+      {
+        "name": "MotivicMilnor.Section3.diagram_3_8",
+        "file": "section 3/MilnorSection3/Theta/ThetaPuR.lean",
+        "line": 546
+      }
+    ]
+  },
+  {
+    "id": "note:vol",
+    "label": "note:vol",
+    "section": 3,
+    "number": "Remark 3.13",
+    "kind": "remark",
+    "title": "",
+    "statement": "Appending (3.8) to (3.1) with $\\bb M = \\puR$, we derive two volume operators\n\\[\n\\Vol^{\\R}: \\ggk \\VF_*\\xrightarrow{\\Vol^{\\hat{\\delta}} = \\Theta \\circ \\bb E_{b} \\circ \\int} \\gdv \\xrightarrow{\\Xi} \\ggk\\RVar\n\\]\nand\n\\[\n\\Vol_{\\puR} : \\ggk \\VF_{\\puR} \\xrightarrow{\\Theta_{\\puR} \\circ \\bb E_{b, \\puR} \\circ \\int_{\\puR}} \\ggk\\RVar,\n\\]\nsatisfying $\\Vol^{\\R} = \\Vol_{\\puR} \\circ (- /\\gF_{\\puR})$. Also, by Proposition~\\ref{base:Eb:Eg} (see [Forey--Yin, Notation~5.2]), for any $\\bm U \\in \\RV[*]$ and any monomial decomposition $h_{M_i}(U_i) = V_i \\times I_i^\\sharp$ of $\\bm U$ (see the paragraph after Definition~\\ref{kummer:coord}), we have\n\\[\n (\\Theta \\circ \\bb E_b)([\\bm U]) = \\sum_i \\chi_b(I_i)\\, \\Theta([V_i])[\\G_m]^{\\ell_i} \\in \\gdv.\\tag{3.9}\n\\]\nThe right-hand side does not depend on the decomposition, since $\\bb E_b$ does not.\n\nWe can also consider changing $\\bb E_b$ to $\\bb E_g$ (see Remark~\\ref{g:comm:alm}).",
+    "proof": "Appending diagram (3.8) to diagram (3.1) for $\\bb M = \\puR$ yields commuting squares defining $\\Vol^{\\R} = \\Xi \\circ \\Vol^{\\hat{\\delta}}$ and $\\Vol_{\\puR}$, whence\n\\[\n\\Vol^{\\R} = \\Vol_{\\puR} \\circ (-/\\gF_{\\puR}).\n\\]\n\nFor $\\bm U \\in \\RV[*]$ with a monomial decomposition $h_{M_i}(U_i) = V_i \\times I_i^\\sharp$, Proposition~\\ref{base:Eb:Eg} expresses $\\bb E_b([\\bm U])$ as a sum over $i$ of $\\chi_b(I_i)[V_i][\\G_m]^{\\ell_i}$. Applying $\\Theta$ gives (3.9), whose right-hand side does not depend on the decomposition because $\\bb E_b$ does not.",
+    "uses": [
+      "main:prop",
+      "base:Eb:Eg",
+      "kummer:coord",
+      "def:hen:cat",
+      "mu2:var",
+      "first:theta"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Both the bounded ($\\bb E_b$) volume operators and their geometric ($\\bb E_g$, $[\\A]$-localized) counterparts, together with (3.9) and its independence of decomposition, are proved unconditionally. Monomial decompositions are formalized for subsets $W \\sub (\\RV^\\times)^n$ with nonzero $\\RV$-coordinates, so general $\\bm U \\in \\RV[k]$ are handled in (3.9) through a definable bijection with such a $W$; $\\gdv$ uses affine orbit neighborhoods and $\\ggk\\RVar$ uses \\texttt{KRVar}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_13",
+        "file": "section 3/MilnorSection3/PaperStatements33.lean",
+        "line": 569
+      },
+      {
+        "name": "MotivicMilnor.Section3.VolDelta",
+        "file": "section 3/MilnorSection3/Theta/Volumes.lean",
+        "line": 115
+      },
+      {
+        "name": "MotivicMilnor.Section3.VolReal",
+        "file": "section 3/MilnorSection3/Theta/Volumes.lean",
+        "line": 123
+      },
+      {
+        "name": "MotivicMilnor.Section3.VolPuR",
+        "file": "section 3/MilnorSection3/Theta/Volumes.lean",
+        "line": 133
+      },
+      {
+        "name": "MotivicMilnor.Section3.formula_3_9",
+        "file": "section 3/MilnorSection3/Theta/Volumes.lean",
+        "line": 767
+      }
+    ]
+  },
+  {
+    "id": "dia:to:db:dag",
+    "label": "dia:to:db:dag",
+    "section": 3,
+    "number": "Remark 3.14",
+    "kind": "remark",
+    "title": "",
+    "statement": "If $\\bm U = (U, f, l) \\in \\mgRV^{\\db}[*]$ with $l \\in m^{-1}\\Z$ (constant volume form) then the exponents in (3.11) are all integers and hence $[\\bm U] \\in \\ggk^\\natural_m \\mgRV^{\\db}[*]$. Actually we shall only need the case $l = 0$.\n\nThe ring $\\bigcap_{m \\in \\Z^+} \\ggk^\\natural_m \\mgRV^{\\db}[*]$ is denoted by $\\ggk^\\natural \\mgRV^{\\db}[*]$.\n\nIf $\\bm A = (A, l) \\in \\mgVF^\\diamond[*]$ with $l$ constant then $\\int^\\diamond [\\bm A]$ may be expressed as $[(U, f, l)]/ J_{\\mathrm{var}}$, and hence if $l \\in \\Z$ then $\\int^\\diamond [\\bm A]$ belongs to the image of $\\ggk^\\natural \\mgRV^{\\db}[*]$ in the quotient by $J_{\\mathrm{var}}$. In that case, for every $m \\in \\Z^+$, the expression $(\\bm \\eta \\circ \\bm h_m \\circ \\int^\\diamond)([\\bm A]) \\in \\gdv[[\\A]^{-1}]$ makes sense since $\\bm \\eta \\circ \\bm h_m$ vanishes on $J_{\\mathrm{var}} \\cap \\ggk^\\natural_m \\mgRV^{\\db}[*]$.",
+    "proof": "Let $\\bm U = (U, f, l) \\in \\mgRV^{\\db}[*]$ have constant volume form $l \\in m^{-1}\\Z$. On each $D_{i,m} \\sub (m^{-1}\\Z)^n$, the contracted weight $\\sigma_i$ takes values in $m^{-1}\\Z$, so every exponent $-m\\sigma_i(\\gamma)$ in (3.11) is an integer and $[\\bm U] \\in \\ggk^\\natural_m \\mgRV^{\\db}[*]$.\n\nFor $\\bm A = (A, l) \\in \\mgVF^\\diamond[*]$ with constant form $l$, the diamond integral $\\int^\\diamond[\\bm A]$ has a representative $[(U, f, l)]/J_{\\mathrm{var}}$ with the same constant form, so when $l \\in \\Z$ it lies in the image modulo $J_{\\mathrm{var}}$ of\n\\[\n\\ggk^\\natural \\mgRV^{\\db}[*] = \\bigcap_{m \\in \\Z^+} \\ggk^\\natural_m \\mgRV^{\\db}[*].\n\\]\nBecause $\\bm\\eta \\circ \\bm h_m$ vanishes on $J_{\\mathrm{var}} \\cap \\ggk^\\natural_m \\mgRV^{\\db}[*]$, the value $(\\bm\\eta \\circ \\bm h_m \\circ \\int^\\diamond)([\\bm A])$ does not depend on the representative.",
+    "uses": [
+      "main:prop:dia",
+      "ct:var:over:R"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "The value group $\\Gamma$ is written multiplicatively, so $l \\in m^{-1}\\Z$ is encoded by \\texttt{InLattice}, $l \\in \\Z$ by integer powers of the uniformizer value, and $l = 0$ by $1$. The supporting library proves membership in the natural subring for every coefficient ring homomorphism out of $\\sggk\\RES$, and the evaluation and its descent for those that send $[\\A]$ to a unit, and \\texttt{Paper.remark\\_3\\_14} records the specialization to $\\Theta$.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_14",
+        "file": "section 3/MilnorSection3/PaperStatements33.lean",
+        "line": 830
+      },
+      {
+        "name": "MotivicMilnor.Section3.naturalRingAllTheta",
+        "file": "section 3/MilnorSection3/Zeta/ThetaSpecialization.lean",
+        "line": 101
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_14_constant_naturalTheta",
+        "file": "section 3/MilnorSection3/Zeta/ThetaSpecialization.lean",
+        "line": 107
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_14_integral_mem_natural_imageTheta",
+        "file": "section 3/MilnorSection3/Zeta/ThetaSpecialization.lean",
+        "line": 116
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_14_wellDefinedTheta",
+        "file": "section 3/MilnorSection3/Zeta/ThetaSpecialization.lean",
+        "line": 132
+      }
+    ]
+  },
+  {
+    "id": "inv:dir:com",
+    "label": "inv:dir:com",
+    "section": 3,
+    "number": "Lemma 3.15",
+    "kind": "lemma",
+    "title": "",
+    "statement": "$(\\bm \\eta \\circ \\bm h_m \\circ \\int^\\diamond)([(A, 0)]) = \\Theta (\\tilde A[m])$ in $\\gdv[[\\A]^{-1}]$.",
+    "proof": "This follows the proof of Forey--Yin, Lemma~8.6. Beyond Theorem~\\ref{main:prop:dia}, one constructs a special covariant bijection $F : (A, 0) \\fun (\\bb L\\bm U, 0)$ in $\\mVF^\\diamond[*]$ with $\\bm U \\in \\RV^{\\db}[*]$, so that $\\int^\\diamond[(A, 0)] = [\\bm U]/J_{\\mathrm{var}}$.\n\nComparing the level-$m$ truncations of $A$ and $\\bb L\\bm U$ for sufficiently large cutoffs $\\beta \\in (m^{-1}\\Z)^n$ against the lattice-fiber formula for $\\bm h_m(\\bm U)$ yields\n\\[\n(\\bm\\eta \\circ \\bm h_m)([\\bm U]) = \\Theta(\\tilde A[m])\n\\]\nin $\\gdv[[\\A]^{-1}]$.",
+    "uses": [
+      "main:prop:dia",
+      "ct:var:over:R",
+      "dia:to:db:dag"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Proved unconditionally for $\\Theta$ (as well as for any coefficient ring homomorphism out of $\\sggk\\RES$ that sends $[\\A]$ to a unit), together with the existence of a special covariant bijection and the identity after applying localized $\\Xi$. Properness of $A \\sub \\OO^n \\times \\RV^l$ is encoded by $\\VF$-integrality together with doubly bounded $\\RV$-support, and the constant volume form $0$ is multiplicative $1$.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.lemma_3_15",
+        "file": "section 3/MilnorSection3/PaperStatements33.lean",
+        "line": 1002
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_15_Theta",
+        "file": "section 3/MilnorSection3/Zeta/ThetaSpecialization.lean",
+        "line": 163
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_15",
+        "file": "section 3/MilnorSection3/Zeta/RealLemma315.lean",
+        "line": 155
+      },
+      {
+        "name": "MotivicMilnor.Section3.Atilde",
+        "file": "section 3/MilnorSection3/Zeta/RealSignedTruncation.lean",
+        "line": 173
+      },
+      {
+        "name": "MotivicMilnor.Section3.exists_specialCovariantLift",
+        "file": "section 3/MilnorSection3/Zeta/RealLift.lean",
+        "line": 206
+      }
+    ]
+  },
+  {
+    "id": "prop:Z1",
+    "label": "prop:Z1",
+    "section": 3,
+    "number": "Proposition 3.16",
+    "kind": "proposition",
+    "title": "",
+    "statement": "The coefficients of $Z^{1}(T)$ are the classes $[\\mdl X^1_m][\\A]^{-md}$. Thus $Z^{1}(T)$ is obtained from the zeta function (1.1), with $[\\mdl X_m]$ taken in $\\gdv$, by applying $\\Xi$ termwise.",
+    "proof": "By Remark~\\ref{dia:to:db:dag} and Lemma~\\ref{inv:dir:com}, the class $(\\bm\\eta \\circ \\bm h_m \\circ \\int^\\diamond)([\\mdl X])$ is well-defined in $\\gdv[[\\A]^{-1}]$ and equals $\\Theta(\\tilde{\\mdl X}[m])$.\n\nUsing the \\'etale chart $q$ to identify truncated arcs at $z$ over $\\C[s]/s^{m+1}$ with $(s\\C[s]/s^{m+1})^d$ for both $s = t$ and $s = t^{1/m}$, we obtain\n\\[\n\\mdl X_m \\cong \\set{ \\varphi \\in X(\\C[t^{1/m}]/t^{(m+1)/m}) \\given \\rv(f(\\varphi)) = \\rv(t) \\tand \\varphi(0) = z }.\n\\]\nThis identifies $\\Theta(\\tilde{\\mdl X}[m])$ with $[\\mdl X_m][\\A]^{-md}$.\n\nApplying the localized homomorphism $\\Xi$ termwise gives (3.14),\n\\[\n\\Big(\\Xi \\circ \\bm\\eta \\circ \\bm h_m \\circ \\int^\\diamond\\Big)([\\mdl X]) = \\Xi([\\mdl X_m][\\A]^{-md}) = [\\mdl X_m^1][\\A]^{-md}.\n\\]",
+    "uses": [
+      "main:prop:dia",
+      "ct:var:over:R",
+      "mu2:var"
+    ],
+    "proof_uses": [
+      "dia:to:db:dag",
+      "inv:dir:com"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "Proved unconditionally both for an \\'etale polynomial chart and intrinsically for any smooth real germ (including chart independence and the negative counterpart $Z^{-1}(T)$). The ring $\\ggk\\RVar$ is presented as \\texttt{KRVar}, dihedral varieties use affine orbit neighborhoods, and $\\Gamma$ is written multiplicatively.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.proposition_3_16",
+        "file": "section 3/MilnorSection3/PaperStatements34.lean",
+        "line": 461
+      },
+      {
+        "name": "MotivicMilnor.Section3.proposition_3_16",
+        "file": "section 3/MilnorSection3/Milnor/Proposition316.lean",
+        "line": 1412
+      },
+      {
+        "name": "MotivicMilnor.Section3.proposition_3_16_coeff",
+        "file": "section 3/MilnorSection3/Milnor/Proposition316.lean",
+        "line": 1398
+      },
+      {
+        "name": "MotivicMilnor.Section3.Theta_milnorTruncRES",
+        "file": "section 3/MilnorSection3/Milnor/Proposition316.lean",
+        "line": 1207
+      },
+      {
+        "name": "MotivicMilnor.Section3.SmoothGerm.proposition_3_16",
+        "file": "section 3/MilnorSection3/Milnor/ChartIndependence.lean",
+        "line": 1491
+      }
+    ]
+  },
+  {
+    "id": "mu2:failure",
+    "label": "mu2:failure",
+    "section": 3,
+    "number": "Remark 3.17",
+    "kind": "remark",
+    "title": "",
+    "statement": "For $m$ even, the real arc space $\\mdl X^1_m$ carries the $\\mu_2$-action induced by $t \\efun -t$; the motivic zeta function $Z^{G}(T)$ studied in [Fichou (2008)] is built from these actions. They are not carried through $\\Xi \\circ \\Theta$, since $\\Xi$ forgets the $\\hat{\\mu}$-actions.\n\nThe motivic zeta function $Z^{G}(T)$ of [Fichou (2008)] is shown to be a rational series (the rational formula given therein needs to be revised, though) and hence one can take the limit as $T$ goes to infinity, as we shall do to $Z^{1}(T)$ too below. In the examples we know, for instance $f = x^2$, where $-\\lim_{T \\to \\infty} Z^G(T)$ is the class of two points with the trivial action, this process of ``taking the limit'' kills off the $\\mu_2$-actions on the coefficients of $Z^G(T)$; we do not know whether this holds in general.",
+    "proof": null,
+    "uses": [
+      "mu2:var",
+      "prop:Z1"
+    ],
+    "proof_uses": [],
+    "lean_status": "partial",
+    "scope_note": "The Lean statement formalizes the $\\mu_2$-action $t \\efun -t$ on $\\mdl X_m^1$ for even $m$ and its agreement with the order-$2$ element of $\\mu_m$, proves that $\\Xi$ forgets the $\\hat{\\mu}$-action, and computes $\\mdl X_m^1$ and its involution for $f = x^2$. Fichou's $\\mu_2$-equivariant motivic zeta function $Z^G(T)$ (G. Fichou, 2008), its rationality, and the limit $-\\lim_{T \\to \\infty} Z^G(T)$ for $f = x^2$ are not formalized.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_17",
+        "file": "section 3/MilnorSection3/PaperStatements34.lean",
+        "line": 650
+      },
+      {
+        "name": "MotivicMilnor.Section3.realJetMu2Action",
+        "file": "section 3/MilnorSection3/Milnor/JetRemark317.lean",
+        "line": 635
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_17_involution_eq_orderTwo_action",
+        "file": "section 3/MilnorSection3/Milnor/JetRemark317.lean",
+        "line": 692
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_17_Xi_eq_trivialAction",
+        "file": "section 3/MilnorSection3/Milnor/JetRemark317.lean",
+        "line": 726
+      },
+      {
+        "name": "MotivicMilnor.Section3.squareRealJetsEvenEquiv",
+        "file": "section 3/MilnorSection3/Milnor/JetRemark317.lean",
+        "line": 414
+      }
+    ]
+  },
+  {
+    "id": "s3-18",
+    "label": null,
+    "section": 3,
+    "number": "Notation 3.18",
+    "kind": "notation",
+    "title": "",
+    "statement": "Let $\\ggk\\RVar[[\\A]^{-1}][T]_\\dagger$ be the localization of $\\ggk\\RVar[[\\A]^{-1}][T]$ with respect to the multiplicative family generated by the elements $1 - [\\A]^{a}T^b$, where $a \\in \\Z$ and $b \\in \\Z^+$; it may be regarded as a subring of $\\ggk\\RVar[[\\A]^{-1}] \\dbra T$.",
+    "proof": null,
+    "uses": [],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Constructed uniformly for any commutative ring $R$ with a unit $L$ (\\texttt{DaggerRing}) and specialized to the $[\\A^1_\\R]$-localization of \\texttt{KRVar}. The injective expansion into power series, the subring of fractions with finite limit at infinity, the limit homomorphism, and compatibility with localized $\\Xi$ are all proved.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.notation_3_18",
+        "file": "section 3/MilnorSection3/PaperStatements34.lean",
+        "line": 876
+      },
+      {
+        "name": "MotivicMilnor.Section3.DaggerRing",
+        "file": "section 3/MilnorSection3/Zeta/RealDagger.lean",
+        "line": 27
+      },
+      {
+        "name": "MotivicMilnor.Section3.RealZetaDaggerRing",
+        "file": "section 3/MilnorSection3/Zeta/Theorem319Theta.lean",
+        "line": 134
+      },
+      {
+        "name": "MotivicMilnor.Section3.daggerExpansion",
+        "file": "section 3/MilnorSection3/Zeta/RealDagger.lean",
+        "line": 50
+      },
+      {
+        "name": "MotivicMilnor.Section3.daggerExpansion_injective",
+        "file": "section 3/MilnorSection3/Zeta/RealDagger.lean",
+        "line": 68
+      }
+    ]
+  },
+  {
+    "id": "direct:mil",
+    "label": "direct:mil",
+    "section": 3,
+    "number": "Theorem 3.19",
+    "kind": "theorem",
+    "title": "",
+    "statement": "The zeta function $Z^{1}(T)$ belongs to $\\ggk\\RVar[[\\A]^{-1}][T]_\\dagger$ and\n\\[\n - \\lim_{T \\limplies \\infty} Z^{1}(T) = \\Big( \\Xi \\circ \\Theta \\circ \\bb E^{\\diamond} \\circ \\int^{\\diamond} \\Big)([\\mdl X]) \\in \\ggk\\RVar[[\\A]^{-1}].\\tag{3.16}\n\\]",
+    "proof": "By Remark~\\ref{dia:to:db:dag}, write $\\int^\\diamond[\\mdl X] = [\\bm U]/J_{\\mathrm{var}}$ with $\\bm U = (U, f, 0)$ in $\\ggk^\\natural\\mgRV^{\\db}[*]$, and set\n\\[\nZ([\\bm U])(T) = \\sum_{m \\in \\Z^+} (\\Xi \\circ \\bm\\eta \\circ \\bm h_m)([\\bm U])\\,T^m.\n\\]\nIt suffices to prove that $Z([\\bm U])(T)$ lies in $\\ggk\\RVar[[\\A]^{-1}][T]_\\dagger$ with limit $-(\\Xi \\circ \\Theta \\circ \\bb E^\\diamond)([\\bm U])$.\n\nBy additivity and a monomial decomposition as in (3.11), assume $h_M(U) = V \\times I^\\sharp$ with $M \\in \\GL_n(\\Z)$, $\\vrv(V) = \\{\\beta\\}$, $I \\sub \\Gamma^\\ell$ bounded, and $\\omega_f$ $\\vrv$-contracting to a piecewise $\\Z$-affine function $\\sigma : D \\fun \\Gamma$. Putting $v = \\Xi(\\Theta([V])[\\G_m]^\\ell)$, (2.7) and (3.9) give\n\\[\n(\\Xi \\circ \\Theta \\circ \\bb E^\\diamond)([\\bm U]) = \\chi(I)\\,v,\n\\]\nwhile (3.11) writes the $m$th coefficient as\n\\[\n(\\Xi \\circ \\bm\\eta \\circ \\bm h_m)([\\bm U]) = v \\sum_{\\gamma \\in D_m} [\\A]^{-m\\sigma(\\gamma)}, \\qquad D_m = D \\cap (m^{-1}\\Z)^n.\n\\]\n\nLet $N \\in \\Z^+$ be minimal with $N\\beta$ an integer tuple; then $D_m$ is empty unless $N$ divides $m$, and for $m = Nm'$ it bijects onto $(NI)_{m'}$, giving $Z([\\bm U])(T) = v\\,Z(\\sigma')(T^N)$ for $\\sigma'(N\\delta) = N\\sigma(\\gamma)$. By Forey--Yin, Lemma~8.9, $Z(\\sigma')(S)$ lies in $\\ggk\\RVar[[\\A]^{-1}][S]_\\dagger$ with limit $-\\chi(NI) = -\\chi(I)$, and substituting $S = T^N$ gives rationality and the limit $-\\chi(I)\\,v$.",
+    "uses": [
+      "main:prop:dia",
+      "prop:eu:retr:k:db",
+      "mu2:var",
+      "s3-18"
+    ],
+    "proof_uses": [
+      "dia:to:db:dag",
+      "note:vol"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "Proved unconditionally for every \\'etale chart and every smooth real germ, as well as for arbitrary natural classes in $\\ggk\\mgRV^{\\db}[*]$, classes modulo $J_{\\mathrm{var}}$, and arbitrary zero-form diamond $\\VF$ objects; the unlocalized identity $\\mathscr S^1 = \\Vol^\\R([\\mdl X])$ in \\texttt{KRVar} is included. The supporting library proves the limit theorem uniformly for every coefficient ring homomorphism out of $\\sggk\\RES$ that sends $[\\A]$ to a unit, using strict bounded $\\RV$-charts to handle zero $\\RV$-coordinates. On classes outside the natural subring, which the theorem does not concern, the series is defined after discarding the terms with nonintegral exponents.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.theorem_3_19",
+        "file": "section 3/MilnorSection3/PaperStatements34.lean",
+        "line": 941
+      },
+      {
+        "name": "MotivicMilnor.Section3.theorem_3_19_Theta",
+        "file": "section 3/MilnorSection3/Zeta/Theorem319Theta.lean",
+        "line": 192
+      },
+      {
+        "name": "MotivicMilnor.Section3.theorem_3_19_Theta_ofGerm",
+        "file": "section 3/MilnorSection3/Zeta/Theorem319Theta.lean",
+        "line": 202
+      },
+      {
+        "name": "MotivicMilnor.Section3.theorem_3_19",
+        "file": "section 3/MilnorSection3/Zeta/RealTheorem319.lean",
+        "line": 87
+      },
+      {
+        "name": "MotivicMilnor.Section3.positiveMotivicMilnorClass_eq_zetaLimit",
+        "file": "section 3/MilnorSection3/Zeta/Theorem319Theta.lean",
+        "line": 211
+      }
+    ]
+  },
+  {
+    "id": "comp:real:non",
+    "label": "comp:real:non",
+    "section": 3,
+    "number": "Remark 3.20",
+    "kind": "remark",
+    "title": "",
+    "statement": "The \\memph{real nonarchimedean Milnor fiber} $\\mdl X^{1}$ of $f$ is the set $\\mdl X(\\puR)$ of $\\puR$-rational points of $\\mdl X$. We can calculate $\\mathscr S^{1}$ directly as $\\Vol_{\\puR}([\\mdl X^1])$. This is sometimes much simpler than working with the complex nonarchimedean Milnor fiber $\\mdl X$; see Example~\\ref{mil:exam} below. The reason is that $\\puR$ is real closed (and indeed \\omin-minimal). This additional structure does give rise to a variant of the Hrushovski-Kazhdan construction, which we shall discuss in \\S~4.",
+    "proof": null,
+    "uses": [
+      "def:hen:cat",
+      "note:vol",
+      "direct:mil",
+      "big:dia:up"
+    ],
+    "proof_uses": [],
+    "lean_status": "partial",
+    "scope_note": "Constructs $\\mdl X^1$ as the $\\puR$-trace of $\\mdl X$ in an \\'etale chart, proves $\\mathscr S^1 = \\Vol_{\\puR}([\\mdl X^1])$ in the unlocalized quotient presentation \\texttt{KRVar}, and proves unconditionally that $\\puR$ is real closed. The parenthetical remark that $\\puR$ is \\omin-minimal is not separately stated in \\texttt{Paper.remark\\_3\\_20}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_20",
+        "file": "section 3/MilnorSection3/PaperStatements34.lean",
+        "line": 1026
+      },
+      {
+        "name": "MotivicMilnor.Section3.realMilnorVFObject",
+        "file": "section 3/MilnorSection3/Milnor/RealMilnorFiber.lean",
+        "line": 81
+      },
+      {
+        "name": "MotivicMilnor.Section3.realMilnorVFObject_carrier",
+        "file": "section 3/MilnorSection3/Milnor/RealMilnorFiber.lean",
+        "line": 86
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_20",
+        "file": "section 3/MilnorSection3/Milnor/RealMilnorFiber.lean",
+        "line": 106
+      },
+      {
+        "name": "MotivicMilnor.Section3.realPuiseuxIsRealClosed",
+        "file": "section 3/MilnorSection3/Poincare/RealPuiseuxClosed.lean",
+        "line": 78
+      }
+    ]
+  },
+  {
+    "id": "g:comm:alm",
+    "label": "g:comm:alm",
+    "section": 3,
+    "number": "Remark 3.21",
+    "kind": "remark",
+    "title": "",
+    "statement": "By (2.6), the upper portion of (1.3) almost commutes if $\\bb E_b$ is replaced by $\\bb E_g$. At any rate, one can consider the homomorphism $\\Vol^{\\R}_g$, using $\\bb E_g$ instead of $\\bb E_b$, and attach $\\Vol^{\\R}_g([\\mdl X])$ to $f$ directly. This gives $\\Vol^{\\R}_g([\\mdl X]) = \\Vol^{\\R}([\\mdl X])[\\A]^{-d}$.\n\nOne cannot help but wonder if there is a more geometric interpretation of $\\Vol^{\\R}_g([\\mdl X])$, on a par with that of the motivic Milnor fiber $\\mathscr S^{1}$. In the opposite direction, going further down to the level of Euler characteristic, something definite can be said, see Corollary~\\ref{link:open:closed}.",
+    "proof": "Replacing $\\bb E_b$ by $\\bb E_g$ defines $\\Vol^\\R_g$, and applying (2.6) to the $d$-dimensional fiber $\\mdl X$ yields\n\\[\n\\Vol^\\R_g([\\mdl X]) = \\Vol^\\R([\\mdl X])[\\A]^{-d}.\n\\]",
+    "uses": [
+      "eg:eb:differ",
+      "note:vol",
+      "direct:mil",
+      "big:dia:up"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "The scaling identity $\\Vol^\\R_g([\\mdl X]) = \\Vol^\\R([\\mdl X])[\\A]^{-d}$ is proved unconditionally in the $[\\A]$-localization of \\texttt{KRVar} for both charts and smooth real germs, together with its form $\\Vol^\\R_g([\\mdl X])[\\A] = \\mathscr S^1[\\A]^{1-d}$. The second paragraph of the remark is expository.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_21",
+        "file": "section 3/MilnorSection3/PaperStatements34.lean",
+        "line": 1048
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_21_geometricVolume_ofGerm",
+        "file": "section 3/MilnorSection3/Milnor/RealMilnorFiber.lean",
+        "line": 131
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_21",
+        "file": "section 3/MilnorSection3/Milnor/RealMilnorFiber.lean",
+        "line": 141
+      }
+    ]
+  },
+  {
+    "id": "mil:exam",
+    "label": "mil:exam",
+    "section": 3,
+    "number": "Example 3.22",
+    "kind": "example",
+    "title": "",
+    "statement": "Consider the polynomial function $f(x,y)=x^6+x^2y^2+y^6$ on the affine plane and take $z$ to be the origin. We decompose the real nonarchimedean Milnor fiber $\\mdl X^1$ into the following subsets of $\\VF(\\puR)^2$:\n\\[\n\\begin{gathered}\n A= \\{y=0 \\} \\cap \\{\\rv(x^6) = \\rv(t)\\}, \\quad A'= \\{x=0\\} \\cap \\{\\rv(y^6) = \\rv(t)\\},\\\\\n B= \\{\\infty > \\vv (y^6) >1\\} \\cap \\{\\vv(x^2y^2)>1 \\} \\cap \\{\\rv(x^6) = \\rv(t)\\},\\\\\n B'= \\{\\infty > \\vv(x^6) >1\\} \\cap \\{\\vv(x^2y^2)>1\\} \\cap \\{\\rv(y^6) = \\rv(t)\\},\\\\\n C= \\{\\vv(x^6) =\\vv(x^2y^2) = 1 \\} \\cap \\{\\rv(x^6+x^2y^2)=\\rv(t)\\}, \\\\\n C'= \\{\\vv(x^2y^2) = \\vv (y^6) = 1\\} \\cap \\{\\rv(x^2y^2 + y^6) = \\rv(t)\\},\\\\\n D= \\{\\vv (x^6) >1\\} \\cap \\{\\vv (y^6) >1\\} \\cap \\{\\rv(x^2y^2)= \\rv(t)\\}.\n\\end{gathered}\n\\]\nBy symmetry, $[ A] = [A']$, $[B] = [B']$, and $[ C] = [C']$ in $\\ggk \\VF_{\\puR}$. Observe that if we work with the complex nonarchimedean Milnor fiber $\\mdl X$ then the first term in $C$ should be $\\{ \\vv(x^6) =\\vv(x^2y^2) \\leq 1 \\}$, but the only possibility for $C$ over $\\puR$ is the indicated condition because the leading terms of $x^6$ and $x^2y^2$ cannot cancel in $\\puR$. This simplifies the computation tremendously.\n\nIn terms of elements in $\\ggk \\RES_{\\puR}[*] \\otimes \\ggk \\Gamma_{\\puR}[*]$ modulo $(\\bm P - 1)$, the integrals $\\int_{\\puR}[A]$, $\\int_{\\puR}[B]$, and $\\int_{\\puR}[C]$ work out at, respectively,\n\\[\n\\begin{gathered}\n [\\{x^6 =\\rv(t)\\}] \\in \\ggk \\RES_{\\puR}[1],\\\\\n {}[\\{x^6=\\rv(t)\\}] \\otimes [(1/3,\\infty)] \\in \\ggk \\RES_{\\puR}[1] \\otimes \\ggk \\Gamma_{\\puR}[1],\\\\\n {}[\\set{(x,y) \\in (1/6)^\\sharp \\times (1/3)^\\sharp \\given x^6 + x^2y^2 = \\rv(t) }] \\in \\ggk\\RES_{\\puR}[2],\n\\end{gathered}\n\\]\nwhere the sum $x^6 + x^2y^2$ is taken in the residue vector space $L_1$.\nThe assignment $(x,y)\\efun (xy,y)$ gives a definable bijection between $D$ and\n\\[\n\\set{(x,y)\\in \\MM^2 \\given \\rv(x^2) =\\rv(t) \\tand 1/6<\\vv(y)<1/3}\n\\]\nand hence $\\int_{\\puR}[D]$ works out at\n\\[\n[\\{x^2=\\rv(t)\\}] \\otimes [(1/6,1/3)] \\in \\ggk \\RES_{\\puR}[1] \\otimes \\ggk \\Gamma_{\\puR}[1].\n\\]\nSince $\\chi_b((1/3,\\infty))=0$ and $\\chi_b((1/6,1/3))=-1$, we get, in $\\ggk\\RVar$,\n\\[\n\\begin{split}\n \\Vol_{\\puR}([\\mathcal X^1]) &= 2 \\Vol_{\\puR} ([A])+ 2 \\Vol_{\\puR} ([B]) + 2 \\Vol_{\\puR}([C])+ \\Vol_{\\puR} ([D])\\\\\n &= 2[\\{x^6=1\\}]+2[\\{x^6+x^2y^2=1\\}\\cap \\G_m^2]-[\\G_m][\\{x^2=1\\}]\\\\\n &= 2[\\{x^6+x^2y^2=1\\}]-[\\G_m][\\{x^2=1\\}],\n\\end{split}\\tag{3.17}\n\\]\nthat is, $2[\\{x^6+x^2y^2=1\\}]-2[\\G_m]$. Taking the virtual Poincar\\'e polynomial, we get $0$,\nsince $\\{x^6+x^2y^2=1\\}$ has the same virtual Poincar\\'e polynomial as the unit circle minus two points.",
+    "proof": "Because nonnegative leading terms of $x^6$, $x^2y^2$, and $y^6$ cannot cancel in $\\puR$, the seven definable sets $A, A', B, B', C, C', D$ partition $\\mdl X^1$. By symmetry, $[A] = [A']$, $[B] = [B']$, and $[C] = [C']$, so $[\\mdl X^1] = 2[A] + 2[B] + 2[C] + [D]$ in $\\ggk\\VF_{\\puR}$.\n\nComputing the $\\puR$-integrals of $A$, $B$, and $C$ directly and applying the definable bijection $(x, y) \\efun (xy, y)$ on $D$ yields the four classes in $\\ggk\\RES_{\\puR}[*] \\otimes \\ggk\\Gamma_{\\puR}[*]$ modulo $(\\bm P - 1)$, with value-group factors $(1/3, \\infty)$ for $B$ and $(1/6, 1/3)$ for $D$.\n\nSince $\\chi_b((1/3, \\infty)) = 0$ and $\\chi_b((1/6, 1/3)) = -1$, applying $\\Theta_{\\puR} \\circ \\bb E_{b,\\puR}$ gives (3.17),\n\\[\n\\Vol_{\\puR}([\\mdl X^1]) = 2[\\{x^6 + x^2y^2 = 1\\}] - 2[\\G_m].\n\\]\nApplying $\\beta$ gives $0$, since $\\{x^6 + x^2y^2 = 1\\}$ has the same virtual Poincar\\'e polynomial $u - 1$ as the unit circle minus two points.",
+    "uses": [
+      "def:hen:cat",
+      "rem:beta",
+      "note:vol",
+      "comp:real:non"
+    ],
+    "proof_uses": [
+      "base:Eb:Eg"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "The partition, symmetries, four $\\puR$-integrals, bijection on $D$, bounded Euler characteristics, and (3.17) are proved unconditionally, the last as an identity in \\texttt{KRVar} (non-cancellation in $\\puR$ and cancellation in $\\puC$ are proved in \\texttt{Example322Partition.lean}). The evaluation $\\beta(\\mathscr S^1) = 0$ is proved via the compact nonsingular curve $\\{x^6 + w^2 = 1\\}$, which is homeomorphic to $S^1$. Literature inputs for the $\\beta$ evaluation are \\texttt{McCroryParusinskiTheorem} (McCrory--Parusi\\'nski, 2003) and \\texttt{RealCircleHomologyHypothesis} (mod-$2$ singular homology of $S^1$; J. Bochnak, M. Coste and M.-F. Roy, \\emph{Real Algebraic Geometry}, \\S~11.7).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.example_3_22",
+        "file": "section 3/MilnorSection3/PaperStatements34.lean",
+        "line": 1149
+      },
+      {
+        "name": "MotivicMilnor.Section3.Paper.example_3_22_beta",
+        "file": "section 3/MilnorSection3/PaperStatements34.lean",
+        "line": 1085
+      },
+      {
+        "name": "MotivicMilnor.Section3.example322_partition_realMilnor",
+        "file": "section 3/MilnorSection3/Examples/Example322Partition.lean",
+        "line": 1405
+      },
+      {
+        "name": "MotivicMilnor.Section3.example322_volPuR_eq_3_17",
+        "file": "section 3/MilnorSection3/Examples/Example322.lean",
+        "line": 831
+      },
+      {
+        "name": "MotivicMilnor.Section3.example_3_22",
+        "file": "section 3/MilnorSection3/Examples/Example328.lean",
+        "line": 285
+      }
+    ]
+  },
+  {
+    "id": "s3-23",
+    "label": null,
+    "section": 3,
+    "number": "Theorem 3.23",
+    "kind": "theorem",
+    "title": "",
+    "statement": "There exists a unique homomorphism $\\beta^{R}: \\ggk {R}{\\var} \\fun \\Z[u]$ that assigns to each compact nonsingular $R$-variety $X$ its Poincar\\'e polynomial $\\sum_{i \\in \\N} \\dim H_i^{sa}(X,\\F_2)u^i$.",
+    "proof": "The proof adapts the McCrory--Parusi\\'nski construction of $\\beta$ in Remark~\\ref{rem:beta} to an arbitrary real closed field $R$. It relies on the weak factorization theorem of Abramovich--Karu--Matsuki--W{\\l}odarczyk, which holds over any field of characteristic $0$, together with mod-$2$ Poincar\\'e duality.\n\nReplacing singular homology by semialgebraic homology $H^{sa}(-, \\F_2)$ (Delfs--Knebusch; Bochnak--Coste--Roy, \\S~11.7), where compact means closed and bounded, Poincar\\'e duality remains valid and the existence and uniqueness argument goes through almost verbatim for $R\\Var$.",
+    "uses": [],
+    "proof_uses": [
+      "rem:beta"
+    ],
+    "lean_status": "assumed",
+    "scope_note": "Existence and uniqueness of $\\beta^R$ (along with finite-dimensionality and vanishing above ambient dimension of $H_i^{sa}(-, \\F_2)$) are taken as the named hypothesis \\texttt{Theorem323Hypothesis}. This is the theorem of the paper itself, assumed and not proved here; its proof adapts McCrory--Parusi\\'nski (2003) with semialgebraic Poincar\\'e duality from H. Delfs and M. Knebusch, \\emph{On the homology of algebraic varieties over real closed fields}, J. Reine Angew. Math. 335 (1982), and Bochnak--Coste--Roy, \\S~11.7. The ring $\\ggk R\\Var$ is encoded as \\texttt{RealVariety.K} with pure-dimensional closed coordinate-bounded nonsingular affine algebraic sets as normalizing models; Lean additionally proves $\\beta^\\R = \\beta$ from \\texttt{McCroryParusinskiTheorem} and \\texttt{RealSemialgebraicHomologyComparison} (Bochnak--Coste--Roy, \\S~11.7).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.theorem_3_23",
+        "file": "section 3/MilnorSection3/PaperStatements35.lean",
+        "line": 245
+      },
+      {
+        "name": "MotivicMilnor.Section3.Theorem323Hypothesis",
+        "file": "section 3/MilnorSection3/Poincare/Theorem323.lean",
+        "line": 99
+      },
+      {
+        "name": "MotivicMilnor.Section3.betaR",
+        "file": "section 3/MilnorSection3/Poincare/Theorem323.lean",
+        "line": 135
+      },
+      {
+        "name": "MotivicMilnor.Section3.theorem_3_23",
+        "file": "section 3/MilnorSection3/Poincare/Theorem323.lean",
+        "line": 168
+      },
+      {
+        "name": "MotivicMilnor.Section3.betaR_real_eq_beta",
+        "file": "section 3/MilnorSection3/Poincare/Theorem323.lean",
+        "line": 205
+      }
+    ]
+  },
+  {
+    "id": "poin:inv:ext",
+    "label": "poin:inv:ext",
+    "section": 3,
+    "number": "Remark 3.24",
+    "kind": "remark",
+    "title": "",
+    "statement": "Let $R \\to R'$ be a real closed field extension. Let $X$ be an $R$-variety. Then the virtual Poincar\\'e polynomial of the extension $X(R')$ of $X$ to $R'$ is equal to the virtual Poincar\\'e polynomial of $X$. Actually, for $X$ compact and nonsingular, this follows immediately from the invariance of semialgebraic homology under real closed field extension. The general case follows from additivity, expressing the class of $X$ in terms of classes of compact nonsingular $R$-varieties via resolution of singularities.",
+    "proof": "When $X$ is a compact nonsingular $R$-variety, the equality $\\beta^{R'}([X(R')]) = \\beta^R([X])$ follows immediately from the invariance of mod-$2$ semialgebraic homology under the real closed field extension $R \\to R'$.\n\nFor a general $R$-variety $X$, resolution of singularities expresses $[X]$ as an integer linear combination of classes of compact nonsingular $R$-varieties, and the result follows by additivity.",
+    "uses": [
+      "s3-23"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Proved on the real-point quotients \\texttt{RealVariety.K} using reduced pullback \\texttt{Variety.baseChange}. Literature inputs for base change and normalization are \\texttt{Theorem323Hypothesis} over $R$ and $R'$ and \\texttt{RealClosedQuantifierElimination} (A. Tarski, \\emph{A decision method for elementary algebra and geometry}, 1951; Bochnak--Coste--Roy, Chapter 2 and Proposition 5.2.3), which supplies the transfer principle. Homology invariance and generation enter as \\texttt{SemialgebraicBettiBaseChange} (Delfs--Knebusch, 1982; Bochnak--Coste--Roy, \\S~11.7) and \\texttt{ClosedBoundedNonsingularGeneration} (H. Hironaka, Ann. of Math. 79 (1964)).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_24",
+        "file": "section 3/MilnorSection3/PaperStatements35.lean",
+        "line": 301
+      },
+      {
+        "name": "MotivicMilnor.Section3.RealVariety.baseChange",
+        "file": "section 3/MilnorSection3/Poincare/BaseChangeReal.lean",
+        "line": 167
+      },
+      {
+        "name": "MotivicMilnor.Section3.SemialgebraicBettiBaseChange",
+        "file": "section 3/MilnorSection3/Poincare/Remark324.lean",
+        "line": 47
+      },
+      {
+        "name": "MotivicMilnor.Section3.remark_3_24",
+        "file": "section 3/MilnorSection3/Poincare/Remark324.lean",
+        "line": 59
+      },
+      {
+        "name": "MotivicMilnor.Section3.Section3Literature.remark_3_24",
+        "file": "section 3/MilnorSection3/Literature.lean",
+        "line": 149
+      }
+    ]
+  },
+  {
+    "id": "s3-25",
+    "label": null,
+    "section": 3,
+    "number": "Remark 3.25",
+    "kind": "remark",
+    "title": "",
+    "statement": "Over the algebraic closure of a henselian discretely valued field, it is shown in [Nicaise--Payne--Schroeter, Proposition~3.23] that the analogue of $\\beta^{\\lim}$, defined with the Hodge-Deligne polynomial instead of the virtual Poincar\\'e polynomial, gives the Hodge-Deligne polynomial of the limit mixed Hodge structure associated with a variety. It would seem interesting to also compare $\\beta^{\\lim}$ with a similar map on limit structures, but such structures have yet to be constructed in the real framework.\n\nAlso, the duality of $\\bb E_b$ and $\\bb E_g$ described in Remarks~\\ref{eb:not:eg} and~\\ref{g:comm:alm} yields another homomorphism $\\beta^{\\lim}_g : \\ggk \\tRVar_{\\bb S} \\fun \\Z[u, u^{-1}]$ (here $\\bb E_g$ takes values in $\\sggk\\RES[[\\A]^{-1}]$, and $\\beta$ is extended by $\\beta([\\A]^{-1}) = u^{-1}$).",
+    "proof": null,
+    "uses": [
+      "eb:not:eg",
+      "g:comm:alm",
+      "rem:beta",
+      "note:vol"
+    ],
+    "proof_uses": [],
+    "lean_status": "partial",
+    "scope_note": "The first paragraph (recalling Nicaise--Payne--Schroeter, Proposition 3.23 on limit mixed Hodge structures and raising the real-framework question) is not formalized. The second paragraph is formalized by proving $\\beta([\\A]) = u$, extending $\\beta$ to $\\ggk\\RVar[[\\A]^{-1}] \\fun \\Z[u, u^{-1}]$, and defining $\\beta^{\\lim}_g$ on \\texttt{PuiseuxVariety.KPuiseux} (which encodes $\\tRVar_{\\bb S}$ via constructible polynomial formulas and local rational charts over $\\R\\dpar t$). Literature inputs are \\texttt{McCroryParusinskiTheorem} (McCrory--Parusi\\'nski, 2003) and \\texttt{RealCircleHomologyHypothesis} (Bochnak--Coste--Roy, \\S~11.7).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.remark_3_25",
+        "file": "section 3/MilnorSection3/PaperStatements35.lean",
+        "line": 452
+      },
+      {
+        "name": "MotivicMilnor.Section3.betaAffineLoc",
+        "file": "section 3/MilnorSection3/Poincare/LimitPoincare.lean",
+        "line": 45
+      },
+      {
+        "name": "MotivicMilnor.Section3.betaLimG",
+        "file": "section 3/MilnorSection3/Poincare/LimitPoincare.lean",
+        "line": 83
+      },
+      {
+        "name": "MotivicMilnor.Section3.Section3Literature.beta_affineClass",
+        "file": "section 3/MilnorSection3/Literature.lean",
+        "line": 133
+      },
+      {
+        "name": "MotivicMilnor.Section3.Section3Literature.betaLimG",
+        "file": "section 3/MilnorSection3/Literature.lean",
+        "line": 143
+      }
+    ]
+  },
+  {
+    "id": "comsmo:same",
+    "label": "comsmo:same",
+    "section": 3,
+    "number": "Lemma 3.26",
+    "kind": "lemma",
+    "title": "",
+    "statement": "For every smooth projective variety $X$ over $\\R$, $\\Vol^{\\hat{\\delta}}([X(\\puC)]) = [X(\\C)]$ in $\\gdv$ and hence $\\Vol_{\\puR}([X(\\puR)]) = [X(\\R)]$ in $\\ggk\\RVar$.",
+    "proof": "Let $n = \\dim X$. Cover $X$ by Zariski open sets $W$ with \\'etale maps $f_W : W \\fun \\A^n$ over $\\R$, partition $X(\\C)$ into finitely many constructible pieces, and translate the $f_W$ by constants to build a definable finite-to-one map $f : X(\\C) \\fun (\\C^\\times)^n$ over $\\R$.\n\nPutting $\\bm X = (X(\\C), f) \\in \\RES[n]$, we have $\\Theta(\\bb E_b([\\bm X])) = [X(\\C)]$ in $\\gdv$ with trivial $\\hat{\\mu}$-action, so it suffices to show $\\int[X(\\puC)] = [\\bm X]/(\\bm P - 1)$. By Hrushovski--Kazhdan, Lemma~13.3(2), projectivity gives $X(\\puC) = X(\\OO)$ by the valuative criterion of properness, and \\'etaleness makes the translated $f_W$ at $\\alpha$ map the points of $W(\\OO)$ reducing to $\\alpha$ bijectively onto $\\rv^{-1}(f(\\alpha))$.\n\nThe second equality $\\Vol_{\\puR}([X(\\puR)]) = [X(\\R)]$ follows immediately from diagrams (3.1) and (3.8).",
+    "uses": [
+      "ct:var:over:R",
+      "note:vol"
+    ],
+    "proof_uses": [
+      "main:prop",
+      "first:theta"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "Proved unconditionally (with no literature inputs) for every smooth projective real variety \\texttt{SmoothProjectiveRealVariety}, allowing components of different dimensions. The point sets $X(\\puC)$ and $X(\\puR)$ are represented via a constant-coefficient polynomial model obtained from a finite affine stratification of $X$, with affine orbit neighborhoods in $\\gdv$ and the quotient presentation \\texttt{KRVar} for $\\ggk\\RVar$.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.lemma_3_26",
+        "file": "section 3/MilnorSection3/PaperStatements35.lean",
+        "line": 479
+      },
+      {
+        "name": "MotivicMilnor.Section3.SmoothProjectiveRealVariety",
+        "file": "section 3/MilnorSection3/Poincare/SmoothProjectiveGeometry.lean",
+        "line": 87
+      },
+      {
+        "name": "MotivicMilnor.Section3.smoothProjectiveVolumePresentation",
+        "file": "section 3/MilnorSection3/Poincare/SmoothProjectiveConstruction.lean",
+        "line": 195
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_26'",
+        "file": "section 3/MilnorSection3/Poincare/SmoothProjectiveConstruction.lean",
+        "line": 203
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_26_real_points'",
+        "file": "section 3/MilnorSection3/Poincare/SmoothProjectiveConstruction.lean",
+        "line": 214
+      }
+    ]
+  },
+  {
+    "id": "s3-27",
+    "label": null,
+    "section": 3,
+    "number": "Corollary 3.27",
+    "kind": "corollary",
+    "title": "",
+    "statement": "For any real algebraic variety $X$,\n\\[\n\\beta^{\\lim} ([X(\\puR)])= \\beta([X]) = \\beta^{\\puR}([X(\\puR)]).\n\\]",
+    "proof": "For a smooth projective variety $X$ over $\\R$, Lemma~\\ref{comsmo:same} gives $\\Vol_{\\puR}([X(\\puR)]) = [X(\\R)]$, so applying $\\beta$ yields $\\beta^{\\lim}([X(\\puR)]) = \\beta([X])$. Since the classes of real points of smooth projective varieties over $\\R$ generate $\\ggk\\RVar$ by resolution of singularities, additivity extends this equality to every real algebraic variety.\n\nThe second equality $\\beta([X]) = \\beta^{\\puR}([X(\\puR)])$ is the special case $R = \\R \\to R' = \\puR$ of Remark~\\ref{poin:inv:ext}.",
+    "uses": [
+      "rem:beta",
+      "s3-23",
+      "note:vol"
+    ],
+    "proof_uses": [
+      "comsmo:same",
+      "poin:inv:ext"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "Proved for every variety $X$ over $\\R$, with $X(\\puR)$ represented as \\texttt{Corollary327.puiseuxObject} in \\texttt{PuiseuxVariety.KPuiseux}. Literature inputs: \\texttt{SmoothProjectiveRealPointGeneration} (Hironaka, 1964), \\texttt{PuiseuxVariety.RealPointComparison} over $\\puR$ (the counterpart over $\\puR$, by the same argument, of Fichou, Math. Ann. 369 (2017), Corollary 1.11), \\texttt{McCroryParusinskiTheorem} (McCrory--Parusi\\'nski, 2003), and \\texttt{Theorem323Hypothesis} over $\\R$ and $\\puR$ (Theorem~\\ref{s3-23} of the paper, assumed). It also uses \\texttt{RealSemialgebraicHomologyComparison} (Bochnak--Coste--Roy, \\S~11.7), \\texttt{SemialgebraicBettiBaseChange} (Delfs--Knebusch, 1982), \\texttt{ClosedBoundedNonsingularGeneration} (Hironaka, 1964), and \\texttt{RealClosedQuantifierElimination} (Tarski, 1951).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.corollary_3_27",
+        "file": "section 3/MilnorSection3/PaperStatements35.lean",
+        "line": 510
+      },
+      {
+        "name": "MotivicMilnor.Section3.Corollary327.puiseuxObject",
+        "file": "section 3/MilnorSection3/Poincare/Corollary327.lean",
+        "line": 31
+      },
+      {
+        "name": "MotivicMilnor.Section3.SmoothProjectiveRealPointGeneration",
+        "file": "section 3/MilnorSection3/Poincare/Corollary327.lean",
+        "line": 56
+      },
+      {
+        "name": "MotivicMilnor.Section3.corollary_3_27'",
+        "file": "section 3/MilnorSection3/Poincare/Corollary327Unconditional.lean",
+        "line": 88
+      },
+      {
+        "name": "MotivicMilnor.Section3.Section3Literature.corollary_3_27",
+        "file": "section 3/MilnorSection3/Literature.lean",
+        "line": 164
+      }
+    ]
+  },
+  {
+    "id": "fib:disc",
+    "label": "fib:disc",
+    "section": 3,
+    "number": "Lemma 3.27A",
+    "kind": "lemma",
+    "title": "",
+    "statement": "Let $B \\sub \\VF(\\bb S)$ be a subfield, let $a_0 \\in \\VF(\\bb S)$ be nonzero with $\\vv(a_0) \\neq 0$, and put $u = \\rv(a_0)$. Let $f : Y \\fun \\VF$ be a function with $Y \\sub \\VF^n$. Suppose that\n\\begin{enumerate}\n \\item[(i)] $Y$ and $f$ are definable with parameters from $B$ alone;\n \\item[(ii)] every formula with parameters from $B \\cup \\RV$ alone that holds of $a_0$ also holds of every $a \\in u^\\sharp$.\n\\end{enumerate}\nThen there is a definable bijection $\\Phi : f^{-1}(u^\\sharp) \\fun u^\\sharp \\times f^{-1}(a_0)$ whose first coordinate is $f$. Consequently,\n\\[\n\\begin{gathered}\n[f^{-1}(u^\\sharp)] = [u^\\sharp]\\,[f^{-1}(a_0)] \\quad \\text{in } \\ggk \\VF_*,\\\\\n\\int [f^{-1}(u^\\sharp)] = [1] \\int [f^{-1}(a_0)] \\quad \\text{in } \\ggk \\RV[*]/(\\bm P - 1).\n\\end{gathered}\n\\]",
+    "proof": "Set $\\bb S_0 = \\dcl(B \\cup \\{a_0\\}) \\sub \\bb S$ in the language without constants for $\\bb S$. By Hensel's lemma, $\\VF(\\bb S_0)$ is henselian, and since $\\vv(a_0) \\neq 0$ lies in $\\Gamma(\\bb S_0)$, Forey--Yin, Lemma~2.11 shows that $\\bb S_0$ is $\\VF$-generated and definably closed with nontrivial value group. Applying Theorem~\\ref{main:prop} over $\\bb S_0$ gives an $\\bb S_0$-definable $\\bm U \\in \\RV[{\\leq}n]$ and an $\\bb S_0$-definable bijection $g : f^{-1}(a_0) \\fun \\bb L\\bm U$ whose graph is cut out by a formula $\\psi(x, y; a_0)$ over $B$ alone.\n\nBy quantifier elimination, $\\bm U$ is defined over $\\RV(\\bb S_0)$ alone, so the condition that $\\psi(x, y; z)$ defines a bijection $f^{-1}(z) \\fun \\bb L\\bm U$ is a formula $\\theta(z)$ over $B \\cup \\RV(\\bb S_0)$. Since $\\theta(a_0)$ holds, condition (ii) yields $\\theta(a)$ for every $a \\in u^\\sharp$.\n\nSetting $\\Phi(x) = (f(x), g^{-1}(y))$, where $y$ is the unique element with $\\psi(x, y; f(x))$, gives an $\\bb S$-definable bijection\n\\[\n\\Phi : f^{-1}(u^\\sharp) \\fun u^\\sharp \\times f^{-1}(a_0)\n\\]\nwith first coordinate $f$, yielding $[f^{-1}(u^\\sharp)] = [u^\\sharp][f^{-1}(a_0)]$ in $\\ggk\\VF_*$ and, since $\\int[u^\\sharp] = [\\{u\\}] = [1]$, the second identity in $\\ggk\\RV[*]/(\\bm P - 1)$.",
+    "uses": [
+      "main:prop"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Proved unconditionally in an arbitrary \\texttt{PaperGround}. The value group is written multiplicatively (so $\\vv(a_0) \\neq 0$ is $v(a_0) \\neq 1$), and the bijection $\\Phi$ is provided both as a definable equivalence and as a \\texttt{GammaGroundBijection}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.lemma_3_27A",
+        "file": "section 3/MilnorSection3/PaperStatements35.lean",
+        "line": 569
+      },
+      {
+        "name": "MotivicMilnor.Section3.FiberDiscConditionII",
+        "file": "section 3/MilnorSection3/FiberDisc.lean",
+        "line": 118
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_27A",
+        "file": "section 3/MilnorSection3/FiberDisc.lean",
+        "line": 1788
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_27A_vfClass",
+        "file": "section 3/MilnorSection3/FiberDisc.lean",
+        "line": 1743
+      },
+      {
+        "name": "MotivicMilnor.Section3.lemma_3_27A_integral",
+        "file": "section 3/MilnorSection3/FiberDisc.lean",
+        "line": 1768
+      }
+    ]
+  },
+  {
+    "id": "exam:two:poin",
+    "label": "exam:two:poin",
+    "section": 3,
+    "number": "Example 3.28",
+    "kind": "example",
+    "title": "",
+    "statement": "Consider the polynomial $f(x,y)=x^6+x^2y^2+y^6$ again. Let $X \\sub \\tilde{\\R}^2$ be the $\\puR$-variety given by the equation $f(x,y)=t$. Observe that we actually have $X \\sub \\MM(\\puR)^2$ and hence $X$ is closed and bounded.\n\nLet again $\\mdl X$, $\\mdl X^1$ be the complex and real nonarchimedean Milnor fibers associated with $f$, at the origin. Lemma~\\ref{fib:disc} applies with $B = \\R$, $a_0 = t$, and $f$ restricted to $Y = \\MM^2$, so that $f^{-1}(\\rv(t)^\\sharp) = \\mdl X$ and $f^{-1}(t) = X(\\puC) \\cap \\MM^2$. Indeed, let $a \\in \\rv(t)^\\sharp$ and let $p = \\sum_i c_i y^i \\in \\R[y]$ be nonzero, with first nonzero coefficient $c_j$. Since $\\vv(c_i a^i) = i\\vv(t)$ whenever $c_i \\neq 0$, and $\\vv(t) > 0$,\n\\[\n\\rv(p(a)) = \\rv(c_j)\\rv(t)^j = \\rv(p(t)).\n\\]\nBy quantifier elimination, a formula in one $\\VF$-variable $y$ with parameters from $\\R \\cup \\RV$ is a boolean combination of equations $p(y) = 0$ and of formulas of the $\\RV$-sort in terms $\\rv(p_1(y)), \\ldots, \\rv(p_k(y))$, with $p, p_i \\in \\R[y]$. So condition (ii) of the lemma holds.\n\nNote that $X(\\puC)$ is not contained in $\\MM^2$: since $f$ is monic of degree $6$ in $y$, the curve $X(\\puC)$ has a point over every $x \\in \\puC$, also when $\\vv(x) < 0$. The lemma gives a definable bijection from $\\mdl X$ onto $\\rv(t)^\\sharp \\times (X(\\puC) \\cap \\MM^2)$, and hence\n\\[\n\\int [\\mdl X] = \\int [\\rv(t)^\\sharp] \\int [X(\\puC) \\cap \\MM^2] = [1]\\int [X(\\puC) \\cap \\MM^2].\\tag{3.19}\n\\]\nSince $X \\sub \\MM(\\puR)^2$, this bijection restricts, by functional closedness, to a bijection from $\\mdl X^1$ onto $\\rv(t)^\\sharp(\\puR) \\times X$. Hence $\\int_{\\puR} [\\mdl X^1] = [1]\\int_{\\puR} [X]$.\n\nNow, since $X$ is nonsingular and has only one connected component, it follows that $\\beta^{\\puR}([X])=1+u$.\nOn the other hand,\n\\[\n(\\beta \\circ \\Vol_{\\puR})([\\mdl X^1]) = (\\beta \\circ \\Vol_{\\puR})([X]) = \\beta^{\\lim}([X]).\n\\]\nThe expression $\\Vol_{\\puR}([\\mdl X^1])$ may be understood as the motivic Milnor fiber $\\mathscr S^{1}$ of $f$ in (3.15). The computation towards the end of Example~\\ref{mil:exam} shows that its virtual Poincar\\'e polynomial is $0$. So $\\beta^{\\lim}([X]) \\neq \\beta^{\\puR}([X])$.",
+    "proof": "For $a \\in \\rv(t)^\\sharp$ and any nonzero $p = \\sum_i c_i y^i \\in \\R[y]$ with first nonzero coefficient $c_j$, since $\\vv(t) > 0$ we have\n\\[\n\\rv(p(a)) = \\rv(c_j)\\rv(t)^j = \\rv(p(t)).\n\\]\nBy quantifier elimination, condition (ii) of Lemma~\\ref{fib:disc} holds for $B = \\R$, $a_0 = t$, and $f$ on $Y = \\MM^2$, yielding a definable bijection onto $\\rv(t)^\\sharp \\times (X(\\puC) \\cap \\MM^2)$ and hence (3.19).\n\nAlthough $X(\\puC)$ is not contained in $\\MM^2$ (since $f$ is monic in $y$), every point of $X$ lies in $\\MM(\\puR)^2$, so $X$ is closed and bounded. By functional closedness, the bijection restricts to $\\mdl X^1 \\fun \\rv(t)^\\sharp(\\puR) \\times X$, giving $\\int_{\\puR}[\\mdl X^1] = [1]\\int_{\\puR}[X]$.\n\nBecause $X$ is closed, bounded, nonsingular, and connected of dimension $1$, we have $\\beta^{\\puR}([X]) = 1 + u$, whereas Example~\\ref{mil:exam} yields\n\\[\n\\beta^{\\lim}([X]) = (\\beta \\circ \\Vol_{\\puR})([\\mdl X^1]) = \\beta(\\mathscr S^1) = 0,\n\\]\nshowing that $\\beta^{\\lim}([X]) \\neq \\beta^{\\puR}([X])$.",
+    "uses": [
+      "fib:disc",
+      "mil:exam",
+      "s3-23",
+      "rem:beta",
+      "note:vol",
+      "comp:real:non"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "The fiber-disc bijection and (3.19) are proved unconditionally over both $\\R\\dpar t$ and $\\C\\dpar t$, and the trace integral identity over $\\R\\dpar t$, with $X$ modeled as \\texttt{example328PuiseuxObject} in \\texttt{PuiseuxVariety.KPuiseux}. To compute $\\beta^{\\puR}([X]) = 1 + u$, Lean constructs an explicit semialgebraic homeomorphism (radial projection) from $X$ onto the unit circle $S^1(\\puR)$ rather than invoking a classification of smooth connected curves. Literature inputs for the realizations are \\texttt{McCroryParusinskiTheorem} (McCrory--Parusi\\'nski, 2003), \\texttt{Theorem323Hypothesis} over $\\puR$ (Theorem~\\ref{s3-23} of the paper, assumed), and \\texttt{PuiseuxVariety.RealPointComparison} over $\\puR$ (the counterpart over $\\puR$ of Fichou, 2017, Corollary 1.11). It also uses \\texttt{RealClosedQuantifierElimination} (Tarski, 1951) and the mod-$2$ circle-homology hypotheses \\texttt{RealCircleHomologyHypothesis} and \\texttt{SemialgebraicCircleHomologyHypothesis} (Bochnak--Coste--Roy, \\S~11.7; Delfs--Knebusch, 1982).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section3.Paper.example_3_28",
+        "file": "section 3/MilnorSection3/PaperStatements35.lean",
+        "line": 769
+      },
+      {
+        "name": "MotivicMilnor.Section3.Paper.example_3_28_fiber_identities",
+        "file": "section 3/MilnorSection3/PaperStatements35.lean",
+        "line": 622
+      },
+      {
+        "name": "MotivicMilnor.Section3.Paper.example_3_28_betaPuR",
+        "file": "section 3/MilnorSection3/PaperStatements35.lean",
+        "line": 738
+      },
+      {
+        "name": "MotivicMilnor.Section3.example328PuiseuxObject",
+        "file": "section 3/MilnorSection3/Examples/Example328.lean",
+        "line": 307
+      },
+      {
+        "name": "MotivicMilnor.Section3.example_3_28",
+        "file": "section 3/MilnorSection3/Examples/Example328.lean",
+        "line": 445
+      }
+    ]
+  },
+  {
+    "id": "TG:euler",
+    "label": "TG:euler",
+    "section": 4,
+    "number": "Notation 4.1",
+    "kind": "notation",
+    "title": "",
+    "statement": "Denote the quotient map $\\RV \\fun \\Gamma := \\RV / \\K^+$ by $\\vrv$. The composition $\\vv := \\vrv \\circ \\rv: R^\\times \\fun \\Gamma$ is referred to as a \\memph{signed} valuation map. The corresponding value group is a ``double cover'' of the traditional value group. Consequently, the Euler characteristics, still denoted by $\\chi_g$ and $\\chi_b$, are slightly different from the ones in [Forey--Yin, Remark~4.2].",
+    "proof": null,
+    "uses": [],
+    "proof_uses": [],
+    "lean_status": "partial",
+    "scope_note": "Lean formalizes $\\vrv$, $\\vv$, and the two-to-one quotient onto the traditional value group only for $R = \\puR$ (with $T = \\RCF$) rather than an arbitrary nonarchimedean $T$-model $\\mdl R$, and writes value groups multiplicatively. The remark comparing $\\chi_g$ and $\\chi_b$ with the traditional Euler characteristics is not stated in \\texttt{notation\\_4\\_1}; it appears for $\\puR$ in \\texttt{proposition\\_4\\_5} and \\texttt{remark\\_4\\_9}. The Lean statement is unconditional.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.notation_4_1",
+        "file": "section 4/MilnorSection4/PaperStatements41.lean",
+        "line": 248
+      },
+      {
+        "name": "MotivicMilnor.Section4.RealPuiseuxGamma",
+        "file": "section 4/MilnorSection4/OrderedPuiseux.lean",
+        "line": 2338
+      },
+      {
+        "name": "MotivicMilnor.Section4.realPuiseuxVrv",
+        "file": "section 4/MilnorSection4/OrderedPuiseux.lean",
+        "line": 2342
+      },
+      {
+        "name": "MotivicMilnor.Section4.realPuiseuxSignedVal",
+        "file": "section 4/MilnorSection4/OrderedPuiseux.lean",
+        "line": 2346
+      },
+      {
+        "name": "MotivicMilnor.Section4.realPuiseuxGammaToUnsigned_ker_eq_pair",
+        "file": "section 4/MilnorSection4/OrderedPuiseux.lean",
+        "line": 2397
+      }
+    ]
+  },
+  {
+    "id": "exam:RtQ",
+    "label": "exam:RtQ",
+    "section": 4,
+    "number": "Example 4.2",
+    "kind": "example",
+    "title": "",
+    "statement": "If $T = \\RCF$ then we can turn $\\puR$ into a model of $\\TCVF$, with signed valuation, as follows. First note that $\\rv$ is just the leading term map described in \\S~1, and we may identify $\\RV$ with $\\Q \\oplus \\R^\\times$. Then the ordering on $\\RV$ restricts to the lexicographic ordering on $\\Q \\oplus \\R^-$ and, with the ordering of $\\Q$ reversed, on $\\Q \\oplus \\R^+$ (but not both of them together due to the issue of sign). The quotient group $\\Gamma = (\\Q \\oplus \\R^\\times) / \\R^{+}$ is naturally isomorphic to the subgroup $\\pm e^{\\Q} := e^{\\Q} \\cup - e^{\\Q}$ of $\\R^\\times$, where $e=\\exp(1)$, so that $\\Q$ is identified with $e^\\Q$ via the map $q \\efun e^{-q}$. Adding a new symbol $\\infty$ to $\\RV$, now we interpret $\\puR$ as an $\\lan{T}{RV}{}$-structure, with the signed valuation given by\n\\[\nx \\efun \\rv(x) = (q, a_q) \\efun \\sgn(a_q)e^{-q},\n\\]\nwhere $\\sgn(a_q)$ is the sign of $a_q$. It is also a model of $\\TCVF$: all the axioms in [Yin, Definition~2.7] are more or less immediately derivable from the valued field structure, except (Ax.~7), which holds since $\\RCF$ is polynomially bounded, and (Ax.~8), which follows from [van den Dries--Lewenberg, Proposition~2.20]. When $\\puR$ is viewed as an $\\lan{}{RV}{}$-structure, as in \\S~3, or as the real part of $\\puC$, as in \\S~4.2.2, $\\vv$ still denotes the traditional valuation, with values in $\\Q \\cup \\{\\infty\\}$.",
+    "proof": "By Example~\\ref{exam:pui:C}, the leading term map $\\rv$ identifies $\\RV$ with $\\Q \\oplus \\R^\\times$, on which the induced order agrees with the lexicographic order on $\\Q \\oplus \\R^+$ and on $\\Q \\oplus \\R^-$ separately, though not globally. Quotienting by $\\K^+ = \\R^+$ identifies $\\Gamma$ of Notation~\\ref{TG:euler} with $\\pm e^\\Q \\sub \\R^\\times$ via\n\\[\nx \\efun \\rv(x) = (q, a_q) \\efun \\sgn(a_q) e^{-q}.\n\\]\n\nAdjoining $\\infty$ makes $\\puR$ an $\\lan{T}{RV}{}$-structure. The axioms of $\\TCVF$ follow from the valued field structure together with polynomial boundedness of $\\RCF$ for (Ax.~7) and van den Dries--Lewenberg, Proposition~2.20, for (Ax.~8).",
+    "uses": [
+      "TG:euler",
+      "exam:pui:C"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Additive $\\Q \\oplus \\R^\\times$ is written multiplicatively as the product of the multiplicative copy of $\\Q$ and $\\R^\\times$, with $\\infty$ represented by $0$ in \\texttt{WithZero}, and on $\\Q \\oplus \\R^+$ the lexicographic order reverses the order on $\\Q$ to match $q \\efun e^{-q}$. Instead of taking van den Dries--Lewenberg, Proposition~2.20 as a hypothesis, Lean proves (Ax.~7) and (Ax.~8) directly from compactness and uniform continuity on closed boxes in $\\R^n$ transferred along the elementary embedding $\\R \\fun \\puR$. The only literature input used is Tarski's quantifier elimination for real closed fields (Tarski, \\emph{A decision method for elementary algebra and geometry}; Bochnak--Coste--Roy, \\emph{Real Algebraic Geometry}, Chapter~2).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.example_4_2",
+        "file": "section 4/MilnorSection4/PaperStatements41.lean",
+        "line": 285
+      },
+      {
+        "name": "MotivicMilnor.Section4.realPuiseuxRVEquiv",
+        "file": "section 4/MilnorSection4/OrderedPuiseux.lean",
+        "line": 2538
+      },
+      {
+        "name": "MotivicMilnor.Section4.realPuiseuxGammaEquivSignedExp_signedVal",
+        "file": "section 4/MilnorSection4/OrderedPuiseux.lean",
+        "line": 2876
+      },
+      {
+        "name": "MotivicMilnor.Section4.realPuiseux_canonicalTCVFModel",
+        "file": "section 4/MilnorSection4/OrderedPuiseux.lean",
+        "line": 3201
+      },
+      {
+        "name": "MotivicMilnor.Section4.realPuiseux_tcvfAxioms",
+        "file": "section 4/MilnorSection4/OrderedPuiseux.lean",
+        "line": 3502
+      }
+    ]
+  },
+  {
+    "id": "def:TGa:cat",
+    "label": "def:TGa:cat",
+    "section": 4,
+    "number": "Definition 4.3",
+    "kind": "definition",
+    "title": "$\\TG$-categories",
+    "statement": "The objects of the category $\\TG[k]$ are the finite disjoint unions of definable subsets of $\\Gamma^k$. Any definable bijection between two such objects is a \\memph{morphism} of $\\TG[k]$. The category $\\TG^{\\fin}[k]$ is the full subcategory of $\\TG[k]$ such that $I \\in \\TG^{\\fin}[k]$ if and only if $I$ is finite.",
+    "proof": null,
+    "uses": [
+      "TG:euler",
+      "exam:RtQ"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Objects of $\\TG[k]$ are encoded in \\texttt{TGamma} as finite tagged families of definable subsets of $\\Gamma^k$ over $\\puR$ (with $\\Gamma$ written multiplicatively), and morphisms in \\texttt{TGammaHom} are bijections on the tagged disjoint union whose graph on each pair of pieces is definable. The theorem \\texttt{definition\\_4\\_3} also formalizes the remarks following the definition: every morphism is, piecewise, an affine transformation of the unsigned value coordinates with linear part in $\\mgl_k(\\Q)$, with fixed signs on each piece; the isomorphisms $\\ggk\\TG^{\\fin}[k] \\cong \\Z$ and $\\ggk\\TG^{\\fin}[*] \\cong \\Z[X]$, and the graded isomorphism $\\Psi^T$. While the categories and $\\ggk\\TG^{\\fin}$ isomorphisms are unconditional, the piecewise affine form and $\\Psi^T$ assume the literature inputs listed under Theorem~\\ref{main:prop:tcon}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.definition_4_3",
+        "file": "section 4/MilnorSection4/PaperStatements41.lean",
+        "line": 483
+      },
+      {
+        "name": "MotivicMilnor.Section4.TGamma",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 6060
+      },
+      {
+        "name": "MotivicMilnor.Section4.TGammaFin",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 6078
+      },
+      {
+        "name": "MotivicMilnor.Section4.tGamma_morphism_piecewise_GL_Q",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 12051
+      },
+      {
+        "name": "MotivicMilnor.Section4.realPuiseux_tGamma_and_psiT",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 12095
+      }
+    ]
+  },
+  {
+    "id": "expl:res",
+    "label": "expl:res",
+    "section": 4,
+    "number": "Remark 4.4",
+    "kind": "remark",
+    "title": "Explicit description of ${\\ggk \\TRES}$",
+    "statement": "The semiring $\\gsk \\TRES$ is actually generated by isomorphism classes $[U]$ with $U$ a set in $\\K^+$. We have the following explicit description of $\\gsk \\TRES$. Its underlying set is $\\{(-\\infty, 0)\\} \\cup (0 \\times \\N^+) \\cup (\\N^+ \\times \\Z)$, where the first coordinate indicates the dimension, with $\\dim \\0 = -\\infty$, and the second the \\omin-minimal Euler characteristic. For all $(a, b), (c, d) \\in \\gsk \\TRES$,\n\\[\n(a, b) + (c, d) = (\\max\\{a, c\\}, b+d), \\quad (a, b) \\times (c, d) = (a + c, b \\times d).\n\\]\nThe dimensional part is lost in the groupification $\\ggk \\TRES$ of $\\gsk \\TRES$, that is, $\\ggk \\TRES \\cong \\Z$, which is much simpler than $\\gsk \\TRES$.",
+    "proof": null,
+    "uses": [
+      "exam:RtQ"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "The explicit semiring \\texttt{TRESExplicit} uses \\texttt{WithBot} on $\\N$ so that $-\\infty$ is the bottom element, and \\texttt{kPlusTRESEquivExplicit} sends a definable subset of $\\K^n$ to its projection dimension and \\omin-minimal Euler characteristic. The Lean proof uses Tarski's quantifier elimination for $\\RCF$ and five fields of \\texttt{Section4Literature}: residue models (van den Dries--Lewenberg, \\emph{T-convexity and tame extensions}), residue definability and dimension-Euler classification (van den Dries, \\emph{T-convexity and tame extensions II} and \\emph{Tame topology and o-minimal structures}, Chapters~3, 4, and~8), and dimension invariance under finite unions and bijections (Macpherson--Marker--Steinhorn, \\emph{Weakly o-minimal structures and real closed fields}, Corollary~4.4 and Theorem~4.7).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.remark_4_4",
+        "file": "section 4/MilnorSection4/PaperStatements41.lean",
+        "line": 535
+      },
+      {
+        "name": "MotivicMilnor.Section4.TRESExplicit",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 91
+      },
+      {
+        "name": "MotivicMilnor.Section4.kPlusTRESEquivExplicit",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 5484
+      },
+      {
+        "name": "MotivicMilnor.Section4.kTRESEquivInt",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 5611
+      },
+      {
+        "name": "MotivicMilnor.Section4.kPlusTRES_generated_by_posResidue",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 5553
+      }
+    ]
+  },
+  {
+    "id": "prop:retr:TRES",
+    "label": "prop:retr:TRES",
+    "section": 4,
+    "number": "Proposition 4.5",
+    "kind": "proposition",
+    "title": "Yin, Proposition~4.24",
+    "statement": "There are two ring homomorphisms\n\\[\n\\bb E_{g}^T: \\ggk \\TRV[*] \\fun \\ggk \\TRES \\cong \\Z \\quad \\text{and} \\quad \\bb E^T_{b}: \\ggk \\TRV[*] \\fun \\ggk \\TRES \\cong \\Z\n\\]\nsuch that\n\\begin{itemize}\n \\item $\\bm P - 1$ vanishes under both of them,\n \\item for all $x \\in \\ggk \\TRES[k]$ and all $y \\in \\ggk \\TG[l]$,\n \\begin{equation*}\n \\bb E_{g}^T(x \\otimes y) = (-1)^{k} \\chi_g(y) x\\dand \\bb E_{b}^T(x \\otimes y) = (-1)^l\\chi_b(y)x,\n \\end{equation*}\n where $x \\otimes y$ stands in for the element $\\Psi^T(x \\otimes y)$ $\\in \\ggk \\TRV[*]$.\n\\end{itemize}",
+    "proof": "This is Yin, Proposition~4.24. Using the graded isomorphism $\\Psi^T$ following Definition~\\ref{def:TGa:cat} and the signed value-group Euler characteristics $\\chi_g$ and $\\chi_b$ of Notation~\\ref{TG:euler}, one defines $\\bb E_g^T$ and $\\bb E_b^T$ on pure tensors $x \\otimes y$ by the stated formulas into $\\ggk\\TRES \\cong \\Z$ (Remark~\\ref{expl:res}).\n\nAs in Proposition~\\ref{base:Eb:Eg}, the unsimplified expressions replace residue classes by their Euler characteristics, with $-1 = \\chi(\\K^+)$ for the half torus in place of $[\\G_m]$ because the signed valuation mods out only by $\\K^+$. Evaluating on the elementary blowup relation confirms that $\\bm P - 1$ lies in the kernel of both homomorphisms.",
+    "uses": [
+      "TG:euler",
+      "def:TGa:cat",
+      "expl:res"
+    ],
+    "proof_uses": [
+      "base:Eb:Eg"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "The homomorphisms $\\bb E_g^T$ and $\\bb E_b^T$ land in \\texttt{KTRES} and compose with \\texttt{Section4Literature.eK} to reach $\\Z$; \\texttt{proposition\\_4\\_5} also records the unsimplified formulas, the values on $[1]$, and the unique determination of $\\chi_g$ and $\\chi_b$ by their values on $\\{1\\}$ and the signed values of $\\MM$. In \\texttt{TConvexIntegral}, the ideal generated by $\\bm P - 1$ is identified with the elementary blowup ideal of \\texttt{ModelTransfer}. The literature inputs are those listed under Theorem~\\ref{main:prop:tcon}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.proposition_4_5",
+        "file": "section 4/MilnorSection4/PaperStatements41.lean",
+        "line": 599
+      },
+      {
+        "name": "MotivicMilnor.Section4.proposition_4_5_retractions",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 12144
+      },
+      {
+        "name": "MotivicMilnor.Section4.RealPuiseuxTGammaAndPsiData",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 10112
+      },
+      {
+        "name": "MotivicMilnor.Section4.tGammaChi_determined",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 10216
+      }
+    ]
+  },
+  {
+    "id": "main:prop:tcon",
+    "label": "main:prop:tcon",
+    "section": 4,
+    "number": "Theorem 4.6",
+    "kind": "theorem",
+    "title": "Yin, Theorem~5.40",
+    "statement": "For each $k \\geq 0$ there exists a canonical isomorphism of semigroups\n\\[\n\\int_{+}^T : \\gsk \\TVF[k] \\fun \\gsk \\TRV[{\\leq} k] / \\isp\n\\]\nsuch that $\\int_{+}^T [A] = [\\bm U]/ \\isp$ if and only if $[A] = [\\bb L\\bm U]$. Passing to the colimit yields a canonical isomorphism of semirings\n\\[\n\\int_{+}^T : \\gsk \\TVF_* \\fun \\gsk \\TRV[*] / \\isp.\n\\]\nThe induced isomorphism $\\ggk \\TVF_* \\fun \\ggk \\TRV[*] / (\\bm P - 1)$ of rings is denoted by $\\int^T$.",
+    "proof": "This is Yin, Theorem~5.40. In the power-bounded $\\TCVF$-model $\\puR$ of Example~\\ref{exam:RtQ}, special bijections decompose every definable object of $\\TVF[k]$ into lifts $\\bb L \\bm U$ of objects in $\\TRV[{\\leq} k]$.\n\nTwo lifts representing the same class in $\\gsk\\TVF[k]$ differ by finitely many elementary blowups generating the congruence $\\isp$, giving canonical semigroup isomorphisms\n\\[\n\\int_{+}^T : \\gsk\\TVF[k] \\fun \\gsk\\TRV[{\\leq} k] / \\isp.\n\\]\nPassing to the directed colimit over $k$ yields the canonical semiring isomorphism on $\\gsk\\TVF_*$.",
+    "uses": [
+      "exam:RtQ"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Because the underlying integration theorem in \\texttt{generalized-Euler} requires a saturated model in a universally axiomatized language, Lean passes to a conservative universal definitional expansion \\texttt{rcfUnivTheory} of $\\RCF$ and transfers all categories, Grothendieck semirings, and isomorphisms back to $\\puR$ via \\texttt{realPuiseux\\_modelTransfer}. The theorem \\texttt{theorem\\_4\\_6} records the characterization on both tagged and single $\\TRV$-objects, compatibility with transition maps, and uniqueness of the colimit isomorphism. Literature inputs are Tarski's quantifier elimination for $\\RCF$ and the eleven \\texttt{generalized-Euler} fields of \\texttt{Section4Literature} (van den Dries--Lewenberg, \\emph{T-convexity and tame extensions}; van den Dries, \\emph{T-convexity and tame extensions II} and \\emph{Tame topology and o-minimal structures}; Tyne, \\emph{T-Levels and T-Convexity}; Macpherson--Marker--Steinhorn, \\emph{Weakly o-minimal structures and real closed fields}).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.theorem_4_6",
+        "file": "section 4/MilnorSection4/PaperStatements41.lean",
+        "line": 664
+      },
+      {
+        "name": "MotivicMilnor.Section4.theorem_4_6_positive_integration",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 12356
+      },
+      {
+        "name": "MotivicMilnor.Section4.RealPuiseuxIntegrationAndEulerData",
+        "file": "section 4/MilnorSection4/ModelTransfer.lean",
+        "line": 9046
+      },
+      {
+        "name": "MotivicMilnor.Section4.realPuiseux_tconvex_integration_and_euler",
+        "file": "section 4/MilnorSection4/ModelTransfer.lean",
+        "line": 9489
+      }
+    ]
+  },
+  {
+    "id": "gen:Euler",
+    "label": "gen:Euler",
+    "section": 4,
+    "number": "Theorem 4.7",
+    "kind": "theorem",
+    "title": "",
+    "statement": "There are a generalized Euler characteristic and two specializations to $\\Z$:\n\\[\n\\chi^T_g, \\chi^T_b : \\ggk \\TVF_* \\xrightarrow{\\int^T} \\ggk \\TRV[*] / (\\bm P - 1) \\underset{\\bb E^T_{ b}}{\\overset{\\bb E^T_{g}}{\\rightrightarrows}} \\ggk \\TRES \\cong \\Z.\n\\]",
+    "proof": "Groupifying the semiring isomorphism $\\int_+^T$ of Theorem~\\ref{main:prop:tcon} turns the congruence $\\isp$ into the ideal $(\\bm P - 1)$ and produces the ring isomorphism\n\\[\n\\int^T : \\ggk\\TVF_* \\fun \\ggk\\TRV[*] / (\\bm P - 1).\n\\]\n\nBy Proposition~\\ref{prop:retr:TRES}, both $\\bb E_g^T$ and $\\bb E_b^T$ kill $\\bm P - 1$, so they descend to the quotient and compose with $\\int^T$ to give the specializations $\\chi_g^T$ and $\\chi_b^T$ into $\\ggk\\TRES \\cong \\Z$ (Remark~\\ref{expl:res}).",
+    "uses": [
+      "expl:res",
+      "prop:retr:TRES",
+      "main:prop:tcon"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "The Lean theorem \\texttt{theorem\\_4\\_7} states the factorization of \\texttt{chiTg} and \\texttt{chiTb} through \\texttt{ringIntegralT} and the descended retractions into \\texttt{KTRES}, identifies their compositions with \\texttt{Section4Literature.eK} with the integer-valued Euler characteristics, and additionally proves that \\texttt{chiTg} and \\texttt{chiTb} are distinct and are the only ring homomorphisms from $\\ggk\\TVF_*$ to $\\ggk\\TRES$. The literature inputs are those listed under Theorem~\\ref{main:prop:tcon}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.theorem_4_7",
+        "file": "section 4/MilnorSection4/PaperStatements41.lean",
+        "line": 729
+      },
+      {
+        "name": "MotivicMilnor.Section4.theorem_4_7_euler_characteristics",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 12506
+      },
+      {
+        "name": "MotivicMilnor.Section4.ringIntegralT",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 12470
+      },
+      {
+        "name": "MotivicMilnor.Section4.chiTg",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 12484
+      },
+      {
+        "name": "MotivicMilnor.Section4.chiTb",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 12490
+      }
+    ]
+  },
+  {
+    "id": "rem:MM",
+    "label": "rem:MM",
+    "section": 4,
+    "number": "Example 4.8",
+    "kind": "example",
+    "title": "",
+    "statement": "Let us compute the images of $[\\MM]$ under these two generalized Euler characteristics. To begin with, $\\int^T[\\MM] = [1] / (\\bm P - 1)$. Since $[1] + [\\A] = 0$ in $\\ggk \\TRES[1]$, we have\n\\[\n\\chi^T_g([\\MM]) = [1][\\A]^{-1} = -1 \\in (\\ggk \\TRES[*][[\\A]^{-1}])_0 \\cong \\ggk \\TRES.\n\\]\nSimilarly $\\chi^T_b([\\MM])=1$ in $(\\ggk \\TRES[*][[1]^{-1}])_0 \\cong \\ggk \\TRES$. Thus $\\chi^T_g([\\MM^+])= -1$ and $\\chi^T_b([\\MM^+])= 0$. It follows that, for any interval $(0,a]$ with $a \\in \\R^+$, by additivity, we have\n\\[\n\\chi^T_g([(0,a] \\mi \\MM^+])=1 \\dand \\chi^T_b([(0,a] \\mi \\MM^+])=0.\n\\]",
+    "proof": "Translating $\\MM$ to $1 + \\MM = \\bb L\\{1\\}$ gives $\\int^T[\\MM] = [1] / (\\bm P - 1)$. Since $[1] + [\\A] = 0$ in $\\ggk\\TRES[1]$, Proposition~\\ref{prop:retr:TRES} yields $\\chi_g^T([\\MM]) = [1][\\A]^{-1} = -1$ and $\\chi_b^T([\\MM]) = 1$.\n\nSplitting $\\MM = \\MM^- \\cup \\{0\\} \\cup \\MM^+$ as a disjoint union, where $\\MM^- \\cong \\MM^+$ by negation and $\\{0\\}$ maps to $1$ under both homomorphisms, gives $\\chi_g^T([\\MM^+]) = -1$ and $\\chi_b^T([\\MM^+]) = 0$. Finally, for any $a \\in \\R^+$, additivity on $(0, a]$ (whose class maps to $0$) yields\n\\[\n\\chi_g^T([(0, a] \\mi \\MM^+]) = 1 \\dand \\chi_b^T([(0, a] \\mi \\MM^+]) = 0.\n\\]",
+    "uses": [
+      "gen:Euler"
+    ],
+    "proof_uses": [
+      "prop:retr:TRES"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "The Lean statement \\texttt{example\\_4\\_8} verifies every identity both in \\texttt{KTRES} and in $\\Z$ via \\texttt{Section4Literature.eK}, including the degree-zero localization isomorphisms for inverting $[\\A]$ and $[1]$. The literature inputs are those listed under Theorem~\\ref{main:prop:tcon}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.example_4_8",
+        "file": "section 4/MilnorSection4/PaperStatements41.lean",
+        "line": 768
+      },
+      {
+        "name": "MotivicMilnor.Section4.example_4_8_maximal_ideal",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 13421
+      },
+      {
+        "name": "MotivicMilnor.Section4.maximalIdealTVF",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 13184
+      },
+      {
+        "name": "MotivicMilnor.Section4.posMaximalIdealTVF",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 13191
+      },
+      {
+        "name": "MotivicMilnor.Section4.halfOpenDiffPosMaximalIdealTVF",
+        "file": "section 4/MilnorSection4/TConvexIntegral.lean",
+        "line": 13205
+      }
+    ]
+  },
+  {
+    "id": "relate:Tcon:alg",
+    "label": "relate:Tcon:alg",
+    "section": 4,
+    "number": "Remark 4.9",
+    "kind": "remark",
+    "title": "",
+    "statement": "We can relate the isomorphism in Theorem~\\ref{main:prop:tcon} to the ``purely algebraic'' isomorphism in Theorem~\\ref{main:prop} via the following commutative diagram, extending (3.1) with $\\bb M = \\puR$:\n\\[\n\\begin{array}{ccccc}\n{\\ggk \\VF_{\\puR}} & \\stackrel{\\int_{\\puR}}{\\longrightarrow} & {\\ggk \\RV_{\\puR}[*] / (\\bm P - 1)} & \\stackrel{\\bb E_{b, \\puR}}{\\longrightarrow} & {\\sggk \\RES_{\\puR}}\\\\\n\\big\\downarrow & & \\big\\downarrow & & \\big\\downarrow\\\\\n{\\ggk \\TVF_*} & \\stackrel{\\int^T}{\\longrightarrow} & {\\ggk \\TRV[*] / (\\bm P - 1)} & \\stackrel{\\bb E^T_b}{\\longrightarrow} & {\\ggk \\TRES}\n\\end{array}\\tag{4.1}\n\\]\nwhere the vertical arrows are all induced by the subcategory functors. If $\\bb E_{b, \\puR}$, $\\bb E^T_b$ are replaced by $\\bb E_{g, \\puR}$, $\\bb E^T_g$ then the diagram still commutes, and extends (3.1) with $\\bb E_{g}$, $\\bb E_{g, \\puR}$ instead of $\\bb E_{b}$, $\\bb E_{b, \\puR}$.\n\nTo see this, note first that the left square commutes, since an isomorphism $A \\cong \\bb L \\bm U$ in $\\VF_{\\puR}$ is an isomorphism in $\\TVF_*$. For the right square, since $\\Psi_{\\puR}$ is surjective, it is enough to consider the elements $x \\otimes [I]$ with $x \\in \\ggk \\RES_{\\puR}[k]$ and $I$ a set in $\\Gamma^l$, where $\\Gamma$ is the traditional value group, as in \\S3. Write $\\chi(x)$ for the image of $x$ in $\\ggk \\TRES \\cong \\Z$. The image of $x \\otimes [I]$ in $\\ggk \\TRV[*]$ is $x \\otimes [I_T]$, where $I_T$ is the preimage of $I$ in the $l$-th power of the signed value group of Notation~\\ref{TG:euler}.\n\nIn [Yin], the Euler characteristics of the signed value group are induced by those of the traditional one through the double cover, sign component by sign component (see the paragraphs around [Yin, Lemma~4.22]). Each of the $2^l$ sign components of $I_T$ is thereby carried onto $I$, up to the inversion $\\gamma \\efun -\\gamma$, which does not change $\\chi_g$ and $\\chi_b$. Hence\n\\[\n\\chi_b(I_T) = 2^l \\chi_b(I) \\dand \\chi_g(I_T) = 2^l \\chi_g(I).\n\\]\nIn $\\ggk \\TRES \\cong \\Z$, the classes $[\\G_m]$ and $[\\A]$ become $-2$ and $-1$. So Propositions~\\ref{base:Eb:Eg} and~\\ref{prop:retr:TRES} give\n\\[\n\\begin{aligned}\n\\bb E^T_b(x \\otimes [I_T]) &= (-1)^l 2^l \\chi_b(I)\\, \\chi(x) = \\chi_b(I)\\, \\chi(x)\\, (-2)^l, \\\\\n\\bb E^T_g(x \\otimes [I_T]) &= (-1)^k 2^l \\chi_g(I)\\, \\chi(x) = \\chi_g(I)\\, \\chi(x)\\, (-2)^l (-1)^{-(k+l)},\n\\end{aligned}\n\\]\nand the right-hand sides are the images of $\\bb E_{b, \\puR}(x \\otimes [I])$ and $\\bb E_{g, \\puR}(x \\otimes [I])$.",
+    "proof": "The left square of~(4.1) commutes because any isomorphism $A \\cong \\bb L \\bm U$ in $\\VF_{\\puR}$ remains an isomorphism in $\\TVF_*$.\n\nFor the right square, surjectivity of $\\Psi_{\\puR}$ (from Proposition~\\ref{red:D:iso}) reduces to generators $x \\otimes [I]$ with $x \\in \\ggk\\RES_{\\puR}[k]$ and $I \\sub \\Gamma^l$, which map to $x \\otimes [I_T]$ where $I_T$ is the preimage of $I$ in the $l$-th power of the signed value group of Notation~\\ref{TG:euler}. Each of the $2^l$ sign components of $I_T$ maps onto $I$ up to sign inversion, which preserves $\\chi_b$ and $\\chi_g$, yielding\n\\[\n\\chi_b(I_T) = 2^l \\chi_b(I) \\dand \\chi_g(I_T) = 2^l \\chi_g(I).\n\\]\n\nIn $\\ggk\\TRES \\cong \\Z$ (Remark~\\ref{expl:res}), $[\\G_m]$ and $[\\A]$ map to $-2$ and $-1$. Comparing Proposition~\\ref{base:Eb:Eg} and Proposition~\\ref{prop:retr:TRES} on $x \\otimes [I]$ and $x \\otimes [I_T]$ then gives commutativity of the right square for both $\\bb E_b$ and $\\bb E_g$, and hence the extension of~(3.1).",
+    "uses": [
+      "main:prop",
+      "def:hen:cat",
+      "prop:retr:TRES",
+      "main:prop:tcon",
+      "gen:Euler"
+    ],
+    "proof_uses": [
+      "base:Eb:Eg",
+      "red:D:iso",
+      "TG:euler",
+      "expl:res"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "In \\texttt{Remark49Values}, Lean proves the value-group identities $\\chi_b(I_T) = 2^l \\chi_b(I)$ and $\\chi_g(I_T) = 2^l \\chi_g(I)$ by a different route from the paper: on the ordinary value-group chart ring, both sides are compared with the ordinary Euler evaluation at parameter $2$, which agrees with them on $\\{1\\}$ and $(1, \\infty)$ and hence everywhere by bijection invariance and boundary-stack decomposition. Given integration and retraction data, the vertical maps, the double-cover identities, diagram~(4.1), and its pasting below~(3.1) require no extra hypotheses. Only the existence of the data and \\texttt{Section4Literature.eK} uses the literature inputs listed under Theorem~\\ref{main:prop:tcon}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.remark_4_9",
+        "file": "section 4/MilnorSection4/PaperStatements41.lean",
+        "line": 823
+      },
+      {
+        "name": "MotivicMilnor.Section4.traceVFToTVF",
+        "file": "section 4/MilnorSection4/Remark49Maps.lean",
+        "line": 2418
+      },
+      {
+        "name": "MotivicMilnor.Section4.remark_4_9_values",
+        "file": "section 4/MilnorSection4/Remark49Values.lean",
+        "line": 1225
+      },
+      {
+        "name": "MotivicMilnor.Section4.remark_4_9_diagram_bounded'",
+        "file": "section 4/MilnorSection4/Remark49Values.lean",
+        "line": 1254
+      },
+      {
+        "name": "MotivicMilnor.Section4.remark_4_9_diagram_geometric'",
+        "file": "section 4/MilnorSection4/Remark49Values.lean",
+        "line": 1268
+      }
+    ]
+  },
+  {
+    "id": "eu:add",
+    "label": "eu:add",
+    "section": 4,
+    "number": "Remark 4.10",
+    "kind": "remark",
+    "title": "",
+    "statement": "The Euler characteristic coming from, say, the singular cohomology on semialgebraic sets, is not additive in general. It is however the case if one restricts to varieties over $\\C$, for which it actually coincides with $\\chi^{BM}$.",
+    "proof": null,
+    "uses": [],
+    "proof_uses": [],
+    "lean_status": "not formalized",
+    "scope_note": "Not formalized in Lean; neither singular cohomology nor Borel--Moore homology of semialgebraic sets is developed, and the formalization works throughout with the \\omin-minimal Euler characteristic \\texttt{ominimalEuler}.",
+    "declarations": []
+  },
+  {
+    "id": "nota:top:mil",
+    "label": "nota:top:mil",
+    "section": 4,
+    "number": "Notation 4.11",
+    "kind": "notation",
+    "title": "",
+    "statement": "Let $X$, $f$, and $z$ be as in \\S~3.4.\nRecall that the (positive) closed topological Milnor fiber is instantiated by \\LT-definable sets (in $\\R$) of the form\n\\[\n\\bar F_{a,r} = \\set{x\\in X(\\R) \\given \\norm{x-z} \\leq r \\text{ and } f(x) =a }, \\quad 0<a \\ll r \\ll 1,\n\\]\nwhere, replacing $X$ by an affine open neighborhood of $z$ in some $\\A^N$, $\\norm{} : \\VF^N \\fun \\VF$ denotes the Euclidean norm, and also its restriction to $\\R^N$. The (positive) open topological Milnor fiber is similarly instantiated by \\LT-definable sets $F_{a,r}$, but with $\\norm{x-z} \\leq r$ replaced by $\\norm{x-z} < r$.\n\nFix a $t\\in \\MM^+$. For each $r\\in \\VF^+$, the set $\\bar{\\mdl F}_r$ is defined as $\\bar F_{a,r}$, but with $X(\\R)$ replaced by $X(\\VF)$ and $a$ by $t$ (since $t$ does not vary anymore, we drop it from the notation); similarly for $\\mdl F_r$. Let\n\\[\n\\partial \\bar{\\mdl F}_r = \\bar{\\mdl F}_r \\mi \\mdl F_r = \\set{x \\in X(\\VF) \\given \\norm{x-z} = r \\text{ and } f(x)=t }.\n\\]\nSet $\\mdl F = \\bigcap_{r\\in \\UU^+} \\bar{\\mdl F}_r = \\bigcap_{r\\in \\UU^+} \\mdl F_r$, where $\\UU = \\OO \\mi \\MM$, or equivalently,\n\\[\n\\mdl F = \\set{x \\in X(\\OO) \\given \\norm{x-z} \\in \\MM \\text{ and } f(x)=t }.\n\\]\nSince $\\OO$ is the convex hull of $\\R$, we can also write $\\mdl F = \\bigcap_{r\\in \\R^+} \\bar{\\mdl F}_r = \\bigcap_{r\\in \\R^+} \\mdl F_r$. Note that $\\mdl F$ is definable but is in general not \\LT-definable.",
+    "proof": null,
+    "uses": [
+      "exam:RtQ"
+    ],
+    "proof_uses": [],
+    "lean_status": "partial",
+    "scope_note": "The variety $X$, function $f$, and point $z$ are encoded by a polynomial germ chart \\texttt{GermChart} centered at $z = 0$ in $\\A^N$, norm conditions are written with the squared Euclidean norm \\texttt{sqNorm}, and the fixed positive infinitesimal $t \\in \\MM^+$ is specialized to the uniformizer \\texttt{puiseuxUniformizer}. The theorem \\texttt{notation\\_4\\_11} proves semialgebraicity of $\\bar F_{a,r}$, $F_{a,r}$, $\\bar{\\mdl F}_r$, $\\mdl F_r$, and $\\partial\\bar{\\mdl F}_r$, all five characterizations of $\\mdl F$, and $\\TCVF$-definability of $\\mdl F$, unconditionally. The final remark that $\\mdl F$ is in general not \\LT{}-definable is not formalized.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.notation_4_11",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 214
+      },
+      {
+        "name": "MotivicMilnor.Section4.closedRealMilnorFiber",
+        "file": "section 4/MilnorSection4/TopologicalMilnor.lean",
+        "line": 1193
+      },
+      {
+        "name": "MotivicMilnor.Section4.openRealMilnorFiber",
+        "file": "section 4/MilnorSection4/TopologicalMilnor.lean",
+        "line": 1199
+      },
+      {
+        "name": "MotivicMilnor.Section4.boundaryPuiseuxMilnorFiber",
+        "file": "section 4/MilnorSection4/TopologicalMilnor.lean",
+        "line": 1251
+      },
+      {
+        "name": "MotivicMilnor.Section4.infinitesimalMilnorFiber",
+        "file": "section 4/MilnorSection4/TopologicalMilnor.lean",
+        "line": 1353
+      }
+    ]
+  },
+  {
+    "id": "propF",
+    "label": "propF",
+    "section": 4,
+    "number": "Proposition 4.12",
+    "kind": "proposition",
+    "title": "",
+    "statement": "The \\omin-minimal Euler characteristic $\\chi([\\bar F_{a,r}])$ of the closed topological Milnor fiber is equal to $\\chi^T_b ([\\mdl F])$. Similarly, for the open topological Milnor fiber $F_{a,r}$, we have $\\chi([F_{a,r}]) = \\chi_g^T ([\\mdl F])$.",
+    "proof": "By the proof of Lemma~\\ref{lem:hardt}, its identities hold for all $r \\in \\UU^+$ below a threshold $d \\notin \\MM^+$, so we may choose $r \\in \\R^+$ with $r < d$ small enough that $\\bar F_{a,r}$ and $F_{a,r}$ represent the closed and open topological Milnor fibers for all sufficiently small $a \\in \\R^+$. By Lemma~\\ref{lem:same:Euler}, it suffices to prove $\\chi_b^T([\\mdl F]) = \\chi([\\bar{\\mdl F}_r])$ and $\\chi_g^T([\\mdl F]) = \\chi([\\mdl F_r])$.\n\nSince $\\chi_b^T$ and $\\chi_g^T$ agree with $\\chi$ on \\LT{}-definable sets (via Remark~\\ref{expl:res}), applying them to the first identity of Lemma~\\ref{lem:hardt} and substituting the values of Example~\\ref{rem:MM} on $(0, r] \\mi \\MM^+$ gives\n\\[\n\\chi_b^T([\\mdl F]) = \\chi([\\bar{\\mdl F}_r]) \\dand \\chi_g^T([\\mdl F]) = \\chi([\\bar{\\mdl F}_r]) - \\chi([\\partial\\bar{\\mdl F}_r]).\n\\]\nBy additivity of $\\chi$, the second right-hand side equals $\\chi([\\mdl F_r])$.",
+    "uses": [
+      "gen:Euler",
+      "nota:top:mil"
+    ],
+    "proof_uses": [
+      "lem:hardt",
+      "lem:same:Euler",
+      "rem:MM",
+      "expl:res"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "The condition $0 < a \\ll r \\ll 1$ is expressed by nested real thresholds $0 < r < r_0$ and $0 < a < a_0$, for an arbitrary \\texttt{GermChart} with $t$ fixed as \\texttt{puiseuxUniformizer}, and the equalities hold for every choice of integration and retraction data. The literature inputs are those listed under Theorem~\\ref{main:prop:tcon}, and semialgebraic cell decomposition, Euler characteristic existence, and trivialization (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapters~3, 4, and~9).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.proposition_4_12",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 274
+      },
+      {
+        "name": "MotivicMilnor.Section4.proposition_4_12",
+        "file": "section 4/MilnorSection4/TopologicalMilnor.lean",
+        "line": 2121
+      },
+      {
+        "name": "MotivicMilnor.Section4.ominimalEuler",
+        "file": "section 4/MilnorSection4/SemialgebraicEuler.lean",
+        "line": 1428
+      },
+      {
+        "name": "MotivicMilnor.Section4.infinitesimalMilnorFiberClass",
+        "file": "section 4/MilnorSection4/TopologicalMilnor.lean",
+        "line": 1506
+      }
+    ]
+  },
+  {
+    "id": "lem:hardt",
+    "label": "lem:hardt",
+    "section": 4,
+    "number": "Lemma 4.13",
+    "kind": "lemma",
+    "title": "",
+    "statement": "If $r\\in \\UU^+$ is sufficiently small then, in $\\ggk \\TVF_*$,\n\\[\n[\\mdl F] = [\\bar{\\mdl F}_r]-[(0,r]\\mi \\MM^+][\\partial \\bar{\\mdl F}_r] = [\\mdl F_r]-[(0,r)\\mi \\MM^+][\\partial \\bar{\\mdl F}_r].\n\\]",
+    "proof": "The second equality follows directly from the first since $\\bar{\\mdl F}_r$ is the disjoint union of $\\mdl F_r$ and $\\partial\\bar{\\mdl F}_r$.\n\nFor the first equality, view $A = \\bigcup_{r \\in \\VF^+} r \\times \\partial\\bar{\\mdl F}_r$ as an \\LT{}-definable fibration over $\\VF^+$ and apply \\omin-minimal trivialization (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapter~9) to obtain a finite partition of $\\VF^+$ into points and open intervals over which $A$ is \\LT{}-definably trivial. Let $(c, d)$ be the open interval of the partition with $c \\in \\MM$ (or $c = 0$) and $d \\notin \\MM$ (or $d = \\infty$), and pick $a \\in (c, d) \\cap \\MM^+$ and $b \\in (c, d) \\cap \\UU^+$.\n\nTriviality over $[a, b]$ provides an \\LT{}-definable homeomorphism\n\\[\nh : [a, b] \\times \\partial\\bar{\\mdl F}_b \\fun \\bigcup_{r \\in [a, b]} r \\times \\partial\\bar{\\mdl F}_r\n\\]\ncompatible with the projections onto $[a, b]$. Restricting $h$ gives a definable bijection between $\\bar{\\mdl F}_b \\mi \\mdl F$ and $((0, b] \\mi \\MM^+) \\times \\partial\\bar{\\mdl F}_b$, so additivity in $\\ggk\\TVF_*$ yields the claim for $r = b$.",
+    "uses": [
+      "nota:top:mil"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "For every \\texttt{GermChart} (with $t$ fixed as \\texttt{puiseuxUniformizer}), Lean proves that there is a positive real threshold $s$ such that both identities hold for every positive $r \\notin \\MM$ with $r < s$ (equivalently, every $r \\in \\UU^+$ with $r < s$). The only literature input is semialgebraic trivialization of one-parameter families in bijection form (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapter~9, (1.2)), which suffices in place of a homeomorphism.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.lemma_4_13",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 297
+      },
+      {
+        "name": "MotivicMilnor.Section4.lemma_4_13",
+        "file": "section 4/MilnorSection4/TopologicalMilnor.lean",
+        "line": 1634
+      },
+      {
+        "name": "MotivicMilnor.Section4.SemialgebraicTrivialization",
+        "file": "section 4/MilnorSection4/Trivialization.lean",
+        "line": 358
+      },
+      {
+        "name": "MotivicMilnor.Section4.defTInclusion",
+        "file": "section 4/MilnorSection4/DefT.lean",
+        "line": 481
+      }
+    ]
+  },
+  {
+    "id": "lem:same:Euler",
+    "label": "lem:same:Euler",
+    "section": 4,
+    "number": "Lemma 4.14",
+    "kind": "lemma",
+    "title": "",
+    "statement": "Let $r \\in \\R^+$. If $a \\in \\R^+$ is sufficiently small with respect to $r$ then $\\chi([\\bar F_{a,r}]) = \\chi([\\bar{\\mdl F}_r])$ and $\\chi( [F_{a,r}]) = \\chi([\\mdl F_r])$.",
+    "proof": "Apply \\omin-minimal trivialization in $\\R$ (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapter~9) to the family $(\\bar F_{a,r})_{a \\in \\R^+}$ to obtain $0 < a_1 < a_0$ in $\\R^+$ and a semialgebraic homeomorphism\n\\[\nh : (0, a_0) \\times \\bar F_{a_1, r} \\fun \\bigcup_{a \\in (0, a_0)} a \\times \\bar F_{a, r}\n\\]\nover $(0, a_0)$.\n\nSince $\\RCF$ is model complete, $\\R$ is an elementary substructure of $\\mdl R$, so the same formulas define a trivialization in $\\mdl R$ over $(0, a_0)$. Because $t \\in (0, a_0)$ in $\\mdl R$, the fiber over $t$ gives a definable bijection from $\\bar F_{a_1, r}(\\mdl R)$ onto $\\bar{\\mdl F}_r$.\n\nInvariance of $\\chi$ under definable bijections and preservation of cell decompositions from $\\R$ to $\\mdl R$ yield\n\\[\n\\chi([\\bar F_{a, r}]) = \\chi([\\bar F_{a_1, r}]) = \\chi([\\bar F_{a_1, r}(\\mdl R)]) = \\chi([\\bar{\\mdl F}_r])\n\\]\nfor all $a \\in (0, a_0)$, and the open case follows identically.",
+    "uses": [
+      "nota:top:mil"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Stated for every \\texttt{GermChart} with $t$ fixed as \\texttt{puiseuxUniformizer}, comparing \\texttt{Section4Literature.ominimalEuler} over $\\R$ and over $\\puR$. Literature inputs are Tarski's quantifier elimination for real closed fields (Tarski, \\emph{A decision method for elementary algebra and geometry}; Bochnak--Coste--Roy, \\emph{Real Algebraic Geometry}, Chapter~2) and semialgebraic cell decomposition, Euler characteristic existence, and trivialization in bijection form (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapters~3, 4, and~9).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.lemma_4_14",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 317
+      },
+      {
+        "name": "MotivicMilnor.Section4.lemma_4_14",
+        "file": "section 4/MilnorSection4/TopologicalMilnor.lean",
+        "line": 2015
+      },
+      {
+        "name": "MotivicMilnor.Section4.ominimalEuler_family_real_eq_realPuiseux",
+        "file": "section 4/MilnorSection4/Trivialization.lean",
+        "line": 1021
+      },
+      {
+        "name": "MotivicMilnor.Section4.realToRealPuiseuxBaseChange",
+        "file": "section 4/MilnorSection4/SemialgebraicEuler.lean",
+        "line": 2192
+      }
+    ]
+  },
+  {
+    "id": "thmX",
+    "label": "thmX",
+    "section": 4,
+    "number": "Theorem 4.15",
+    "kind": "theorem",
+    "title": "",
+    "statement": "We can recover the Euler characteristics of the closed and the open topological Milnor fibers by applying $\\chi_b^T$, $\\chi_g^T$ to $\\mdl X^{1}$. More precisely,\n\\[\n\\chi_b^T ([\\mdl X^{1}]) = \\chi([\\bar{F}_{a,r}]) \\dand \\chi_g^T ([\\mdl X^{1}]) = -\\chi([F_{a,r}]).\n\\]",
+    "proof": "By Lemma~\\ref{recov:top:euler}, $\\int^T[\\mdl X^1] = [1]\\int^T[\\mdl F]$ in $\\ggk\\TRV[*] / (\\bm P - 1)$. Applying $\\bb E_b^T$ and $\\bb E_g^T$ and using $\\bb E_b^T([1]) = 1$ and $\\bb E_g^T([1]) = -1$ (Proposition~\\ref{prop:retr:TRES}) yields\n\\[\n\\chi_b^T([\\mdl X^1]) = \\chi_b^T([\\mdl F]) \\dand \\chi_g^T([\\mdl X^1]) = -\\chi_g^T([\\mdl F]).\n\\]\nSubstituting Proposition~\\ref{propF} gives the two equalities.",
+    "uses": [
+      "gen:Euler",
+      "nota:top:mil",
+      "comp:real:non"
+    ],
+    "proof_uses": [
+      "recov:top:euler",
+      "propF",
+      "prop:retr:TRES"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "The theorem \\texttt{theorem\\_4\\_15} records the squared-norm description of $\\mdl X^1$, its identification under \\texttt{traceVFToTVF} with Section~3's \\texttt{realMilnorVFObject} for an \\'etale chart, and the equalities with $\\chi([\\bar F_{a,r}])$ and $-\\chi([F_{a,r}])$ for $0 < a \\ll r \\ll 1$ and every choice of integration and retraction data. The literature inputs are those listed under Theorem~\\ref{main:prop:tcon}, and semialgebraic cell decomposition, Euler characteristic existence, and trivialization (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapters~3, 4, and~9).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.theorem_4_15",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 338
+      },
+      {
+        "name": "MotivicMilnor.Section4.theorem_4_15",
+        "file": "section 4/MilnorSection4/MilnorFiberT.lean",
+        "line": 669
+      },
+      {
+        "name": "MotivicMilnor.Section4.realNonarchimedeanMilnorFiber",
+        "file": "section 4/MilnorSection4/MilnorFiberT.lean",
+        "line": 311
+      },
+      {
+        "name": "MotivicMilnor.Section4.realNonarchimedeanMilnorFiberClass",
+        "file": "section 4/MilnorSection4/MilnorFiberT.lean",
+        "line": 439
+      },
+      {
+        "name": "MotivicMilnor.Section4.traceVFToTVF_realMilnorVFObject",
+        "file": "section 4/MilnorSection4/MilnorFiberT.lean",
+        "line": 804
+      }
+    ]
+  },
+  {
+    "id": "recov:top:euler",
+    "label": "recov:top:euler",
+    "section": 4,
+    "number": "Lemma 4.16",
+    "kind": "lemma",
+    "title": "",
+    "statement": "In $\\ggk \\TRV[*] / (\\bm P - 1)$, $\\int^T [\\mdl X^{1}] = [1]\\int^T [\\mdl F]$.",
+    "proof": "Adapt Lemma~\\ref{fib:disc} and its proof to the $T$-convex setting, replacing $\\int$, Theorem~\\ref{main:prop}, and quantifier elimination in $\\ACVF$ by $\\int^T$, Theorem~\\ref{main:prop:tcon}, and quantifier elimination in $\\TCVF$ (Yin, Remark~2.27). Apply the adapted lemma with $B = \\R$, $a_0 = t$, and $f$ restricted to\n\\[\nY = \\set{x \\in X(\\OO) \\given \\norm{x - z} \\in \\MM},\n\\]\nso that $f^{-1}(\\rv(t)^\\sharp) = \\mdl X^1$ and $f^{-1}(t) = \\mdl F$.\n\nTo verify condition~(ii), observe that for every $a \\in \\rv(t)^\\sharp$ and every $c \\in \\R$ we have $\\rv(t - c) = \\rv(a - c)$. By Yin, Lemmas~2.22 and~2.20, the identity on the substructure generated by $\\R$ extends to an immediate isomorphism sending $t$ to $a$, and then to an automorphism of a saturated elementary extension of $\\puR$ fixing $\\RV$ pointwise. Hence every formula over $\\R \\cup \\RV$ satisfied by $t$ is also satisfied by $a$, giving the identity.",
+    "uses": [
+      "gen:Euler",
+      "nota:top:mil",
+      "comp:real:non"
+    ],
+    "proof_uses": [
+      "fib:disc",
+      "main:prop",
+      "main:prop:tcon"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "The Lean proof in \\texttt{MilnorFiberT} takes a different route from the paper: instead of repeating Lemma~\\ref{fib:disc} inside $\\TCVF$, it applies Lemma~\\ref{fib:disc} in the algebraic setting over $\\R\\dpar t$ (with $B = \\R$ and $a_0 = t$), transports the resulting identity $[\\mdl X^1] = [\\MM][\\mdl F]$ to $\\ggk\\TVF_*$ along \\texttt{traceVFToTVF}, and applies $\\int^T$ using $\\int^T[\\MM] = [1]/(\\bm P - 1)$. Given \\texttt{RealPuiseuxIntegrationAndEulerData}, both $[\\mdl X^1] = [\\MM][\\mdl F]$ and $\\int^T[\\mdl X^1] = [1]\\int^T[\\mdl F]$ are unconditional for every \\texttt{GermChart}. Only the existence of integration data uses the literature inputs listed under Theorem~\\ref{main:prop:tcon}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.lemma_4_16",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 380
+      },
+      {
+        "name": "MotivicMilnor.Section4.lemma_4_16",
+        "file": "section 4/MilnorSection4/MilnorFiberT.lean",
+        "line": 638
+      },
+      {
+        "name": "MotivicMilnor.Section4.realNonarchimedeanMilnorFiberClass_eq_mul",
+        "file": "section 4/MilnorSection4/MilnorFiberT.lean",
+        "line": 618
+      }
+    ]
+  },
+  {
+    "id": "recov:xb:xg",
+    "label": "recov:xb:xg",
+    "section": 4,
+    "number": "Remark 4.17",
+    "kind": "remark",
+    "title": "",
+    "statement": "Composing the two diagrams (3.1), (4.1) together, we recover the real motivic Milnor fiber of $f$ as $\\Vol_{\\puR}([\\mdl X^{1}])$ and its Euler characteristic as $\\chi^T_b([\\mdl X^{1}])$. In parallel with [Hrushovski--Loeser, Remark~8.5.5], the latter, by the preceding discussion, is equal to the (Borel-Moore) Euler characteristic of the closed topological Milnor fiber of $f$. This result has been previously obtained in [Comte--Fichou, Theorem 4.12], whose method involves a heavy dosage of resolution of singularities.\n\nWe have also recovered the Euler characteristic of the open topological Milnor fiber of $f$ (up to sign) from $\\mdl X^{1}$ (for another method, see [Comte--Fichou, Remark 4.10]), but this happens solely in the \\T-convex environment and, unlike the closed topological Milnor fiber, whether it comes from a geometric object, dual to $\\Vol_{\\puR}([\\mdl X^{1}])$ in some sense, or not, is unclear; see Remark~\\ref{g:comm:alm}. The following equality might be a faint trace of this perceived duality.",
+    "proof": "Composing diagrams~(3.1) and~(4.1) (Remark~\\ref{relate:Tcon:alg}) with the identity $\\mathscr S^1 = \\Vol_{\\puR}([\\mdl X^1])$ of Remark~\\ref{comp:real:non} sends the real motivic Milnor fiber to $\\chi_b^T([\\mdl X^1])$ in $\\ggk\\TRES \\cong \\Z$. By Theorem~\\ref{thmX}, this equals the Euler characteristic $\\chi([\\bar F_{a,r}])$ of the closed topological Milnor fiber (which coincides with the Borel--Moore Euler characteristic on semialgebraic sets), while $\\chi_g^T([\\mdl X^1]) = -\\chi([F_{a,r}])$ recovers the Euler characteristic of the open fiber up to sign.",
+    "uses": [
+      "relate:Tcon:alg",
+      "thmX",
+      "comp:real:non",
+      "g:comm:alm"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Borel--Moore homology is not formalized in Lean, so $\\chi$ is the \\omin-minimal Euler characteristic \\texttt{ominimalEuler} (and \\texttt{kRVarEuler} on $\\ggk\\RVar$, compatible with~(4.1) via \\texttt{kRVarEuler\\_comp\\_ThetaPuR}). For every \\'etale \\texttt{GermChart} and all integration data, \\texttt{remark\\_4\\_17} proves $\\mathscr S^1 = \\Vol_{\\puR}([\\mdl X^1])$ and equates $\\chi(\\mathscr S^1)$ with $\\chi_b^T([\\mdl X^1])$ and $\\chi([\\bar F_{a,r}])$, together with the geometric counterpart equating the localized Euler characteristic of $\\Vol_{\\puR, g}([\\mdl X^1])$ with $\\chi_g^T([\\mdl X^1])$ and $-\\chi([F_{a,r}])$; the remark's open question on a dual geometric object is informal commentary. The literature inputs are those listed under Theorem~\\ref{main:prop:tcon}, and semialgebraic cell decomposition, Euler characteristic existence, and trivialization (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapters~3, 4, and~9).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.remark_4_17",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 403
+      },
+      {
+        "name": "MotivicMilnor.Section4.remark_4_17",
+        "file": "section 4/MilnorSection4/Remark417.lean",
+        "line": 101
+      },
+      {
+        "name": "MotivicMilnor.Section4.remark_4_17_bounded",
+        "file": "section 4/MilnorSection4/Remark417.lean",
+        "line": 61
+      },
+      {
+        "name": "MotivicMilnor.Section4.remark_4_17_geometric",
+        "file": "section 4/MilnorSection4/Remark417.lean",
+        "line": 81
+      },
+      {
+        "name": "MotivicMilnor.Section4.kRVarEuler_comp_ThetaPuR",
+        "file": "section 4/MilnorSection4/ThetaCompatibility.lean",
+        "line": 156
+      }
+    ]
+  },
+  {
+    "id": "link:open:closed",
+    "label": "link:open:closed",
+    "section": 4,
+    "number": "Corollary 4.18",
+    "kind": "corollary",
+    "title": "",
+    "statement": "$\\chi([\\bar{F}_{a,r}]) = (-1)^{d-1} \\chi([F_{a,r}])$.",
+    "proof": "The set $\\mdl X$ is proper invariant and open in $X(\\VF)$ with $X$ nonsingular of dimension $d$, so it is empty or of $\\VF$-dimension $d$. Formula~(2.6) (Remark~\\ref{eg:eb:differ}) therefore gives\n\\[\n\\bb E_g\\Big(\\int[\\mdl X]\\Big) = \\bb E_b\\Big(\\int[\\mdl X]\\Big)[\\A]^{-d}.\n\\]\n\nPassing to $\\puR$ via~(3.1) and then to $\\ggk\\TRES \\cong \\Z$ via~(4.1) (Remark~\\ref{relate:Tcon:alg}), where $[\\A] \\efun -1$, yields\n\\[\n\\chi_g^T([\\mdl X^1]) = (-1)^d \\chi_b^T([\\mdl X^1]).\n\\]\nApplying Theorem~\\ref{thmX} converts this to $-\\chi([F_{a,r}]) = (-1)^d \\chi([\\bar F_{a,r}])$, which rearranges to the desired equality.",
+    "uses": [
+      "nota:top:mil"
+    ],
+    "proof_uses": [
+      "eg:eb:differ",
+      "relate:Tcon:alg",
+      "thmX"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "Stated for every \\'etale \\texttt{GermChart} of dimension $d$ and sufficiently small $0 < a \\ll r \\ll 1$, together with the intermediate relation $\\chi_g^T([\\mdl X^1]) = (-1)^d \\chi_b^T([\\mdl X^1])$. The exponent $d - 1$ uses natural-number subtraction \\texttt{C.dim - 1}, which agrees for $d \\geq 1$; when $d = 0$, both fibers are empty so both sides vanish. The literature inputs are those listed under Theorem~\\ref{main:prop:tcon}, and semialgebraic cell decomposition, Euler characteristic existence, and trivialization (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapters~3, 4, and~9).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.corollary_4_18",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 439
+      },
+      {
+        "name": "MotivicMilnor.Section4.corollary_4_18",
+        "file": "section 4/MilnorSection4/Remark417.lean",
+        "line": 43
+      },
+      {
+        "name": "MotivicMilnor.Section4.eK_chiTg_realNonarchimedeanMilnorFiber_eq",
+        "file": "section 4/MilnorSection4/Remark417.lean",
+        "line": 31
+      }
+    ]
+  },
+  {
+    "id": "s4-19",
+    "label": null,
+    "section": 4,
+    "number": "Example 4.19",
+    "kind": "example",
+    "title": "",
+    "statement": "Consider the polynomial function $f(x,y)=x^py^q$ on the affine plane, where $p,q \\in \\Z^+$, and take $z$ to be the origin. Let $m = \\gcd(p, q)$. Write $p' = p/m$, $q' = q/m$ and choose $c, d \\in \\Z$ with $p'd - q'c = 1$. Then the assignment $(x, y) \\efun (x^{p'}y^{q'}, x^c y^d)$, with inverse $(x, y) \\efun (x^d y^{-q'}, x^{-c}y^{p'})$, gives a definable bijection between $\\mdl X^1$ and\n\\[\n\\set{(x,y)\\in (\\VF^\\times)^2 \\given \\rv(x^m) =\\rv(t) \\tand c/(mp') <\\vv(y) < d/(mq')},\n\\]\nwhich means that the integral $\\int_{\\puR}[\\mdl X^1]$ works out, modulo $(\\bm P - 1)$, at\n\\[\n[\\{x^m=\\rv (t)\\}] \\otimes [(c/(mp'), d/(mq'))] \\in \\ggk \\RES_{\\puR}[1] \\otimes \\ggk \\Gamma_{\\puR}[1].\n\\]\nSo, in $\\ggk \\RVar[[\\A]^{-1}]$, we have\n\\[\n\\Vol_{\\puR,b} ([\\mdl X^1])=-[\\G_m][\\{x^m=1\\}] \\dand \\Vol_{\\puR,g} ([\\mdl X^1])=-[\\G_m][\\{x^m=1\\}][\\A]^{-2},\n\\]\nwhere the extra letters in the subscripts indicate which Euler characteristic is being used. Set $m'=1$ if $m$ is odd and $m'=2$ if $m$ is even. Then $\\chi_b^T ([\\mdl X^{1}]) = 2m'$ is the Euler characteristic of the closed topological Milnor fiber and $- \\chi_g^T ([\\mdl X^{1}])=-2m' $ is the Euler characteristic of the open topological Milnor fiber.",
+    "proof": "Since $p'$ and $q'$ are coprime, choosing $c, d \\in \\Z$ with $p'd - q'c = 1$ produces an invertible monomial change of coordinates $(x, y) \\efun (x^{p'} y^{q'}, x^c y^d)$ carrying $\\mdl X^1$ onto the set where $\\rv(x^m) = \\rv(t)$ and $c/(mp') < \\vv(y) < d/(mq')$. Reading off the integral in $\\ggk\\RV_{\\puR}[*] / (\\bm P - 1)$ gives\n\\[\n\\int_{\\puR}[\\mdl X^1] / (\\bm P - 1) = [\\{x^m = \\rv(t)\\}] \\otimes [(c/(mp'), d/(mq'))].\n\\]\n\nBecause the bounded open interval $(c/(mp'), d/(mq'))$ has $\\chi_b = \\chi_g = -1$, applying $\\bb E_{b, \\puR}$ and $\\bb E_{g, \\puR}$ (Proposition~\\ref{base:Eb:Eg}) followed by $\\Theta_{\\puR}$ yields $\\Vol_{\\puR, b}([\\mdl X^1])$ and $\\Vol_{\\puR, g}([\\mdl X^1])$. Passing to $\\ggk\\TRES \\cong \\Z$ via Remark~\\ref{relate:Tcon:alg} (with $[\\G_m] \\efun -2$, $[\\A] \\efun -1$, and $[\\{x^m = 1\\}] \\efun m'$) gives $\\chi_b^T([\\mdl X^1]) = 2m'$ and $\\chi_g^T([\\mdl X^1]) = 2m'$, so Theorem~\\ref{thmX} identifies $2m'$ and $-2m'$ with the Euler characteristics of the closed and open topological Milnor fibers.",
+    "uses": [
+      "def:hen:cat",
+      "comp:real:non",
+      "gen:Euler",
+      "nota:top:mil"
+    ],
+    "proof_uses": [
+      "base:Eb:Eg",
+      "relate:Tcon:alg",
+      "thmX"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "The Lean proof in \\texttt{Example419} computes $\\chi_b^T([\\mdl X^1])$ and $\\chi_g^T([\\mdl X^1])$ directly in $\\TVF_*$ by transporting the monomial bijection into $\\TVF_*$ and evaluating on the signed value-group interval, rather than pushing forward $\\Vol_{\\puR, b}$ and $\\Vol_{\\puR, g}$ through diagram~(4.1); $\\Vol_{\\puR, b}([\\mdl X^1])$ is also obtained directly in $\\ggk\\RVar$ before inverting $[\\A]$. The $\\VF_{\\puR}$ bijection, integral, and volume formulas are unconditional. The existence of integration data and the topological Milnor fiber values (via Theorem~\\ref{thmX}) use the literature inputs listed under Theorem~\\ref{main:prop:tcon}, and semialgebraic cell decomposition, Euler characteristic existence, and trivialization (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapters~3, 4, and~9).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.example_4_19",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 509
+      },
+      {
+        "name": "MotivicMilnor.Section4.example_4_19",
+        "file": "section 4/MilnorSection4/Example419.lean",
+        "line": 2257
+      },
+      {
+        "name": "MotivicMilnor.Section4.example419_integral",
+        "file": "section 4/MilnorSection4/Example419Puiseux.lean",
+        "line": 1265
+      },
+      {
+        "name": "MotivicMilnor.Section4.example_4_19_volume_bounded",
+        "file": "section 4/MilnorSection4/Example419Puiseux.lean",
+        "line": 1458
+      },
+      {
+        "name": "MotivicMilnor.Section4.example_4_19_volume_geometric",
+        "file": "section 4/MilnorSection4/Example419Puiseux.lean",
+        "line": 1481
+      }
+    ]
+  },
+  {
+    "id": "s4-20",
+    "label": null,
+    "section": 4,
+    "number": "Proposition 4.20",
+    "kind": "proposition",
+    "title": "",
+    "statement": "$Z^{top}(T) = -\\sum_{m\\geq 1} (-1)^{md} \\chi (\\mdl X_{m}^+) T^m \\in \\Z \\dbra T$.",
+    "proof": "By Koike--Parusi\\'nski, Remark~1.1, the map $\\mdl X_m^+ \\fun \\R^+$ sending a truncated arc $\\varphi$ to the leading coefficient $a$ of $f(\\varphi) = a t^m \\mod t^{m+1}$ is a trivial fibration with fiber $\\mdl X_m^1$ (trivialized by rescaling the arc parameter). Multiplicativity of $\\chi$ gives\n\\[\n\\chi(\\mdl X_m^+) = \\chi(\\R^+) \\chi(\\mdl X_m^1) = -\\chi(\\mdl X_m^1).\n\\]\n\nApplying the Euler specialization $\\chi : \\ggk\\RVar[[\\A]^{-1}] \\fun \\Z$ (which sends $[\\A]$ to $-1$) termwise to the expression~(3.14) for $Z^1(T)$ in Proposition~\\ref{prop:Z1} then yields the stated power series for $Z^{top}(T)$.",
+    "uses": [],
+    "proof_uses": [
+      "prop:Z1"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "Instead of taking Koike--Parusi\\'nski, Remark~1.1 as a hypothesis, Lean constructs the explicit semialgebraic bijection \\texttt{positiveArcScalingBij} from $\\R^+ \\times \\mdl X_m^1$ onto $\\mdl X_m^+$ by rescaling degree-$k$ jet coefficients by $\\lambda^k$. The theorem \\texttt{proposition\\_4\\_20} applies to every \\'etale \\texttt{GermChart}, and \\texttt{section\\_4\\_2\\_1\\_topological\\_zeta} additionally formalizes the extension of $\\chi$ to $\\ggk\\RVar[[\\A]^{-1}]$ and its compatibility with~(4.1) via $\\Theta_{\\puR}$. The only literature inputs used are semialgebraic cell decomposition and existence of the \\omin-minimal Euler characteristic (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapter~3, (2.11), and Chapter~4, (2.1)--(2.2)).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.proposition_4_20",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 670
+      },
+      {
+        "name": "MotivicMilnor.Section4.proposition_4_20",
+        "file": "section 4/MilnorSection4/TopologicalZeta.lean",
+        "line": 326
+      },
+      {
+        "name": "MotivicMilnor.Section4.zetaTop",
+        "file": "section 4/MilnorSection4/TopologicalZeta.lean",
+        "line": 309
+      },
+      {
+        "name": "MotivicMilnor.Section4.positiveArcs",
+        "file": "section 4/MilnorSection4/TopologicalZeta.lean",
+        "line": 29
+      },
+      {
+        "name": "MotivicMilnor.Section4.positiveArcScalingBij",
+        "file": "section 4/MilnorSection4/TopologicalZeta.lean",
+        "line": 254
+      }
+    ]
+  },
+  {
+    "id": "s4-21",
+    "label": null,
+    "section": 4,
+    "number": "Example 4.21",
+    "kind": "example",
+    "title": "",
+    "statement": "We think of $c \\in \\puC$ as $a+\\sqrt{-1}b$ but write it simply as a pair $(a, b) \\in \\tilde{\\R}^2$; also denote $a$ by $\\Re c$ and $b$ by $\\Im c$. Let $f, g \\in \\C[x_1,\\ldots,x_n]$. Then the definable set\n\\[\n\\set{c \\in \\tilde{\\C}^n \\given \\vv f(c)\\leq \\vv g(c) } =: \\{\\vv f\\leq \\vv g\\}\n\\]\ncan also be described as the union of the following two subsets of $\\tilde{\\R}^{2n}$:\n\\[\n\\begin{gathered}\n \\{\\vv \\Re f \\leq \\vv \\Re g \\} \\cap \\{\\vv \\Re f \\leq \\vv \\Im g \\}, \\quad\n \\{\\vv \\Im f \\leq \\vv \\Re g \\} \\cap \\{\\vv \\Im f \\leq \\vv \\Im g \\}.\n\\end{gathered}\n\\]",
+    "proof": null,
+    "uses": [
+      "exam:RtQ"
+    ],
+    "proof_uses": [],
+    "lean_status": "formalized",
+    "scope_note": "Lean proves the set equality in $\\puR^{2n}$ both for the additive Puiseux valuation (\\texttt{HahnSeries.orderTop}) and for the reversed multiplicative Krull valuation (\\texttt{puiseuxValuation}), and also verifies $\\TCVF$-definability of the locus. The statement is unconditional.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.example_4_21",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 837
+      },
+      {
+        "name": "MotivicMilnor.Section4.example_4_21",
+        "file": "section 4/MilnorSection4/ComplexPairs.lean",
+        "line": 1916
+      },
+      {
+        "name": "MotivicMilnor.Section4.example_4_21_valuation",
+        "file": "section 4/MilnorSection4/ComplexPairs.lean",
+        "line": 1942
+      },
+      {
+        "name": "MotivicMilnor.Section4.example_4_21_definable",
+        "file": "section 4/MilnorSection4/ComplexPairs.lean",
+        "line": 1963
+      }
+    ]
+  },
+  {
+    "id": "chi:C",
+    "label": "chi:C",
+    "section": 4,
+    "number": "Lemma 4.22",
+    "kind": "lemma",
+    "title": "",
+    "statement": "The four homomorphisms\n\\[\n\\chi^T_b \\circ \\gD_{\\VF}, \\quad \\chi^T_g \\circ \\gD_{\\VF}, \\quad \\gD_{\\RES} \\circ \\bb E_b \\circ \\int, \\quad \\gD_{\\RES} \\circ \\bb E_g \\circ \\int\n\\]\nfrom $\\ggk \\VF_*$ to $\\Z$ are equal; in the last one, $\\gD_{\\RES}$ is extended to $\\sggk \\RES[[\\A]^{-1}]$ by $[\\A] \\efun 1$.",
+    "proof": "By Theorem~\\ref{main:prop} and Proposition~\\ref{red:D:iso}, $\\ggk\\VF_*$ is generated by classes $[\\bb L(x \\times I^\\sharp)] = [\\bb L x \\times \\bb L I^\\sharp]$ with $x \\in \\RES[k]$ and $I \\sub \\Gamma^l$, whose integral is $x \\otimes [I]$. Because $\\gD_{\\RES}([\\G_m]) = 0$ and $\\gD_{\\RES}([\\A]) = 1$, formula~(2.5) (Proposition~\\ref{base:Eb:Eg}) shows that the last two homomorphisms send this generator to $\\gD_{\\RES}([x])$ if $l = 0$ and $I \\neq \\emptyset$, and to $0$ if $l \\geq 1$.\n\nWhen $l \\geq 1$, the \\LT{}-definable polar bijection carries $\\bb L I^\\sharp \\sub \\puC^l$ onto $J \\times (S^1)^l$, and since $\\chi(S^1) = 0$ on the \\LT{}-definable circle $S^1$, both $\\chi_b^T$ and $\\chi_g^T$ vanish on $\\gD_{\\VF}([\\bb L x \\times \\bb L I^\\sharp])$. When $l = 0$, replacing $x$ by the graph of its finite-to-one projection to $\\RV^k$ yields\n\\[\n[\\bb L x]\\,[1 + \\MM]^{n-k} = [\\rv^{-1}(x)],\n\\]\nand all four homomorphisms map $[1 + \\MM] = [\\MM]$ to $1$ (using Example~\\ref{rem:MM} on $\\MM(\\puR)^2$).\n\nPartitioning $x$ by the finitely many values of $\\vrv$ and rescaling by powers of $t$ reduces to $x \\sub (\\K(\\puC)^\\times)^n$, where $\\rv^{-1}(x)$ becomes $\\res^{-1}(W)$ in $\\puR^{2n}$ for a definable set $W \\sub \\K(\\puR)^{2n}$ with $\\chi(W) = \\gD_{\\RES}([x])$. Partitioning $W$ according to which coordinates vanish and applying Proposition~\\ref{prop:retr:TRES} and Example~\\ref{rem:MM} shows that both $\\chi_b^T$ and $\\chi_g^T$ evaluate on $[\\res^{-1}(W)]$ to $\\chi(W) = \\gD_{\\RES}([x])$.",
+    "uses": [
+      "main:prop",
+      "base:Eb:Eg",
+      "gen:Euler",
+      "expl:res"
+    ],
+    "proof_uses": [
+      "red:D:iso",
+      "rem:MM",
+      "prop:retr:TRES"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "For $l \\geq 1$, Lean's proof in \\texttt{Lemma422Polar} proves the stronger fact that $\\gD_{\\VF}([\\bb L I^\\sharp]) = 0$ already in $\\ggk\\TVF_*$ via a definable scissors decomposition of the circle, avoiding the need for semialgebraic cell decomposition or Euler characteristic existence. Given integration and retraction data and \\texttt{Section4Literature.eK}, the equality of the four homomorphisms is unconditional. Only the existence of those data uses the literature inputs listed under Theorem~\\ref{main:prop:tcon}.",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.lemma_4_22",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 922
+      },
+      {
+        "name": "MotivicMilnor.Section4.lemma_4_22",
+        "file": "section 4/MilnorSection4/Lemma422.lean",
+        "line": 151
+      },
+      {
+        "name": "MotivicMilnor.Section4.chiComplex",
+        "file": "section 4/MilnorSection4/Lemma422.lean",
+        "line": 28
+      },
+      {
+        "name": "MotivicMilnor.Section4.closedD_VF",
+        "file": "section 4/MilnorSection4/ComplexPairs.lean",
+        "line": 6554
+      },
+      {
+        "name": "MotivicMilnor.Section4.D_RES",
+        "file": "section 4/MilnorSection4/ComplexResidueMap.lean",
+        "line": 461
+      }
+    ]
+  },
+  {
+    "id": "s4-23",
+    "label": null,
+    "section": 4,
+    "number": "Theorem 4.23",
+    "kind": "theorem",
+    "title": "",
+    "statement": "The Euler characteristic of the topological Milnor fiber of $f$ is equal to $\\chi^T_b([\\mdl F])$ and $\\chi^T_g([\\mdl F])$, which in turn are equal to $\\chi_{\\C}([\\mdl X])$.",
+    "proof": "Defining $\\bar F_{a,r}$, $\\bar{\\mdl F}_r$, $\\partial\\bar{\\mdl F}_r$, and $\\mdl F$ over $\\C$ and $\\puC$ as in Notation~\\ref{nota:top:mil}, the arguments of Lemma~\\ref{lem:hardt} and Lemma~\\ref{lem:same:Euler} carry over verbatim to give $\\chi([\\bar F_{a,r}]) = \\chi([\\bar{\\mdl F}_r])$ and\n\\[\n[\\mdl F] = [\\bar{\\mdl F}_r] - [(0, r] \\mi \\MM^+(\\puR)][\\partial\\bar{\\mdl F}_r]\n\\]\nin $\\ggk\\TVF_*$ for small $r \\in \\UU^+$. Applying $\\chi_b^T$ and $\\chi_g^T$ with Example~\\ref{rem:MM} yields $\\chi_b^T([\\mdl F]) = \\chi([\\bar{\\mdl F}_r])$, and because $\\partial\\bar F_{a,r}$ is a compact smooth manifold of odd real dimension $2d - 3$ we have $\\chi(\\partial\\bar{\\mdl F}_r) = \\chi(\\partial\\bar F_{a,r}) = 0$, so $\\chi_g^T([\\mdl F]) = \\chi([\\bar{\\mdl F}_r])$ as well.\n\nNext, applying Lemma~\\ref{fib:disc} over $\\bb S = \\C\\dpar t$ with $B = \\C$, $a_0 = t$, and $f$ restricted to the polydisc neighborhood $Y = \\set{x \\in X(\\OO) \\given x - z \\in \\MM^N}$ (verifying condition~(ii) as in Example~\\ref{exam:two:poin} over $\\C$) yields $[\\mdl X] = [\\rv(t)^\\sharp][\\mdl F]$ in $\\ggk\\VF_*$. Under $\\gD_{\\VF}$, the disc $\\rv(t)^\\sharp = t(1 + \\MM(\\puC))$ becomes $t(1 + \\MM(\\puR)) \\times t\\MM(\\puR)$, whose image under $\\int^T$ is $[1]^2$ by Example~\\ref{rem:MM}.\n\nApplying $\\int^T \\circ \\gD_{\\VF}$ therefore gives $\\int^T[\\mdl X] = [1]^2 \\int^T[\\mdl F]$. Evaluating with $\\bb E_b^T$ and $\\bb E_g^T$ (Proposition~\\ref{prop:retr:TRES}) and using Lemma~\\ref{chi:C} yields\n\\[\n\\chi_b^T([\\mdl F]) = \\chi_g^T([\\mdl F]) = \\chi_{\\C}([\\mdl X]).\n\\]",
+    "uses": [
+      "gen:Euler",
+      "nota:top:mil",
+      "chi:C"
+    ],
+    "proof_uses": [
+      "lem:hardt",
+      "lem:same:Euler",
+      "rem:MM",
+      "fib:disc",
+      "exam:two:poin",
+      "prop:retr:TRES"
+    ],
+    "lean_status": "formalized",
+    "scope_note": "Complex smooth germs are encoded by \\'etale \\texttt{ComplexGermChart}s centered at $z = 0$ with $t$ fixed as \\texttt{complexPuiseuxUniformizer}, the topological Euler characteristic is read via the \\omin-minimal Euler characteristic on both closed and open fibers in $\\R^{2N}$, and \\texttt{theorem\\_4\\_23\\_hl\\_comparison} additionally formalizes the closing comparison $\\chi_{\\C}([\\mdl X]) = \\chi_c(\\mathscr S)$ with Hrushovski--Loeser, Remark~8.5.5; there $\\chi_c$ is the \\omin-minimal Euler characteristic of the complex points in real coordinates, and its agreement with the compactly supported cohomological one is not proved. The literature inputs are those listed under Theorem~\\ref{main:prop:tcon}, semialgebraic cell decomposition, Euler characteristic existence, and trivialization (van den Dries, \\emph{Tame topology and o-minimal structures}, Chapters~3, 4, and~9), and vanishing of the Euler characteristic of $\\partial\\bar F_{a,r}$ (Milnor, \\emph{Singular points of complex hypersurfaces}, with Poincar\\'e duality, and Coste, \\emph{Real algebraic sets}, \\S~1.8).",
+    "declarations": [
+      {
+        "name": "MotivicMilnor.Section4.Paper.theorem_4_23",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 952
+      },
+      {
+        "name": "MotivicMilnor.Section4.Paper.theorem_4_23_hl_comparison",
+        "file": "section 4/MilnorSection4/PaperStatements42.lean",
+        "line": 1010
+      },
+      {
+        "name": "MotivicMilnor.Section4.theorem_4_23",
+        "file": "section 4/MilnorSection4/ComplexMilnorFiber.lean",
+        "line": 2200
+      },
+      {
+        "name": "MotivicMilnor.Section4.ComplexGermChart",
+        "file": "section 4/MilnorSection4/ComplexMilnorFiber.lean",
+        "line": 65
+      },
+      {
+        "name": "MotivicMilnor.Section4.complex_milnor_fiber_factorization",
+        "file": "section 4/MilnorSection4/ComplexMilnorFiber.lean",
+        "line": 1748
+      },
+      {
+        "name": "MotivicMilnor.Section4.ComplexMilnorBoundaryEuler",
+        "file": "section 4/MilnorSection4/ComplexMilnorFiber.lean",
+        "line": 465
+      }
+    ]
+  }
+]

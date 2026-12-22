@@ -33,9 +33,9 @@ existing declarations in `MilnorSection3`.
   `positiveZeta`, `theorem_3_19`, `theorem_3_19_quotient`, `theorem_3_19_vf`). The statements below
   present the paper's specializations with `Θ` and `Ξ ∘ Θ` (`Theorem319Theta.lean`,
   `Proposition316.lean`, `ChartIndependence.lean`).
-* Literature results (McCrory–Parusiński and the mod-two singular homology of the circle in
-  Example 3.22) are supplied through the single structure
-  `Section3Literature` (`Literature.lean`).
+* Literature results (the mod-two singular homology of the circle in Example 3.22, and the inputs of
+  the virtual Poincaré polynomial) are supplied through the single structure `Section3Literature`
+  (`Literature.lean`).
 * In Remark 3.17, Fichou's `μ_2`-equivariant motivic zeta function `Z^G(T)` and its limit at
   infinity are external constructions mentioned in passing and are not formalized.
 

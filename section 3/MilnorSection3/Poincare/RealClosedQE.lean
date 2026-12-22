@@ -143,7 +143,7 @@ variable {R S : Type} [Field R] [Field S] [LinearOrder R] [LinearOrder S]
 with the virtual Poincaré polynomial. Quantifier elimination supplies the point transfer for
 scalar extension, while the Betti comparison and additive generation are separate hypotheses. -/
 theorem remark_3_24_of_realClosedQE (hQE : RealClosedQuantifierElimination)
-    (h : Theorem323Hypothesis R) (h' : Theorem323Hypothesis S)
+    (h : Theorem323Statement R) (h' : Theorem323Statement S)
     (hbetti : SemialgebraicBettiBaseChange R S) (hgen : ClosedBoundedNonsingularGeneration R) :
     letI := hQE.realClosedFieldTransfer R S
     (betaR h').comp (RealVariety.baseChange S) = betaR h := by
@@ -154,7 +154,7 @@ theorem remark_3_24_of_realClosedQE (hQE : RealClosedQuantifierElimination)
 equals that of the original variety, using their classes in the real-point quotient rings.
 Quantifier elimination provides the real closed field transfer input. -/
 theorem remark_3_24_variety_of_realClosedQE (hQE : RealClosedQuantifierElimination)
-    (h : Theorem323Hypothesis R) (h' : Theorem323Hypothesis S)
+    (h : Theorem323Statement R) (h' : Theorem323Statement S)
     (hbetti : SemialgebraicBettiBaseChange R S) (hgen : ClosedBoundedNonsingularGeneration R)
     (X : Variety.Object R) :
     betaR h' (RealVariety.cls (Variety.baseChange S X)) = betaR h (RealVariety.cls X) := by

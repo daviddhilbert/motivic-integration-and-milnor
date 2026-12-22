@@ -39,9 +39,9 @@ Remark 3.6 to Lemma 3.10, equation (3.4), diagram (3.5), and Remark 3.11.
 * Mathlib writes semidirect products `N ⋊[φ] G` with the normal subgroup `N` on the left and the
   acting group `G` on the right, whereas the paper writes `G ⋉ N`.
 * Existence and uniqueness of the virtual Poincaré polynomial `β : K RVar →+* ℤ[u]` (Remark 3.11)
-  are taken via the named hypothesis `McCroryParusinskiTheorem` (C. McCrory and A. Parusiński,
-  *Virtual Betti numbers of real algebraic varieties*, C. R. Math. Acad. Sci. Paris 336 (2003)),
-  the field `mccroryParusinski` of `Section3Literature`.
+  are the theorem of C. McCrory and A. Parusiński (*Virtual Betti numbers of real algebraic
+  varieties*, C. R. Math. Acad. Sci. Paris 336 (2003)). Here it is derived from Theorem 3.23 for
+  `R = ℝ` (`Section3Literature.mccroryParusinski`).
 
 ## Definitions recorded by reference
 
@@ -572,8 +572,8 @@ theorem diagram_3_5 :
 
 /-- **Remark 3.11 (virtual Poincaré polynomial `β : K RVar → ℤ[u]`)**:
 
-From the McCrory–Parusiński theorem, the field `mccroryParusinski` of the literature structure
-`L : Section3Literature`, there is a unique ring homomorphism `β : K RVar →+* ℤ[u]` coinciding with
+By the McCrory–Parusiński theorem, derived from the literature structure `L : Section3Literature`
+as the case `R = ℝ` of Theorem 3.23 (`L.mccroryParusinski`), there is a unique ring homomorphism `β : K RVar →+* ℤ[u]` coinciding with
 the mod-2 singular Poincaré polynomial on every compact nonsingular real algebraic set, witnessed by
 `L.beta`.
 

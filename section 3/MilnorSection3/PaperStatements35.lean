@@ -67,7 +67,7 @@ proved by direct reference to existing declarations in `MilnorSection3`.
   `SemialgebraicHomology.homologyFunctor_of_realClosedQE`,
   `SemialgebraicHomology.homologyIso_of_realClosedQE` (`MilnorSection3/Poincare/RealClosedQE.lean`).
 * **Theorem 3.23 (`β^R` and `β^ℝ = β`)**: `Theorem323.poincareF2`, `Theorem323.Normalizes`,
-  `Theorem323Hypothesis`, `betaR`, `RealSemialgebraicHomologyComparison`
+  `Theorem323Statement`, `betaR`, `RealSemialgebraicHomologyComparison`
   (`MilnorSection3/Poincare/Theorem323.lean`), `Section3Literature.beta`, `Section3Literature.betaR`
   (`MilnorSection3/Literature.lean`).
 * **Remark 3.24 (base change along extensions of real closed fields)**: `Variety.baseChange`,
@@ -228,20 +228,30 @@ theorem section_3_5_semialgebraic_homology (L : Section3Literature) :
 
 /-- **Theorem 3.23 (existence and uniqueness of `β^R`, and specialization `β^ℝ = β`)**:
 
-1. For every real closed field `R` (with its order topology), from `L.theorem323 R` there exists a
-   unique ring homomorphism `β^R : K RVar_R →+* ℤ[u]` (`L.betaR R`) that sends each closed bounded
-   nonsingular algebraic set `V ⊆ R^n` to its mod-two semialgebraic Poincaré polynomial
+1. For every real closed field `R` (with its order topology) there exists a unique ring
+   homomorphism `β^R : K RVar_R →+* ℤ[u]` (`L.betaR R`) that sends each closed bounded nonsingular
+   algebraic set `V ⊆ R^n` of pure dimension to its mod-two semialgebraic Poincaré polynomial
    `∑_i dim_{𝔽₂} H_i^{sa}(V, 𝔽₂) u^i` (with finite-dimensional semialgebraic homology vanishing
    above the ambient dimension, so the finite sum `Theorem323.poincareF2` has the exact mod-two
-   Betti numbers as coefficients in every degree).
+   Betti numbers as coefficients in every degree). The same value holds for nonsingular sets whose
+   components have different dimensions, as finite disjoint unions of sets of pure dimension.
 2. Over `ℝ`, the inclusion of semialgebraic into singular simplices induces an isomorphism on
    mod-two homology on every closed bounded semialgebraic set (`L.singularComparison`), identifying
    the semialgebraic and singular mod-two Betti numbers, whence `β^ℝ = β` coincides with the
    virtual Poincaré polynomial of Remark 3.11 (`L.beta`).
 
-Lean form: `K RVar_R` is in its quotient presentation `RealVariety.K R`, and the normalizing sets
-are closed coordinate-bounded pure-dimensional nonsingular affine algebraic sets
-(`AlgebraicSets.IsClosedBoundedNonsingularAlgebraicSet`). -/
+The theorem is proved (`theorem323_of_presentation`, `MilnorSection3/Poincare/Theorem323Proof.lean`)
+from published results that are fields of `L`: the presentation of the Grothendieck group of varieties
+by smooth projective varieties and blow-ups, resolution of singularities, the theorems on
+semialgebraic homology with Poincaré duality, the closedness of images of closed bounded sets, and
+quantifier elimination (for Tarski–Seidenberg). The comparison in 2 is a field of `L` as well.
+
+Lean form: the normalizing sets are closed coordinate-bounded pure-dimensional nonsingular affine
+algebraic sets (`AlgebraicSets.IsClosedBoundedNonsingularAlgebraicSet`). The ring `K RVar_R` is in its
+quotient presentation `RealVariety.K R`, the Grothendieck ring of varieties over `R` modulo the
+classes of varieties without `R`-points. It maps onto the Grothendieck ring of sets of `R`-points
+(`RealVariety.pointsBCRQuotGen`). That this map is an isomorphism is a field of `L` for `ℝ` and for the
+real Puiseux series; it is not stated for other fields. -/
 theorem theorem_3_23 (L : Section3Literature) :
     (∀ (R : Type) [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
         [TopologicalSpace R] [OrderTopology R],
@@ -253,6 +263,12 @@ theorem theorem_3_23 (L : Section3Literature) :
       (∀ (n : ℕ) (V : Set (Fin n → R)) (hV : AlgebraicSets.IsClosedBoundedNonsingularAlgebraicSet V),
         L.betaR R (AlgebraicSets.algebraicSetClass V) =
           Theorem323.poincareF2 hV.algebraic.toSemialgebraic) ∧
+      (∀ (n s : ℕ) (V : Set (Fin n → R)) (hV : AlgebraicSets.IsAlgebraicSet V)
+          (C : Fin s → Set (Fin n → R)), AlgebraicSets.IsCoordinateBounded V →
+        (∀ j, AlgebraicSets.IsClosedBoundedNonsingularAlgebraicSet (C j)) →
+        (Pairwise fun j k => Disjoint (C j) (C k)) → (⋃ j, C j) = V →
+          L.betaR R (AlgebraicSets.algebraicSetClass V) =
+            Theorem323.poincareF2 hV.toSemialgebraic) ∧
       (∀ β : RealVariety.K R →+* Polynomial ℤ, Theorem323.Normalizes β → β = L.betaR R) ∧
       (∀ (n : ℕ) (V : Set (Fin n → R)) (hV : AlgebraicSets.IsClosedBoundedNonsingularAlgebraicSet V)
           (i : ℕ),
@@ -267,6 +283,7 @@ theorem theorem_3_23 (L : Section3Literature) :
   ⟨fun R => ⟨MotivicMilnor.Section3.theorem_3_23 (L.theorem323 R),
      betaR_normalizes (L.theorem323 R),
      fun _ V hV => betaR_poincare (L.theorem323 R) V hV,
+     fun _ _ _ hV C hb hC hdisj hUnion => L.betaR_iUnion R hV hb C hC hdisj hUnion,
      fun _ hβ => betaR_unique (L.theorem323 R) hβ,
      fun n V hV i => ⟨(L.theorem323 R).finiteHomology n V hV i,
        Theorem323.coeff_poincareF2_of_nonsingular (L.theorem323 R) V hV i⟩⟩,

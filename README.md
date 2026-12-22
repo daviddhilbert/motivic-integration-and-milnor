@@ -77,10 +77,12 @@ of each package, in the namespaces `MotivicMilnor.Section2.Paper` to `MotivicMil
 - **Section 2** takes no hypothesis from the literature. Remark 2.10 needs the homomorphism Θ of
   Section 3 and is proved in the `section 3` package.
 - **Section 3** takes some results as named hypotheses, collected in the structure
-  `Section3Literature` with a source for each. One of them is Theorem 3.23 of the paper itself (the
-  virtual Poincaré polynomial over every real closed field), whose proof adapts that of McCrory and
-  Parusiński and is not formalized here. The others include their theorem over R and Tarski's quantifier
-  elimination for real closed fields.
+  `Section3Literature` with a source for each. No theorem of the paper is among them. They include
+  the presentation of the Grothendieck group of varieties by smooth projective varieties and
+  blow-ups, resolution of singularities, the theorems on semialgebraic homology, and Tarski's
+  quantifier elimination for real closed fields. Theorem 3.23 (the virtual Poincaré polynomial over
+  every real closed field) is proved from them, and so is the theorem of McCrory and Parusiński over R
+  in Remark 3.11.
 - **Section 4** takes the structure `Section4Literature`, which contains that of Section 3, the named
   inputs of generalized-Euler, three results of van den Dries on semialgebraic sets, and one
   consequence of Milnor's work and Poincaré duality, used only in Theorem 4.23: the boundary of the

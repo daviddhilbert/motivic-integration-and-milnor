@@ -14,8 +14,8 @@ two named literature hypotheses:
 * `SemialgebraicCircleHomologyHypothesis`, for the semialgebraic homology
   `SemialgebraicHomology.homologyF2` of `S¹ ⊆ R²` over a real closed field `R`.
 
-From these hypotheses and `McCroryParusinskiTheorem` (Remark 3.11) / `Theorem323Hypothesis`
-(Theorem 3.23), this file proves:
+From these hypotheses and the statements `McCroryParusinskiTheorem` (Remark 3.11) and
+`Theorem323Statement` (Theorem 3.23), this file proves:
 
 * homeomorphism invariance of real singular homology (`VirtualPoincare.homologyF2`,
   `VirtualPoincare.bettiF2`, and `VirtualPoincare.poincareF2`) by functoriality;
@@ -1388,14 +1388,14 @@ theorem semialgebraic_poincareF2_unitCircle
   rcases i with _ | _ | i <;> simp [Polynomial.coeff_X, Polynomial.coeff_monomial]
 
 /-- Over a real closed field `R`, `βᴿ([S¹]) = 1 + u`. -/
-theorem betaR_unitCircle (h : Theorem323Hypothesis R)
+theorem betaR_unitCircle (h : Theorem323Statement R)
     (hS1 : SemialgebraicCircleHomologyHypothesis R) :
     betaR h (AlgebraicSets.algebraicSetClass (unitCircle R)) = 1 + Polynomial.X := by
   rw [betaR_poincare h (unitCircle R) (CircleValues.unitCircle_isClosedBoundedNonsingular R),
     semialgebraic_poincareF2_unitCircle hS1]
 
 /-- Over a real closed field `R`, `βᴿ([𝔸¹]) = u`. -/
-theorem betaR_affineLine (h : Theorem323Hypothesis R)
+theorem betaR_affineLine (h : Theorem323Statement R)
     (hS1 : SemialgebraicCircleHomologyHypothesis R) :
     betaR h (RealVariety.cls (Variety.RealPointComparison.affineSpace R 1)) = Polynomial.X := by
   have h1 := congrArg (betaR h) (CircleValues.cls_unitCircle_eq_affineLine_add_one R)
@@ -1403,7 +1403,7 @@ theorem betaR_affineLine (h : Theorem323Hypothesis R)
   linear_combination -h1
 
 /-- Over a real closed field `R`, `βᴿ([𝔾_m]) = u - 1`. -/
-theorem betaR_gm (h : Theorem323Hypothesis R)
+theorem betaR_gm (h : Theorem323Statement R)
     (hS1 : SemialgebraicCircleHomologyHypothesis R) :
     betaR h (RealVariety.cls (gmVariety R)) = Polynomial.X - 1 := by
   have h1 := congrArg (betaR h) (CircleValues.cls_affineLine_eq_gm_add_one R)

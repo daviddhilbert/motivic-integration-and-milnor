@@ -25,7 +25,7 @@ This file formalizes the virtual Poincaré polynomial computation over the field
   - `X` is semialgebraically homeomorphic to the unit circle `S¹ ⊆ ℝ⟨⟨t⟩⟩²` via radial projection
     (along each ray from the origin, the defining polynomial is strictly increasing in the radius
     and its graph is quantifier-free semialgebraic);
-* consequently, from `Theorem323Hypothesis RealPuiseux`, `Semialgebraic.TarskiSeidenberg
+* consequently, from `Theorem323Statement RealPuiseux`, `Semialgebraic.TarskiSeidenberg
   RealPuiseux`, and `SemialgebraicCircleHomologyHypothesis RealPuiseux`, we obtain
   `β^{ℝ⟨⟨t⟩⟩}([X]) = 1 + u`.
 
@@ -2140,10 +2140,10 @@ is contained in `M(ℝ⟨⟨t⟩⟩)²`, hence closed and bounded, and is nonsin
 Where the paper notes that `X` has a single connected component and deduces `β^{ℝ⟨⟨t⟩⟩}([X]) = 1 + u`,
 the Lean proof establishes an explicit semialgebraic radial homeomorphism from `X` onto the unit
 circle `S¹(ℝ⟨⟨t⟩⟩)` (`example328_homeomorph_unitCircle`) and applies homeomorphism invariance of
-semialgebraic homology (`Theorem323Hypothesis RealPuiseux`, `Semialgebraic.TarskiSeidenberg
+semialgebraic homology (`Theorem323Statement RealPuiseux`, `Semialgebraic.TarskiSeidenberg
 RealPuiseux`, and `SemialgebraicCircleHomologyHypothesis RealPuiseux`), writing `Polynomial.X` for
 the indeterminate `u`. -/
-theorem example328_betaPuR (h : Theorem323Hypothesis RealPuiseux)
+theorem example328_betaPuR (h : Theorem323Statement RealPuiseux)
     [Semialgebraic.TarskiSeidenberg RealPuiseux]
     (hS1 : SemialgebraicCircleHomologyHypothesis RealPuiseux) :
     betaR h (AlgebraicSets.algebraicSetClass example328PuiseuxCurve) = 1 + Polynomial.X := by

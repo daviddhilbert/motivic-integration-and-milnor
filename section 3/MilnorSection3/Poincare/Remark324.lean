@@ -30,9 +30,10 @@ def normalizingClasses : Set (RealVariety.K R) :=
 
 end Remark324
 
-/-- The additive generation used in **Remark 3.24**, as a named resolution-of-singularities
-hypothesis. In the real-point quotient presentation the generators are the classes of the
-closed bounded nonsingular affine models used to normalize `betaR` in Theorem 3.23. -/
+/-- The additive generation used in **Remark 3.24**. In the real-point quotient presentation the
+generators are the classes of the closed bounded nonsingular affine models used to normalize `betaR`
+in Theorem 3.23. The statement is derived in `Theorem323Proof.lean` from the presentation of the
+Grothendieck group by smooth projective varieties. -/
 def ClosedBoundedNonsingularGeneration : Prop :=
   AddSubgroup.closure (Remark324.normalizingClasses R) = ⊤
 
@@ -56,7 +57,7 @@ The proof applies the two normalizations on the closed bounded nonsingular affin
 uses the semialgebraic Betti number comparison there, and extends the identity by additivity.
 The real-point quotient uses the named real closed field transfer principle to descend scalar
 extension to the quotient. -/
-theorem remark_3_24 (h : Theorem323Hypothesis R) (h' : Theorem323Hypothesis R')
+theorem remark_3_24 (h : Theorem323Statement R) (h' : Theorem323Statement R')
     (hbetti : SemialgebraicBettiBaseChange R R')
     (hgen : ClosedBoundedNonsingularGeneration R) :
     (betaR h').comp (RealVariety.baseChange R') = betaR h := by
@@ -80,7 +81,7 @@ theorem remark_3_24 (h : Theorem323Hypothesis R) (h' : Theorem323Hypothesis R')
 /-- **Remark 3.24** in its variety form. The virtual Poincaré polynomial of the extended
 variety over `R'` equals that of the original variety over `R`, using their classes in the
 real-point quotient rings. -/
-theorem remark_3_24_variety (h : Theorem323Hypothesis R) (h' : Theorem323Hypothesis R')
+theorem remark_3_24_variety (h : Theorem323Statement R) (h' : Theorem323Statement R')
     (hbetti : SemialgebraicBettiBaseChange R R')
     (hgen : ClosedBoundedNonsingularGeneration R) (X : Variety.Object R) :
     betaR h' (RealVariety.cls (Variety.baseChange R' X)) = betaR h (RealVariety.cls X) := by

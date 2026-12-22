@@ -49,10 +49,10 @@ def smoothProjectiveClasses : Set KRVar :=
 
 end Corollary327
 
-/-- The resolution-of-singularities input to **Corollary 3.27**. The classes of real
+/-- The generation statement used in **Corollary 3.27**. The classes of real
 points of smooth projective real varieties additively generate the real-point quotient
-Grothendieck ring. This follows from the generation by smooth projective classes
-in Bittner’s characteristic-zero presentation of the variety Grothendieck ring. -/
+Grothendieck ring. It is derived in `Theorem323Proof.lean` from Bittner’s presentation of the
+Grothendieck ring of varieties in characteristic zero. -/
 def SmoothProjectiveRealPointGeneration : Prop :=
   AddSubgroup.closure Corollary327.smoothProjectiveClasses = ⊤
 
@@ -84,8 +84,8 @@ theorem volume_puiseuxPoints (hQE : RealClosedQuantifierElimination)
 
 theorem betaPuR_puiseuxPoints (hQE : RealClosedQuantifierElimination)
     (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
-    (h : McCroryParusinskiTheorem) (hReal : Theorem323Hypothesis ℝ)
-    (hPuR : Theorem323Hypothesis RealPuiseux)
+    (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
+    (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
     (hbetti : SemialgebraicBettiBaseChange ℝ RealPuiseux)
     (hgen : ClosedBoundedNonsingularGeneration ℝ) :
@@ -110,8 +110,8 @@ theorem corollary_3_27_class (hQE : RealClosedQuantifierElimination)
     (hcharts : SmoothProjectiveChartPresentations)
     (hgen : SmoothProjectiveRealPointGeneration)
     (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
-    (h : McCroryParusinskiTheorem) (hReal : Theorem323Hypothesis ℝ)
-    (hPuR : Theorem323Hypothesis RealPuiseux)
+    (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
+    (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
     (hbetti : SemialgebraicBettiBaseChange ℝ RealPuiseux)
     (hgenCompact : ClosedBoundedNonsingularGeneration ℝ)
@@ -136,8 +136,8 @@ theorem corollary_3_27_formula (hQE : RealClosedQuantifierElimination)
     (hcharts : SmoothProjectiveChartPresentations)
     (hgen : SmoothProjectiveRealPointGeneration)
     (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
-    (h : McCroryParusinskiTheorem) (hReal : Theorem323Hypothesis ℝ)
-    (hPuR : Theorem323Hypothesis RealPuiseux)
+    (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
+    (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
     (hbetti : SemialgebraicBettiBaseChange ℝ RealPuiseux)
     (hgenCompact : ClosedBoundedNonsingularGeneration ℝ)
@@ -156,15 +156,15 @@ variety. Lean realizes the extension as the constant Laurent formula of a finite
 affine stratification. Its class has the same virtual Poincaré polynomial under
 the limit realization and the Puiseux-field realization as the original real
 variety has under the real realization. The chart-presentation and projective
-generation hypotheses give the volume comparison, and the remaining named
+generation hypotheses give the volume comparison, and the remaining
 hypotheses provide the polynomial realizations and their scalar-extension
 comparison from Remark 3.24. -/
 theorem corollary_3_27 (hQE : RealClosedQuantifierElimination)
     (hcharts : SmoothProjectiveChartPresentations)
     (hgen : SmoothProjectiveRealPointGeneration)
     (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
-    (h : McCroryParusinskiTheorem) (hReal : Theorem323Hypothesis ℝ)
-    (hPuR : Theorem323Hypothesis RealPuiseux)
+    (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
+    (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
     (hbetti : SemialgebraicBettiBaseChange ℝ RealPuiseux)
     (hgenCompact : ClosedBoundedNonsingularGeneration ℝ)

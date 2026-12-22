@@ -14,9 +14,9 @@ singularity theory that are not proved from scratch in this library. This module
 them into one `Prop`-valued structure, `Section4Literature`, records the source of every field, and
 derives the standard consequences reused across Section 4.
 
-The fields are published results, with two exceptions. Theorem 3.23 of the paper itself is assumed,
-inside `section3`. And `complexMilnorBoundary` is a consequence of published results in the form in
-which the proof of Theorem 4.23 uses it, for the germ charts of this package.
+The fields are published results, with one exception: `complexMilnorBoundary` is a consequence of
+published results in the form in which the proof of Theorem 4.23 uses it, for the germ charts of this
+package.
 
 Section 3's quantifier-elimination field (`section3.quantifierElimination`) implies Section 4's
 ordered-field quantifier elimination for `rcfTheory` via
@@ -36,7 +36,7 @@ open MotivicMilnor.Section3
 namespace MotivicMilnor.Section4
 
 /-- The literature results used in Section 4, one field for each, together with their sources. The
-module docstring says which two fields are not published results as they stand.
+module docstring says which field is not a published result as it stands.
 
 * `section3`: the inputs used in Section 3 (`Section3Literature`), including
   Tarski's uniform quantifier elimination for real closed fields (`section3.quantifierElimination`;

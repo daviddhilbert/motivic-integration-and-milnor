@@ -5,12 +5,13 @@ import Mathlib.AlgebraicTopology.SingularHomology.Basic
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
 /-!
-# Section 3 · Remark 3.11: the virtual Poincaré polynomial, as a named literature hypothesis
+# Section 3 · Remark 3.11: the virtual Poincaré polynomial
 
 Formalization of Remark 3.11 of *Motivic integration and Milnor fiber* (G. Fichou and Y. Yin).
 
-The McCrory–Parusiński theorem is not proved here; it is taken, where it is needed, as a named
-hypothesis. This file states it precisely:
+This file states the theorem of McCrory and Parusiński and draws its consequences. The theorem is
+derived in `Poincare/Theorem323.lean` as the case `R = ℝ` of Theorem 3.23, which is proved in
+`Poincare/Theorem323Proof.lean`. The statement uses:
 
 * compact nonsingular real algebraic sets `V ⊆ ℝ^n` in the sense of Bochnak–Coste–Roy
   (`IsCompactNonsingularAlgebraicSet`): `V` is the zero set of its vanishing ideal `I(V)`, compact for
@@ -23,8 +24,7 @@ hypothesis. This file states it precisely:
 * the mod-2 Betti numbers `bettiF2 V i = dim_{𝔽₂} H_i(V; 𝔽₂)` of `V` with its subspace topology,
   through Mathlib's singular homology functor (`AlgebraicTopology.singularHomologyFunctor`), and the
   Poincaré polynomial `poincareF2 V = ∑_{i ≤ n} bettiF2 V i · u^i`;
-* the named hypothesis `McCroryParusinskiTheorem : Prop`, the existence and uniqueness statement of the
-  remark, and from it the homomorphism `beta h : KRVar →+* ℤ[u]` with its normalization and
+* `McCroryParusinskiTheorem : Prop`, the existence and uniqueness statement of the remark, and from it the homomorphism `beta h : KRVar →+* ℤ[u]` with its normalization and
   uniqueness (`remark_3_11`).
 
 Differences from the paper's wording, recorded in the docstrings:
@@ -150,16 +150,17 @@ end VirtualPoincare
 
 open VirtualPoincare
 
-/-- **Named literature hypothesis for Remark 3.11** (McCrory–Parusiński, *Virtual Betti numbers of
+/-- The statement of **Remark 3.11** (McCrory–Parusiński, *Virtual Betti numbers of
 real algebraic varieties*, C. R. Math. Acad. Sci. Paris 336 (2003), no. 9, 763–768, Theorem 1.1).
 
 Stated with `K RVar` in the quotient presentation `KRVar` and the normalization on pure-dimensional
-compact nonsingular real algebraic subsets of `ℝ^n` (see the module docstring). Not proved here. -/
+compact nonsingular real algebraic subsets of `ℝ^n` (see the module docstring). It is derived from
+Theorem 3.23 in `Poincare/Theorem323.lean` (`mcCroryParusinskiTheorem_of_theorem323`). -/
 structure McCroryParusinskiTheorem : Prop where
   /-- Existence and uniqueness of the virtual Poincaré polynomial. -/
   existsUnique : ∃! β : KRVar →+* Polynomial ℤ, Normalizes β
 
-/-- **Remark 3.11**: the virtual Poincaré polynomial `β : K RVar → ℤ[u]`, from the named hypothesis. -/
+/-- **Remark 3.11**: the virtual Poincaré polynomial `β : K RVar → ℤ[u]`, given by the theorem. -/
 def beta (h : McCroryParusinskiTheorem) : KRVar →+* Polynomial ℤ :=
   Classical.choose h.existsUnique.exists
 
@@ -173,7 +174,7 @@ theorem beta_unique (h : McCroryParusinskiTheorem) {β : KRVar →+* Polynomial 
     (hβ : Normalizes β) : β = beta h :=
   h.existsUnique.unique hβ (beta_normalizes h)
 
-/-- **Remark 3.11** in the paper's form, from the named hypothesis. -/
+/-- **Remark 3.11** in the paper's form. -/
 theorem remark_3_11 (h : McCroryParusinskiTheorem) :
     ∃! β : KRVar →+* Polynomial ℤ, Normalizes β :=
   h.existsUnique

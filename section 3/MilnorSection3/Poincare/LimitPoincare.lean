@@ -36,7 +36,7 @@ series field of definition and applies the virtual Poincaré polynomial over `pu
 The named real-point comparison identifies the constructible presentation with the
 quotient presentation used by Theorem 3.23. -/
 def betaPuR (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
-    (h : Theorem323Hypothesis RealPuiseux) : PuiseuxVariety.KPuiseux →+* Polynomial ℤ :=
+    (h : Theorem323Statement RealPuiseux) : PuiseuxVariety.KPuiseux →+* Polynomial ℤ :=
   (betaR h).comp (PuiseuxVariety.forget hpoints)
 
 /-- **Remark 3.25**. The real virtual Poincaré polynomial extends across inversion of

@@ -413,7 +413,7 @@ the real-Puiseux virtual Poincaré polynomial of `X = {x⁶ + x²y² + y⁶ = t}
 semialgebraically homeomorphic to the unit circle over `ℝ⟨⟨t⟩⟩`. -/
 theorem example328_betaPuR_cls
     (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
-    (h : Theorem323Hypothesis RealPuiseux)
+    (h : Theorem323Statement RealPuiseux)
     [Semialgebraic.TarskiSeidenberg RealPuiseux]
     (hS1 : SemialgebraicCircleHomologyHypothesis RealPuiseux) :
     betaPuR hpoints h (PuiseuxVariety.cls example328PuiseuxObject) = 1 + Polynomial.X := by
@@ -427,7 +427,7 @@ the curve `X = {x⁶ + x²y² + y⁶ = t}`. -/
 theorem example328_betaLim_ne_betaPuR
     (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
     (h : McCroryParusinskiTheorem) (hS1 : RealCircleHomologyHypothesis)
-    (h323 : Theorem323Hypothesis RealPuiseux)
+    (h323 : Theorem323Statement RealPuiseux)
     [Semialgebraic.TarskiSeidenberg RealPuiseux]
     (hS1sa : SemialgebraicCircleHomologyHypothesis RealPuiseux) :
     betaLim h ≠ betaPuR hpoints h323 := by

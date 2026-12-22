@@ -13,12 +13,15 @@ import MilnorSection4.TopologicalZeta
 import MilnorSection4.Example419
 import MilnorSection4.HLComparison
 import MilnorSection4.TopologicalMilnor
+import MilnorSection4.InfinitesimalFiber
 import MilnorSection4.Remark49
 import MilnorSection4.ThetaCompatibility
 import MilnorSection4.Remark49Values
 import MilnorSection4.ComplexMilnorFiber
 import MilnorSection4.MilnorFiberT
 import MilnorSection4.Remark417
+import MilnorSection4.SignedValueGroup
+import MilnorSection4.SingularEuler
 import MilnorSection4.Literature
 import MilnorSection4.PaperStatements41
 import MilnorSection4.PaperStatements42

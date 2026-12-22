@@ -6,6 +6,7 @@ import MilnorSection4.TConvexIntegral
 import MilnorSection4.Remark49Maps
 import MilnorSection4.Remark49
 import MilnorSection4.Remark49Values
+import MilnorSection4.SignedValueGroup
 
 /-!
 # Paper statements for Section 4.1 (The universal additive invariant)
@@ -236,7 +237,7 @@ theorem section_4_1_opening (L : Section4Literature) :
 
 /-! ### Notation 4.1: signed valuation and two-to-one quotient onto the unsigned value group -/
 
-/-- **Notation 4.1 (unconditional)**:
+/-- **Notation 4.1**:
 
 1. The quotient homomorphism `realPuiseuxVrv : RealPuiseuxRV →* RealPuiseuxGamma` is surjective
    with kernel `K^+ = realPuiseuxPositiveResidueSubgroup`.
@@ -244,7 +245,19 @@ theorem section_4_1_opening (L : Section4Literature) :
    composition `realPuiseuxVrv ∘ rvUnit`, extending to `realPuiseuxSignedVal0` on `RealPuiseux`.
 3. `realPuiseuxGammaToUnsigned` maps `RealPuiseuxGamma` surjectively onto the unsigned value
    group with two-element kernel `{1, realPuiseuxSignedVal (-1)}`, making `RealPuiseuxGamma` a
-   two-to-one extension of the unsigned value group. -/
+   two-to-one extension of the unsigned value group.
+4. The same holds for every linearly ordered field `F` with an order-convex valuation subring `O`,
+   hence for every nonarchimedean model of a `T`-convex theory: with `K^+` the classes of the positive
+   units, `Γ = RV / K^+` and `v = vrv ∘ rv`, two elements have the same signed value exactly when they
+   have the same valuation and the same sign; `Γ` is the disjoint union of its positive part and the
+   translate of the positive part by `v(-1)`; the positive part maps bijectively onto the unsigned value
+   group, and every fibre of `Γ` over it has two elements. For `ℝ⟨⟨t⟩⟩` these are the objects of 1–3.
+5. Euler characteristics: the inverse image of a set `I` of `l`-tuples of unsigned values, under the
+   double cover in each coordinate, is the disjoint union of the `2^l` sign translates of the positive lift
+   of `I`, so every additive function invariant under sign changes takes on it `2^l` times its value on
+   the positive lift. For `ℝ⟨⟨t⟩⟩`, given the Euler characteristics of the signed value group (a
+   `RealPuiseuxTGammaAndPsiData`, constructed in Remark 4.9), the bounded and geometric ones are, in
+   degree `l`, `2^l` times those of the unsigned group. -/
 theorem notation_4_1 :
     Function.Surjective realPuiseuxVrv ∧
     realPuiseuxVrv.ker = realPuiseuxPositiveResidueSubgroup ∧
@@ -256,13 +269,84 @@ theorem notation_4_1 :
     Function.Surjective realPuiseuxGammaToUnsigned ∧
     ((realPuiseuxGammaToUnsigned.ker : Set RealPuiseuxGamma) =
         {1, realPuiseuxSignedVal (-1)} ∧
-      realPuiseuxSignedVal (-1) ≠ 1) :=
+      realPuiseuxSignedVal (-1) ≠ 1) ∧
+    (∀ {F : Type} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (O : ValuationSubring F)
+        (hO : IsOrderConvex O),
+      (∀ s : RV O, s ∈ SignedValueGroup.positiveResidueSubgroup O hO ↔
+        ∃ x : Fˣ, 0 < (x : F) ∧ O.valuation (x : F) = 1 ∧ rvUnit O x = s) ∧
+      Function.Surjective (SignedValueGroup.vrv O hO) ∧
+      (SignedValueGroup.vrv O hO).ker = SignedValueGroup.positiveResidueSubgroup O hO ∧
+      (∀ x : Fˣ, SignedValueGroup.signedVal O hO x = SignedValueGroup.vrv O hO (rvUnit O x)) ∧
+      (∀ x y : Fˣ, SignedValueGroup.signedVal O hO x = SignedValueGroup.signedVal O hO y ↔
+        O.valuation (x : F) = O.valuation (y : F) ∧ (0 < (x : F) ↔ 0 < (y : F))) ∧
+      (∀ x : Fˣ, SignedValueGroup.toUnsigned O hO (SignedValueGroup.signedVal O hO x) =
+        Units.map O.valuation.toMonoidHom x) ∧
+      Function.Surjective (SignedValueGroup.toUnsigned O hO) ∧
+      ((SignedValueGroup.toUnsigned O hO).ker : Set (SignedValueGroup.Gamma O hO)) =
+        {1, SignedValueGroup.signedVal O hO (-1)} ∧
+      SignedValueGroup.signedVal O hO (-1) ≠ 1 ∧
+      (∀ g : SignedValueGroup.Gamma O hO,
+        (g ∈ SignedValueGroup.gammaPos O hO ∨
+          SignedValueGroup.signedVal O hO (-1) * g ∈ SignedValueGroup.gammaPos O hO) ∧
+        ¬ (g ∈ SignedValueGroup.gammaPos O hO ∧
+          SignedValueGroup.signedVal O hO (-1) * g ∈ SignedValueGroup.gammaPos O hO)) ∧
+      Function.Bijective
+        (fun g : SignedValueGroup.gammaPos O hO => SignedValueGroup.toUnsigned O hO g) ∧
+      (∀ γ : O.ValueGroupˣ,
+        Set.ncard {g : SignedValueGroup.Gamma O hO | SignedValueGroup.toUnsigned O hO g = γ} = 2) ∧
+      (∀ {l : ℕ} (I : Set (Fin l → O.ValueGroupˣ)),
+        SignedValueGroup.doubleCover O hO I =
+            ⋃ ε, SignedValueGroup.signTranslate O hO ε '' SignedValueGroup.lift O hO I ∧
+          Pairwise (Function.onFun Disjoint
+            (fun ε => SignedValueGroup.signTranslate O hO ε '' SignedValueGroup.lift O hO I)) ∧
+          Set.BijOn (fun (g : Fin l → SignedValueGroup.Gamma O hO) i =>
+            SignedValueGroup.toUnsigned O hO (g i)) (SignedValueGroup.lift O hO I) I ∧
+          ∀ (𝒟 : Set (Set (Fin l → SignedValueGroup.Gamma O hO)))
+            (χ : Set (Fin l → SignedValueGroup.Gamma O hO) → ℤ),
+            ∅ ∈ 𝒟 → (∀ ⦃A B⦄, A ∈ 𝒟 → B ∈ 𝒟 → A ∪ B ∈ 𝒟) → χ ∅ = 0 →
+            (∀ ⦃A B⦄, A ∈ 𝒟 → B ∈ 𝒟 → Disjoint A B → χ (A ∪ B) = χ A + χ B) →
+            (∀ ε ⦃A⦄, A ∈ 𝒟 → χ (SignedValueGroup.signTranslate O hO ε '' A) = χ A) →
+            (∀ ε, SignedValueGroup.signTranslate O hO ε '' SignedValueGroup.lift O hO I ∈ 𝒟) →
+            χ (SignedValueGroup.doubleCover O hO I) =
+              2 ^ l * χ (SignedValueGroup.lift O hO I))) ∧
+    (SignedValueGroup.vrv realPuiseuxValuationRing realPuiseuxValuationRing_isOrderConvex =
+        realPuiseuxVrv ∧
+      SignedValueGroup.signedVal realPuiseuxValuationRing realPuiseuxValuationRing_isOrderConvex =
+        realPuiseuxSignedVal ∧
+      SignedValueGroup.toUnsigned realPuiseuxValuationRing realPuiseuxValuationRing_isOrderConvex =
+        realPuiseuxGammaToUnsigned) ∧
+    (∀ (T : RealPuiseuxTGammaAndPsiData) {l : ℕ} {y : TraceGammaGrothendieckRing M₀},
+      y ∈ traceGammaDegreeSubgroup M₀ l →
+        T.tGammaChiB (gammaTraceToTGamma y) = 2 ^ l * chiBM M₀ hdiv₀ y ∧
+        T.tGammaChiG (gammaTraceToTGamma y) = 2 ^ l * chiGM M₀ hdiv₀ y) :=
   ⟨QuotientGroup.mk'_surjective realPuiseuxPositiveResidueSubgroup,
    QuotientGroup.ker_mk' realPuiseuxPositiveResidueSubgroup,
    fun _ => rfl,
    realPuiseuxSignedVal0_coe_unit,
    realPuiseuxGammaToUnsigned_surjective,
-   realPuiseuxGammaToUnsigned_ker_eq_pair⟩
+   realPuiseuxGammaToUnsigned_ker_eq_pair,
+   fun O hO =>
+     ⟨SignedValueGroup.mem_positiveResidueSubgroup_iff O hO,
+      SignedValueGroup.vrv_surjective O hO,
+      SignedValueGroup.vrv_ker O hO,
+      fun _ => rfl,
+      SignedValueGroup.signedVal_eq_iff O hO,
+      SignedValueGroup.toUnsigned_signedVal O hO,
+      SignedValueGroup.toUnsigned_surjective O hO,
+      SignedValueGroup.toUnsigned_ker_eq_pair O hO,
+      SignedValueGroup.signedVal_neg_one_ne_one O hO,
+      SignedValueGroup.gammaPos_or_neg O hO,
+      SignedValueGroup.toUnsigned_gammaPos_bijective O hO,
+      SignedValueGroup.toUnsigned_fibre_ncard O hO,
+      fun I =>
+        ⟨SignedValueGroup.doubleCover_eq_iUnion O hO I,
+         SignedValueGroup.pairwise_disjoint_signTranslate_lift O hO I,
+         SignedValueGroup.toUnsigned_lift_bijOn O hO I,
+         SignedValueGroup.chi_doubleCover O hO I⟩⟩,
+   ⟨SignedValueGroup.vrv_realPuiseux,
+    SignedValueGroup.signedVal_realPuiseux,
+    SignedValueGroup.toUnsigned_realPuiseux⟩,
+   fun T {_ _} hy => tGammaChi_signedPullback_of_mem_degree T hy⟩
 
 /-! ### Example 4.2: `puR` as a model of `TCVF` with signed valuation `±e^ℚ` -/
 

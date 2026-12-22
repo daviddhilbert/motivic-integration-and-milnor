@@ -2,6 +2,7 @@ import MilnorSection3.Literature
 import MilnorSection3.FiberDisc
 import MilnorSection3.Poincare.Example328Beta
 import MilnorSection3.Examples.Example328
+import MilnorSection3.Poincare.LimitRealizations
 
 /-!
 # Paper statements for Section 3.5 (Concerning the virtual Poincaré polynomial)
@@ -33,9 +34,10 @@ proved by direct reference to existing declarations in `MilnorSection3`.
   `realClosedFieldTransfer`, `beta`, `betaR`, `betaLim`, `betaPuR`, `beta_affineClass`,
   `betaAffineLoc`, `betaLimG`, `remark_3_24`, and `corollary_3_27`.
 * In Remark 3.25, the first paragraph recalls a comparison with limit mixed Hodge structures over
-  an algebraically closed discretely valued field and raises an open question in the real setting,
-  which is not formalized; the second paragraph (`β` extended to `K RVar[[𝔸]⁻¹] → ℤ[u, u⁻¹]` and
-  `β^lim_g`) is recorded below.
+  the algebraic closure of a henselian discretely valued field, which is not stated, and raises an open
+  question in the real setting. Both the analogue of `β^lim` for an arbitrary realization of complex
+  varieties over `ℝ((t))` and the second paragraph (`β` extended to `K RVar[[𝔸]⁻¹] → ℤ[u, u⁻¹]` and
+  `β^lim_g`) are recorded below.
 * For Example 3.28, Lemma 3.27A, the fiber and integral identities for `f(x, y) = x⁶ + x²y² + y⁶`,
   the geometric properties of `X = {x⁶ + x²y² + y⁶ = t} ⊆ ℝ⟨⟨t⟩⟩²`, and `β^{ℝ⟨⟨t⟩⟩}([X]) = 1 + u`
   (evaluated on `AlgebraicSets.algebraicSetClass example328PuiseuxCurve`) are recorded here, and
@@ -463,18 +465,43 @@ theorem section_3_5_betaLim_and_betaPuR (L : Section3Literature) :
 2. Replacing `𝔼_b` by `𝔼_g` (hence `VolPuR` by `VolPuRG : K VF_puR →+* K RVar[[𝔸]⁻¹]`) yields the
    homomorphism `L.betaLimG = L.betaAffineLoc ∘ VolPuRG ∘ vfTraceHom : K tRVar_S →+* ℤ[u, u⁻¹]`.
 
-Lean form: the first paragraph of Remark 3.25 (discussing an external comparison with limit mixed
-Hodge structures over an algebraically closed discretely valued field and an open question in the
-real setting) is not formalized; the second paragraph is recorded here. -/
+3. The construction of `β^lim` makes sense for any realization. For a ring homomorphism `h` out of
+   the Grothendieck ring of complex varieties (for instance the Hodge–Deligne polynomial),
+   `complexLimitRealization h` applies `h` to the complex motivic volume; for a ring homomorphism `b`
+   out of `K RVar`, `realLimitRealization b` applies `b` to the real motivic volume, and
+   `realLimitRealization β = β^lim`. For a set defined over `ℝ((t))` in the algebraically closed ambient
+   field, the complex value and the real value of its trace on `ℝ⟨⟨t⟩⟩` are read off one class over `ℝ`
+   (`limitClass`), by scalar extension to `ℂ` and by real points. Both return the realization of the
+   variety itself on smooth projective varieties with constant coefficients.
+
+Lean form: the theorem recalled in the first paragraph, that for the Hodge–Deligne polynomial the
+complex construction computes the polynomial of the limit mixed Hodge structure, is not stated, since
+Mathlib has no mixed Hodge structures; the question about the real setting is open. -/
 theorem remark_3_25 (L : Section3Literature) :
     L.beta krVarAffineClass = Polynomial.X ∧
     (∀ x : KRVar,
       L.betaAffineLoc (algebraMap KRVar KRVarAffineLoc x) = Polynomial.toLaurent (L.beta x)) ∧
     L.betaAffineLoc krVarAffineInv = LaurentPolynomial.T (-1) ∧
-    L.betaLimG = L.betaAffineLoc.comp (VolPuRG.comp PuiseuxVariety.vfTraceHom) :=
+    L.betaLimG = L.betaAffineLoc.comp (VolPuRG.comp PuiseuxVariety.vfTraceHom) ∧
+    (∀ {A : Type} [CommRing A] (h : KVarC →+* A),
+      complexLimitRealization h = (h.comp scalarExtension).comp limitClass ∧
+      ∀ X : SmoothProjectiveRealVariety,
+        complexLimitRealization h (nativeVFClass (PuiseuxVarietyTrace.formulaObject
+            (Corollary327.puiseuxObject X.X).formula)) =
+          h (Variety.cls (Variety.ofComplex (complexify X.X).X))) ∧
+    (∀ {A : Type} [CommRing A] (b : KRVar →+* A),
+      b.comp (VolPuR.comp (vfTraceRingHom closedRealPuiseuxHenselianSubstructure)) =
+          (b.comp XiR).comp limitClass ∧
+      ∀ X : SmoothProjectiveRealVariety,
+        realLimitRealization b (PuiseuxVariety.cls (Corollary327.puiseuxObject X.X)) =
+          b (RealVariety.cls X.X)) ∧
+    realLimitRealization L.beta = L.betaLim :=
   ⟨L.beta_affineClass,
    betaAffineLoc_algebraMap L.mccroryParusinski L.beta_affineClass,
    betaAffineLoc_inv L.mccroryParusinski L.beta_affineClass,
+   rfl,
+   fun h => ⟨complexLimitRealization_eq h, complexLimitRealization_constant h⟩,
+   fun b => ⟨realVolume_eq_limitClass b, realLimitRealization_constant b⟩,
    rfl⟩
 
 /-! ### Lemma 3.26 -/

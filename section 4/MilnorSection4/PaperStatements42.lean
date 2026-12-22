@@ -15,22 +15,25 @@ import MilnorSection4.ComplexResidue
 import MilnorSection4.Lemma422
 import MilnorSection4.ComplexMilnorFiber
 import MilnorSection4.HLComparison
+import MilnorSection4.SingularEuler
+import MilnorSection4.InfinitesimalFiber
 
 /-!
 # Paper statements for Section 4.2 (Link with the topological Milnor fiber)
 
 This module collects the paper statements of Subsection 4.2 of *Motivic integration and Milnor
 fiber* (G. Fichou and Y. Yin) in paper order, proved by direct reference to the supporting modules
-of `MilnorSection4`. All published literature inputs enter solely through `L : Section4Literature`
-(`MilnorSection4/Literature.lean`).
+of `MilnorSection4`. All published literature inputs enter through `L : Section4Literature`
+(`MilnorSection4/Literature.lean`), except the comparison of Euler characteristics for complex varieties
+in Remark 4.10, which is a hypothesis of that statement only.
 
 ## Conventions and scope
 
-* **Borel–Moore homology and Remark 4.10**: the expository opening of Subsection 4.2.1 recalling
-  Borel–Moore homology of locally compact semialgebraic sets and Remark 4.10 (non-additivity of
-  ordinary singular-cohomology Euler characteristic on semialgebraic sets versus varieties over `ℂ`)
-  are not formalized, as nothing later in Section 4 uses them; throughout, `χ` is the o-minimal
-  Euler characteristic `ominimalEuler` constructed in `MilnorSection4/SemialgebraicEuler.lean`.
+* **Borel–Moore homology**: the expository opening of Subsection 4.2.1, which recalls Borel–Moore
+  homology of locally compact semialgebraic sets, is not formalized, as nothing later in Section 4
+  uses it; throughout, `χ` is the o-minimal Euler characteristic `ominimalEuler` constructed in
+  `MilnorSection4/SemialgebraicEuler.lean`. The Euler characteristic of singular cohomology in
+  Remark 4.10 is `SingularEuler.singularEuler` (`MilnorSection4/SingularEuler.lean`).
 * **Local order topology**: the order topology on `RealPuiseux` is installed locally via
   `letI := Preorder.topology RealPuiseux` rather than as a global instance, and
   `MotivicMilnor.Section3.RealPuiseuxClosed` is not opened here.
@@ -197,9 +200,50 @@ theorem section_4_2_opening (L : Section4Literature) :
       chiTg_comp_defTInclusion_eq_chiTb_comp_defTInclusion
         L.cellDecomposition L.eulerExistence I T L.eK⟩
 
+/-! ### Remark 4.10: the singular Euler characteristic on semialgebraic sets -/
+
+/-- **Remark 4.10 (Euler characteristic of singular cohomology)**:
+
+1. The Euler characteristic of singular cohomology is not additive on semialgebraic sets: there are
+   disjoint semialgebraic subsets `A`, `B` of the line such that `A`, `B`, and `A ∪ B` have finite Betti
+   numbers and `singularEuler (A ∪ B) ≠ singularEuler A + singularEuler B`. For example, the values for
+   the origin, its complement, and the whole line are `1`, `2`, and `1`.
+2. On complex varieties it coincides with the o-minimal Euler characteristic, which is the Euler
+   characteristic `χ^BM` of Borel–Moore homology, and is therefore additive on disjoint unions.
+
+Lean form: Betti numbers are those of singular homology modulo two. Part 2 is stated for locally closed
+algebraic subsets of `ℂ^n` in real coordinates, whose union is also assumed to be locally closed; its
+first claim is the classical comparison
+`SingularEuler.ComplexVarietyEulerComparison`, taken as a hypothesis, and additivity is deduced from
+it. -/
+theorem remark_4_10 (L : Section4Literature) :
+    ((∃ (A B : Set (Fin 1 → ℝ)), Semialgebraic.IsSemialgebraic A ∧
+        Semialgebraic.IsSemialgebraic B ∧ Disjoint A B ∧ SingularEuler.HasFiniteBetti A ∧
+        SingularEuler.HasFiniteBetti B ∧ SingularEuler.HasFiniteBetti (A ∪ B) ∧
+        SingularEuler.singularEuler (A ∪ B) ≠
+          SingularEuler.singularEuler A + SingularEuler.singularEuler B) ∧
+      SingularEuler.singularEuler ({0} : Set (Fin 1 → ℝ)) = 1 ∧
+      SingularEuler.singularEuler {x : Fin 1 → ℝ | x ≠ 0} = 2 ∧
+      SingularEuler.singularEuler (Set.univ : Set (Fin 1 → ℝ)) = 1) ∧
+    (SingularEuler.ComplexVarietyEulerComparison L →
+      ∀ {n : ℕ} {V V₁ V₂ : Set (Fin n → ℂ)},
+        SingularEuler.IsLocallyClosedComplexAlgebraic V →
+        SingularEuler.IsLocallyClosedComplexAlgebraic V₁ →
+        SingularEuler.IsLocallyClosedComplexAlgebraic V₂ →
+        V = V₁ ∪ V₂ → V₁ ∩ V₂ = ∅ →
+          SingularEuler.singularEuler (SingularEuler.realification V) =
+            SingularEuler.singularEuler (SingularEuler.realification V₁) +
+              SingularEuler.singularEuler (SingularEuler.realification V₂)) :=
+  ⟨⟨SingularEuler.singularEuler_not_additive,
+    SingularEuler.finiteBetti_and_singularEuler_zero.2,
+    SingularEuler.finiteBetti_and_singularEuler_punctured_line.2,
+    SingularEuler.finiteBetti_and_singularEuler_univ.2⟩,
+   fun hcmp _ _ _ _ hV hV₁ hV₂ hu hd =>
+     SingularEuler.singularEuler_realification_additive hcmp hV hV₁ hV₂ hu hd⟩
+
 /-! ### Notation 4.11: real, Puiseux, boundary, and infinitesimal Milnor fibres -/
 
-/-- **Notation 4.11 (unconditional)**:
+/-- **Notation 4.11**:
 
 1. The fixed element `t = puiseuxUniformizer` lies in `𝓜^+`.
 2. For every polynomial germ chart `C`, the closed and open real Milnor fibres `F̄_{a, r}` and
@@ -210,10 +254,16 @@ theorem section_4_2_opening (L : Section4Literature) :
 4. The infinitesimal Milnor fibre `𝓕` equals `{x ∈ X(O) | ‖x‖² ∈ 𝓜 ∧ f(x) = t}` as well as each of
    the four intersections `⋂_{r ∈ 𝓤^+} 𝓕̄_r`, `⋂_{r ∈ 𝓤^+} 𝓕_r`, `⋂_{r ∈ ℝ^+} 𝓕̄_r`, and
    `⋂_{r ∈ ℝ^+} 𝓕_r`, and is definable in `realPuiseuxTCVFStructure` over
-   `realPuiseuxOrdFullBase`. -/
+   `realPuiseuxOrdFullBase`.
+5. In general `𝓕` is not definable in the language of `T`: for the first coordinate function on the
+   plane (`coordinateChart`), `𝓕` is `{t} × 𝓜`, which is not semialgebraic and, by quantifier elimination
+   for real closed fields, not definable with parameters in the language of ordered rings, in the
+   language of ordered fields, or in its universal expansion used in this section.
+
+Everything except the definability statements in 5 is unconditional. -/
 theorem notation_4_11 :
     (0 < puiseuxUniformizer ∧ puiseuxUniformizer ∈ realPuiseuxValuationRing.nonunits) ∧
-    ∀ C : GermChart,
+    (∀ C : GermChart,
       (∀ a r : ℝ,
         Semialgebraic.IsSemialgebraic (closedRealMilnorFiber C a r) ∧
         Semialgebraic.IsSemialgebraic (openRealMilnorFiber C a r)) ∧
@@ -243,7 +293,21 @@ theorem notation_4_11 :
         infinitesimalMilnorFiber C =
           ⋂ (r : ℝ) (_ : 0 < r), openPuiseuxMilnorFiber C (realToRealPuiseux r) ∧
         SortedDefinableOver realPuiseuxTCVFStructure realPuiseuxOrdFullBase.carrier
-          (semialgebraicVFCarrier (infinitesimalMilnorFiber C))) :=
+          (semialgebraicVFCarrier (infinitesimalMilnorFiber C)))) ∧
+    (coordinateChart.EtaleAtOrigin ∧
+      infinitesimalMilnorFiber coordinateChart =
+        {x : Fin 2 → RealPuiseux | x 0 = puiseuxUniformizer ∧
+          x 1 ∈ realPuiseuxValuationRing.nonunits} ∧
+      ¬ Semialgebraic.IsSemialgebraic (infinitesimalMilnorFiber coordinateChart) ∧
+      (RealClosedQuantifierElimination →
+        ¬ (Set.univ : Set RealPuiseux).Definable orderedRingLanguage
+          (infinitesimalMilnorFiber coordinateChart) ∧
+        (letI := standardStructure RealPuiseux;
+          ¬ (Set.univ : Set RealPuiseux).Definable orderedFieldLanguage
+            (infinitesimalMilnorFiber coordinateChart)) ∧
+        (letI := rcfUnivStandardStructure RealPuiseux;
+          ¬ (Set.univ : Set RealPuiseux).Definable rcfUnivLanguage
+            (infinitesimalMilnorFiber coordinateChart)))) :=
   ⟨⟨puiseuxUniformizer_pos, puiseuxUniformizer_mem_nonunits⟩,
    fun C =>
      ⟨fun a r => ⟨isSemialgebraic_closedRealMilnorFiber C a r,
@@ -260,7 +324,13 @@ theorem notation_4_11 :
         infinitesimalMilnorFiber_eq_iInter_open_units C,
         infinitesimalMilnorFiber_eq_iInter_closed_real C,
         infinitesimalMilnorFiber_eq_iInter_open_real C,
-        infinitesimalMilnorFiber_definable C⟩⟩⟩
+        infinitesimalMilnorFiber_definable C⟩⟩,
+   ⟨coordinateChart_etaleAtOrigin,
+    infinitesimalMilnorFiber_coordinateChart,
+    infinitesimalMilnorFiber_coordinateChart_not_isSemialgebraic,
+    fun hQE => ⟨infinitesimalMilnorFiber_coordinateChart_not_definable_orderedRing hQE,
+      infinitesimalMilnorFiber_coordinateChart_not_definable_orderedField hQE,
+      infinitesimalMilnorFiber_coordinateChart_not_definable_rcfUniv hQE⟩⟩⟩
 
 /-! ### Proposition 4.12, Lemma 4.13, and Lemma 4.14 -/
 

@@ -2,6 +2,8 @@ import MilnorSection3.Literature
 import MilnorSection3.Milnor.ChartIndependence
 import MilnorSection3.Milnor.JetRemark317
 import MilnorSection3.Poincare.Example322Beta
+import MilnorSection3.Poincare.OMinimality
+import MilnorSection3.Zeta.EquivariantZeta
 import MilnorSection3.Examples.Example328
 
 /-!
@@ -36,8 +38,11 @@ existing declarations in `MilnorSection3`.
 * Literature results (the mod-two singular homology of the circle in Example 3.22, and the inputs of
   the virtual Poincaré polynomial) are supplied through the single structure `Section3Literature`
   (`Literature.lean`).
-* In Remark 3.17, Fichou's `μ_2`-equivariant motivic zeta function `Z^G(T)` and its limit at
-  infinity are external constructions mentioned in passing and are not formalized.
+* In Remark 3.17, the coefficients of the zeta function `Z^G(T)` with `μ_2`-actions are taken in the
+  Grothendieck ring `RealConstructible.Involutive.KInv ℝ` of real algebraically constructible sets with
+  a regular involution (`Variety/InvolutionRing.lean`), localized at the class of the affine line. Fichou's
+  rationality theorem is about the equivariant virtual Poincaré series, one realization of this ring; it
+  is not proved or used here, and rationality in the ring itself is not claimed for a general germ.
 
 ## Definitions recorded by reference
 
@@ -644,9 +649,21 @@ the example `f = x^2`)**:
    odd `m` over any integral domain over `ℝ` (so `𝒳_m^1 = ∅`), whereas for even `m = 2k`, the real
    arc space `𝒳_{2k}^1` is in explicit bijection with `{±1} × ℝ^k`, on which the `t ↦ -t`
    involution acts by `(s, v) ↦ ((-1)^k s, j ↦ (-1)^{k + 1 + j} v_j)`.
+4. The zeta function `Z^G(T)` with the `μ_2`-actions (`EquivariantZeta.equivariantZeta`) has `m`-th
+   coefficient `[𝒳_m^1] [𝔸]^{-md}`, where `𝒳_m^1` carries `t ↦ -t` for even `m` and the identity for
+   odd `m`. Its coefficients are classes of real algebraically constructible sets with an involution; as
+   in the equivariant virtual Poincaré series, a linear action on a trivial bundle counts as the trivial
+   action. Forgetting the involutions gives `Z^1(T)`.
+5. For `f = x^2`, the coefficient of `T^2` in `Z^G(T)` is `[𝔸]^{-1}` times the class of two points that
+   are exchanged, `Z^G(T) (1 - [𝔸]^{-2} T^4)` is a polynomial, and `-lim_{T → ∞} Z^G(T)` is the class of
+   two points with the trivial involution.
 
-Lean form: Fichou's `μ_2`-equivariant series `Z^G(T)` and its limit at infinity, mentioned in
-passing in Remark 3.17, are not formalized. -/
+Lean form: the statements in 5 are proved for every additive realization of these classes in which
+the affine line acts by a unit, and then for the localized Grothendieck ring itself. For a general germ,
+Fichou proves rationality for the equivariant virtual Poincaré series, which is one such realization; this
+is not proved or used here, and nothing is claimed for the Grothendieck ring. The property that every
+such series is rational with a finite limit is written as `EquivariantZeta.RationalWithLimit`. It is not
+proved here that the two classes of two points in 5 are different. -/
 theorem remark_3_17 :
     (∀ (m : ℕ+) (hm : Even (m : ℕ)),
       orderOf (complexNegOneRootOfUnity m hm) = 2 ∧
@@ -701,7 +718,37 @@ theorem remark_3_17 :
               (-1 : ℝ) ^ (k : ℕ) * p.1.val ∧
             ∀ j : Fin (k : ℕ),
               (squareRealJetsEvenEquiv k (realJetNegInvolution squareChart (2 * k) hm 1 a)).2 j =
-                (-1 : ℝ) ^ ((k : ℕ) + 1 + (j : ℕ)) * p.2 j))) :=
+                (-1 : ℝ) ^ ((k : ℕ) + 1 + (j : ℕ)) * p.2 j))) ∧
+    ((∀ (C : GermChart) (m : ℕ+),
+        PowerSeries.coeff (m : ℕ) (EquivariantZeta.equivariantZeta C) =
+          EquivariantZeta.tautological.β
+              (RealConstructible.Involutive.cls (EquivariantZeta.jetObject C m)) *
+            ↑(EquivariantZeta.tautological.u ^ (-((m : ℕ) * C.dim : ℕ) : ℤ)) ∧
+        RealConstructible.Involutive.forget ℝ
+            (RealConstructible.Involutive.cls (EquivariantZeta.jetObject C m)) =
+          RealVariety.pointsBCRQuotGen ℝ (RealVariety.cls (positiveJetVarietyReal C m))) ∧
+      (∀ (C : GermChart) (hC : C.EtaleAtOrigin),
+        EquivariantZeta.series EquivariantZeta.forgetful C =
+          PowerSeries.map EquivariantZeta.comparison (positiveZetaTheta C hC))) ∧
+    ((∀ {A : Type} [CommRing A] (β : EquivariantZeta.Realization A),
+        EquivariantZeta.series β squareChart *
+            (1 - PowerSeries.C (↑(β.u ^ (-2 : ℤ)) : A) * PowerSeries.X ^ 4) =
+          PowerSeries.C (β.β (RealConstructible.Involutive.cls
+              (RealConstructible.Involutive.twoPoints ℝ (-1))) * ↑(β.u ^ (-1 : ℤ))) *
+              PowerSeries.X ^ 2 +
+            PowerSeries.C (β.β 2 * ↑(β.u ^ (-2 : ℤ))) * PowerSeries.X ^ 4 ∧
+        ∃ z : DaggerFinite β.u, daggerExpansion β.u z = EquivariantZeta.series β squareChart ∧
+          -limitAtInfinity β.u z = β.β 2) ∧
+      PowerSeries.coeff 2 (EquivariantZeta.equivariantZeta squareChart) =
+        EquivariantZeta.tautological.β (RealConstructible.Involutive.cls
+            (RealConstructible.Involutive.twoPoints ℝ (-1))) *
+          ↑(EquivariantZeta.tautological.u⁻¹) ∧
+      ∀ z : DaggerFinite EquivariantZeta.tautological.u,
+        daggerExpansion EquivariantZeta.tautological.u z =
+            EquivariantZeta.equivariantZeta squareChart →
+          -limitAtInfinity EquivariantZeta.tautological.u z =
+            EquivariantZeta.tautological.β (RealConstructible.Involutive.cls
+              (RealConstructible.Involutive.twoPoints ℝ 1))) :=
   ⟨fun m hm => ⟨complexNegOneRootOfUnity_orderOf m hm,
      fun hζ => eq_complexNegOneRootOfUnity_of_orderOf_eq_two m hm hζ,
      muHatProj_negOneMuHatLift m hm,
@@ -721,7 +768,12 @@ theorem remark_3_17 :
     fun k => ⟨⟨squareRealJetsEvenEquiv k⟩,
       ⟨squarePositiveJetRealPointsEvenEquiv k⟩,
       ⟨squareRealJetVarietyPointsEvenEquiv k⟩,
-      squareRealJetsEvenEquiv_negInvolution k⟩⟩⟩
+      squareRealJetsEvenEquiv_negInvolution k⟩⟩,
+   ⟨fun C m => ⟨EquivariantZeta.series_coeff_pos _ C m, EquivariantZeta.forget_jetObject C m⟩,
+    fun C hC => EquivariantZeta.series_forgetful C hC⟩,
+   ⟨fun β => ⟨EquivariantZeta.series_square_mul β, EquivariantZeta.series_square_dagger β⟩,
+    EquivariantZeta.equivariantZeta_square_coeff_two,
+    fun z hz => EquivariantZeta.equivariantZeta_square_neg_limitAtInfinity z hz⟩⟩
 
 /-! ### Section 3.4: twisted real form, negative truncated arcs, and `Z^{-1}(T)` -/
 
@@ -1022,7 +1074,10 @@ theorem theorem_3_19 :
    `𝒳` whose chart coordinates lie in `ℝ⟨⟨t⟩⟩` (`ambientRealPuiseuxSubfield`).
 2. The unlocalized real motivic Milnor fibre class `𝒮^1` in `K RVar` can be computed directly as
    `Vol_puR([𝒳^1])`.
-3. `RealPuiseux` (`ℝ⟨⟨t⟩⟩`) is a real closed field. -/
+3. `RealPuiseux` (`ℝ⟨⟨t⟩⟩`) is a real closed field.
+4. By quantifier elimination for real closed fields, `RealPuiseux` is o-minimal: every subset of the
+   line definable with parameters in the language of ordered rings is a finite union of points and
+   open intervals with endpoints in `RealPuiseux ∪ {±∞}`. -/
 theorem remark_3_20 :
     (∀ (C : GermChart) (hC : C.EtaleAtOrigin),
       (realMilnorVFObject C hC).carrier =
@@ -1030,9 +1085,11 @@ theorem remark_3_20 :
           ∀ i, x.1 i ∈ ambientRealPuiseuxSubfield DiamondIntegral.Section8.Closed.ambient} ∧
       positiveMotivicMilnorClass C hC =
         VolPuR (of (traceVFSemiringClass (realMilnorVFObject C hC)))) ∧
-    IsRealClosed RealPuiseux :=
+    IsRealClosed RealPuiseux ∧
+    (RealClosedQuantifierElimination → IsOMinimalOrderedField RealPuiseux) :=
   ⟨fun C hC => ⟨realMilnorVFObject_carrier C hC, MotivicMilnor.Section3.remark_3_20 C hC⟩,
-   realPuiseuxIsRealClosed⟩
+   realPuiseuxIsRealClosed,
+   realPuiseux_isOMinimal⟩
 
 /-! ### Remark 3.21 (geometric volume `Vol^ℝ_g([𝒳])`) -/
 

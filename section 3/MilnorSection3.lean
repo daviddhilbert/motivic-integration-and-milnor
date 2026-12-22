@@ -98,6 +98,7 @@ import MilnorSection3.Zeta.ThetaLocalization
 import MilnorSection3.Zeta.ThetaSpecialization
 import MilnorSection3.Zeta.MilnorClassComparison
 import MilnorSection3.Zeta.Theorem319Theta
+import MilnorSection3.Zeta.EquivariantZeta
 import MilnorSection3.Poincare.RealClosedQELanguage
 import MilnorSection3.Poincare.RealClosedQEDictionary
 import MilnorSection3.Poincare.RealClosedQESemialgebraic
@@ -114,6 +115,9 @@ import MilnorSection3.Poincare.RealPuiseuxClosed
 import MilnorSection3.Poincare.PuiseuxVarieties
 import MilnorSection3.Poincare.PuiseuxVarietyTrace
 import MilnorSection3.Poincare.LimitPoincare
+import MilnorSection3.Poincare.LimitRealizations
+import MilnorSection3.Poincare.OMinimality
+import MilnorSection3.Variety.InvolutionRing
 import MilnorSection3.Poincare.CircleValues
 import MilnorSection3.Poincare.Example322Beta
 import MilnorSection3.Poincare.Example328Beta

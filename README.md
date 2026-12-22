@@ -70,8 +70,8 @@ Continuous integration runs the build and the audit on every push.
 ## Status
 
 Sections 2–4 are formalized. There is no `sorry`, and every declaration passes the axiom audit. Each
-section README has a table from the items of the paper to their Lean declarations, and says where an
-expository remark is not stated. The paper statements are restated in the `PaperStatements` modules
+section README has a table from the items of the paper to their Lean declarations, and says where a
+passage is not stated. The paper statements are restated in the `PaperStatements` modules
 of each package, in the namespaces `MotivicMilnor.Section2.Paper` to `MotivicMilnor.Section4.Paper`.
 
 - **Section 2** takes no hypothesis from the literature. Remark 2.10 needs the homomorphism Θ of
@@ -86,7 +86,8 @@ of each package, in the namespaces `MotivicMilnor.Section2.Paper` to `MotivicMil
 - **Section 4** takes the structure `Section4Literature`, which contains that of Section 3, the named
   inputs of generalized-Euler, three results of van den Dries on semialgebraic sets, and one
   consequence of Milnor's work and Poincaré duality, used only in Theorem 4.23: the boundary of the
-  complex topological Milnor fiber has Euler characteristic 0.
+  complex topological Milnor fiber has Euler characteristic 0. Remark 4.10 takes one more, that the
+  Euler characteristics with and without compact supports agree on complex varieties.
 
 ## Licence
 

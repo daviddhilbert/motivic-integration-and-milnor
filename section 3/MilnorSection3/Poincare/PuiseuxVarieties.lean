@@ -519,8 +519,8 @@ theorem forgetConstructible_cls (X : Object S K) :
 
 /-- The comparison of the two presentations of the real Grothendieck ring
 used in Section 3.5. This is the injectivity part of the real-point
-comparison, in the form of the counterpart over the chosen point field of Fichou's
-Corollary 1.11. Surjectivity of the canonical comparison is already available. -/
+comparison over the chosen point field; over a real closed field it holds by the argument that
+Section 3.2 gives over `ℝ`. Surjectivity of the canonical comparison is already available. -/
 structure RealPointComparison (K : Type) [Field K] : Prop where
   /-- The canonical homomorphism to the constructible presentation is injective. -/
   injective : Function.Injective (RealVariety.pointsBCRQuotGen K)

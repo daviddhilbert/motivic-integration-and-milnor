@@ -99,8 +99,10 @@ module docstring says which field is not a published result as it stands.
   *Tame topology and o-minimal structures*, Chapter 9, (1.2)).
 * `complexMilnorBoundary`: vanishing of every semialgebraic Euler characteristic over `ℝ` on the
   boundary of the closed complex topological Milnor fibre for sufficiently small radii and fibre
-  values in an étale complex germ chart, combining transversality with small spheres (J. Milnor,
-  *Singular points of complex hypersurfaces*, Princeton University Press, 1968), Poincaré duality
+  values in an étale complex germ chart, combining transversality with small spheres (for
+  an isolated singularity J. Milnor, *Singular points of complex hypersurfaces*, Princeton
+  University Press, 1968; in general H. A. Hamm and Lê D. T., *Un théorème de Zariski du type de
+  Lefschetz*, Ann. Sci. École Norm. Sup. 6 (1973), 317–366), Poincaré duality
   for compact odd-dimensional smooth manifolds without boundary, and equality of the o-minimal and
   topological Euler characteristics on compact semialgebraic sets (M. Coste, *Real algebraic sets*,
   §1.8). -/

@@ -454,7 +454,8 @@ of the complex topological Milnor fibre for `0 < a ≪ r ≪ 1`.
 
 In a smooth complex germ chart `C` of dimension `d` at the origin, for sufficiently small real
 `0 < a ≪ r ≪ 1`, the fibre `f⁻¹(a)` meets the sphere `{x ∈ ℂ^N : ‖x‖ = r}` transversally
-(J. Milnor, *Singular points of complex hypersurfaces*, 1968), so `∂F̄_{a,r}` is a compact smooth
+(for an isolated singularity J. Milnor, *Singular points of complex hypersurfaces*, 1968; in general
+H. A. Hamm and Lê D. T., *Un théorème de Zariski du type de Lefschetz*, 1973), so `∂F̄_{a,r}` is a compact smooth
 manifold without boundary of odd real dimension `2d - 3` (and empty when `d ≤ 1` or when `f`
 vanishes identically near `0`). The topological Euler characteristic of a closed manifold of odd
 dimension vanishes, and for compact semialgebraic sets the o-minimal Euler characteristic equals

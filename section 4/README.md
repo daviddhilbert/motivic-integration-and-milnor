@@ -38,8 +38,10 @@ and the paper statements take the structure as a single argument `L`. The fields
 - `trivialization`: trivialization of semialgebraic families over the open intervals of a finite
   partition of the line, in bijection form (van den Dries, op. cit., Chapter 9, (1.2));
 - `complexMilnorBoundary`: for 0 < a ≪ r ≪ 1 the boundary of the complex topological Milnor fibre
-  has Euler characteristic 0 (it is a compact manifold of odd dimension: J. Milnor, *Singular points
-  of complex hypersurfaces*, 1968; the o-minimal Euler characteristic of a compact semialgebraic set
+  has Euler characteristic 0 (it is a compact manifold of odd dimension, since the fibre is transverse to
+  small spheres: J. Milnor, *Singular points of complex hypersurfaces*, 1968, for an isolated
+  singularity, and H. A. Hamm and Lê D. T., *Un théorème de Zariski du type de Lefschetz*, 1973, in
+  general; the o-minimal Euler characteristic of a compact semialgebraic set
   is its topological one: M. Coste, *Real algebraic sets*, §1.8). Used in Theorem 4.23 only.
 
 Remark 4.10 has one more input as a hypothesis of its own, `ComplexVarietyEulerComparison`: the

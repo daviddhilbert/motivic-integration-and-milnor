@@ -89,7 +89,7 @@ proved by direct reference to existing declarations in `MilnorSection3`.
   `PuiseuxVarieties.RegularOver`, `PuiseuxVariety.Object`, `PuiseuxVariety.Iso`,
   `PuiseuxVariety.ConstructibleCut`, `PuiseuxVariety.presentation`, `PuiseuxVariety.KRing`,
   `PuiseuxVariety.cls`, `PuiseuxVariety.forgetConstructible`,
-  `PuiseuxVariety.RealPointComparison`, `PuiseuxVariety.forget`, `PuiseuxVariety.PuiseuxObject`,
+  `PuiseuxVariety.forget`, `PuiseuxVariety.PuiseuxObject`,
   `PuiseuxVariety.KPuiseux` (`MilnorSection3/Poincare/PuiseuxVarieties.lean`),
   `PuiseuxVariety.Iso.complexRestrictionGraph`, `PuiseuxVariety.Iso.complexRestrictionFormula`,
   `PuiseuxVariety.Iso.complexRestriction`, `PuiseuxVariety.traceVFObject`,
@@ -437,20 +437,20 @@ theorem section_3_5_puiseux_varieties :
 
 1. Composing `PuiseuxVariety.vfTraceHom : K tRVar_S →+* K VF_puR` with `Vol_puR` and the real
    virtual Poincaré polynomial `L.beta` gives `L.betaLim : K tRVar_S →+* ℤ[u]`.
-2. Using the real-point comparison over `ℝ⟨⟨t⟩⟩` (`L.puiseuxPointKernel`), forgetting the
-   `ℝ((t))`-field of definition yields a ring homomorphism
-   `PuiseuxVariety.forget L.puiseuxPointKernel : K tRVar_S →+* RealVariety.K ℝ⟨⟨t⟩⟩` compatible
+2. Using the real-point comparison over `ℝ⟨⟨t⟩⟩` (`RealVariety.pointsBCRQuotGen_injective`),
+   forgetting the `ℝ((t))`-field of definition yields a ring homomorphism
+   `PuiseuxVariety.forget : K tRVar_S →+* RealVariety.K ℝ⟨⟨t⟩⟩` compatible
    with the constructible presentation, and composing it with `L.betaR RealPuiseux` gives
    `L.betaPuR : K tRVar_S →+* ℤ[u]`. -/
 theorem section_3_5_betaLim_and_betaPuR (L : Section3Literature) :
     L.betaLim = L.beta.comp (VolPuR.comp PuiseuxVariety.vfTraceHom) ∧
     (∀ X : PuiseuxVariety.PuiseuxObject,
       RealVariety.pointsBCRQuotGen RealPuiseux
-          (PuiseuxVariety.forget L.puiseuxPointKernel (PuiseuxVariety.cls X)) =
+          (PuiseuxVariety.forget (PuiseuxVariety.cls X)) =
         RealConstructible.cls X.forget) ∧
-    L.betaPuR = (L.betaR RealPuiseux).comp (PuiseuxVariety.forget L.puiseuxPointKernel) :=
+    L.betaPuR = (L.betaR RealPuiseux).comp PuiseuxVariety.forget :=
   ⟨rfl,
-   PuiseuxVariety.pointsBCRQuotGen_forget_cls L.puiseuxPointKernel,
+   PuiseuxVariety.pointsBCRQuotGen_forget_cls,
    rfl⟩
 
 /-! ### Remark 3.25 -/
@@ -576,7 +576,7 @@ theorem corollary_3_27 (L : Section3Literature) :
         L.betaPuR (PuiseuxVariety.cls (ConstantPuiseuxPoints.constantObject φ))) :=
   ⟨Corollary327Unconditional.volume_puiseuxPoints L.quantifierElimination
      L.smoothProjectiveGeneration,
-   Corollary327.betaPuR_puiseuxPoints L.quantifierElimination L.puiseuxPointKernel
+   Corollary327.betaPuR_puiseuxPoints L.quantifierElimination
      L.mccroryParusinski (L.theorem323 ℝ) (L.theorem323 RealPuiseux) L.singularComparison
      (L.bettiBaseChange ℝ RealPuiseux) (L.closedBoundedGeneration ℝ),
    fun X => ⟨⟨Corollary327.puiseuxObjectEquiv X⟩,
@@ -584,13 +584,13 @@ theorem corollary_3_27 (L : Section3Literature) :
      (L.corollary_3_27 X).1,
      (L.corollary_3_27 X).2,
      (corollary_3_27_class' L.quantifierElimination L.smoothProjectiveGeneration
-       L.puiseuxPointKernel L.mccroryParusinski (L.theorem323 ℝ) (L.theorem323 RealPuiseux)
+       L.mccroryParusinski (L.theorem323 ℝ) (L.theorem323 RealPuiseux)
        L.singularComparison (L.bettiBaseChange ℝ RealPuiseux) (L.closedBoundedGeneration ℝ) X).1,
      (corollary_3_27_class' L.quantifierElimination L.smoothProjectiveGeneration
-       L.puiseuxPointKernel L.mccroryParusinski (L.theorem323 ℝ) (L.theorem323 RealPuiseux)
+       L.mccroryParusinski (L.theorem323 ℝ) (L.theorem323 RealPuiseux)
        L.singularComparison (L.bettiBaseChange ℝ RealPuiseux) (L.closedBoundedGeneration ℝ) X).2⟩,
    fun X {_} φ hφ => corollary_3_27_formula' L.quantifierElimination L.smoothProjectiveGeneration
-     L.puiseuxPointKernel L.mccroryParusinski (L.theorem323 ℝ) (L.theorem323 RealPuiseux)
+     L.mccroryParusinski (L.theorem323 ℝ) (L.theorem323 RealPuiseux)
      L.singularComparison (L.bettiBaseChange ℝ RealPuiseux) (L.closedBoundedGeneration ℝ) X φ hφ⟩
 
 /-! ### Lemma 3.27A -/

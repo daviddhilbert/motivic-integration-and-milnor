@@ -83,16 +83,15 @@ theorem volume_puiseuxPoints (hQE : RealClosedQuantifierElimination)
   | neg x _ hx => exact (F.map_neg x).trans (congrArg Neg.neg hx)
 
 theorem betaPuR_puiseuxPoints (hQE : RealClosedQuantifierElimination)
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
     (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
     (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
     (hbetti : SemialgebraicBettiBaseChange ℝ RealPuiseux)
     (hgen : ClosedBoundedNonsingularGeneration ℝ) :
-    (betaPuR hpoints hPuR).comp (puiseuxPoints hQE) = beta h := by
+    (betaPuR hPuR).comp (puiseuxPoints hQE) = beta h := by
   let := hQE.realClosedFieldTransfer ℝ RealPuiseux
-  change (betaR hPuR).comp ((PuiseuxVariety.forget hpoints).comp _) = beta h
-  rw [puiseuxPoints, forget_constantHom hQE hpoints, remark_3_24 hReal hPuR hbetti hgen]
+  change (betaR hPuR).comp (PuiseuxVariety.forget.comp _) = beta h
+  rw [puiseuxPoints, forget_constantHom hQE, remark_3_24 hReal hPuR hbetti hgen]
   exact betaR_real_eq_beta hReal h hCmp
 
 end Corollary327
@@ -109,7 +108,6 @@ real closed field extension. -/
 theorem corollary_3_27_class (hQE : RealClosedQuantifierElimination)
     (hcharts : SmoothProjectiveChartPresentations)
     (hgen : SmoothProjectiveRealPointGeneration)
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
     (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
     (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
@@ -118,14 +116,14 @@ theorem corollary_3_27_class (hQE : RealClosedQuantifierElimination)
     (X : Variety.Object ℝ) :
     betaLim h (puiseuxPoints hQE (RealVariety.cls X)) = beta h (RealVariety.cls X) ∧
       beta h (RealVariety.cls X) =
-        betaPuR hpoints hPuR (puiseuxPoints hQE (RealVariety.cls X)) := by
+        betaPuR hPuR (puiseuxPoints hQE (RealVariety.cls X)) := by
   constructor
   · change beta h (((VolPuR.comp PuiseuxVariety.vfTraceHom).comp (puiseuxPoints hQE))
       (RealVariety.cls X)) = _
     rw [volume_puiseuxPoints hQE hcharts hgen]
     rfl
   · exact (DFunLike.congr_fun
-      (betaPuR_puiseuxPoints hQE hpoints h hReal hPuR hCmp hbetti hgenCompact)
+      (betaPuR_puiseuxPoints hQE h hReal hPuR hCmp hbetti hgenCompact)
       (RealVariety.cls X)).symm
 
 /-- **Corollary 3.27** in object form. If a Boolean polynomial formula presents the
@@ -135,7 +133,6 @@ the polynomial of the original real variety. -/
 theorem corollary_3_27_formula (hQE : RealClosedQuantifierElimination)
     (hcharts : SmoothProjectiveChartPresentations)
     (hgen : SmoothProjectiveRealPointGeneration)
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
     (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
     (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
@@ -145,11 +142,11 @@ theorem corollary_3_27_formula (hQE : RealClosedQuantifierElimination)
     (hφ : RealVariety.pointsBCRQuotGen ℝ (RealVariety.cls X) =
       RealConstructible.cls (ConstantPuiseuxPoints.realObject φ)) :
     betaLim h (PuiseuxVariety.cls (constantObject φ)) = beta h (RealVariety.cls X) ∧
-      beta h (RealVariety.cls X) = betaPuR hpoints hPuR (PuiseuxVariety.cls (constantObject φ)) := by
+      beta h (RealVariety.cls X) = betaPuR hPuR (PuiseuxVariety.cls (constantObject φ)) := by
   have he : puiseuxPoints hQE (RealVariety.cls X) = PuiseuxVariety.cls (constantObject φ) :=
     (congrArg (constantHom hQE) hφ).trans (constantHom_formula hQE φ)
   rw [← he]
-  exact corollary_3_27_class hQE hcharts hgen hpoints h hReal hPuR hCmp hbetti hgenCompact X
+  exact corollary_3_27_class hQE hcharts hgen h hReal hPuR hCmp hbetti hgenCompact X
 
 /-- **Corollary 3.27** for the real Puiseux point object of any real algebraic
 variety. Lean realizes the extension as the constant Laurent formula of a finite
@@ -162,7 +159,6 @@ comparison from Remark 3.24. -/
 theorem corollary_3_27 (hQE : RealClosedQuantifierElimination)
     (hcharts : SmoothProjectiveChartPresentations)
     (hgen : SmoothProjectiveRealPointGeneration)
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
     (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
     (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
@@ -170,8 +166,8 @@ theorem corollary_3_27 (hQE : RealClosedQuantifierElimination)
     (hgenCompact : ClosedBoundedNonsingularGeneration ℝ)
     (X : Variety.Object ℝ) :
     betaLim h (PuiseuxVariety.cls (puiseuxObject X)) = beta h (RealVariety.cls X) ∧
-      beta h (RealVariety.cls X) = betaPuR hpoints hPuR (PuiseuxVariety.cls (puiseuxObject X)) := by
+      beta h (RealVariety.cls X) = betaPuR hPuR (PuiseuxVariety.cls (puiseuxObject X)) := by
   rw [← puiseuxPoints_cls hQE]
-  exact corollary_3_27_class hQE hcharts hgen hpoints h hReal hPuR hCmp hbetti hgenCompact X
+  exact corollary_3_27_class hQE hcharts hgen h hReal hPuR hCmp hbetti hgenCompact X
 
 end MotivicMilnor.Section3

@@ -352,13 +352,12 @@ theorem example328PuiseuxObject_vfTraceHom :
   rfl
 
 /-- **Example 3.28 (forgetful image in `RealVariety.K RealPuiseux`)**:
-under the forgetful homomorphism `PuiseuxVariety.forget hpoints` used to define `β^puR`, the class
+under the forgetful homomorphism `PuiseuxVariety.forget` used to define `β^puR`, the class
 of `example328PuiseuxObject` maps to `AlgebraicSets.algebraicSetClass example328PuiseuxCurve`. -/
-theorem example328PuiseuxObject_forget
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux) :
-    PuiseuxVariety.forget hpoints (PuiseuxVariety.cls example328PuiseuxObject) =
+theorem example328PuiseuxObject_forget :
+    PuiseuxVariety.forget (PuiseuxVariety.cls example328PuiseuxObject) =
       AlgebraicSets.algebraicSetClass example328PuiseuxCurve := by
-  apply hpoints.injective
+  apply RealVariety.pointsBCRQuotGen_injective RealPuiseux
   rw [PuiseuxVariety.pointsBCRQuotGen_forget_cls,
     pointsBCRQuotGen_algebraicSetClass example328PuiseuxCurve Example328Beta.curve_isAlgebraicSet]
   apply RealConstructible.cls_biregular
@@ -412,29 +411,27 @@ the real-Puiseux virtual Poincaré polynomial of `X = {x⁶ + x²y² + y⁶ = t}
 `1 + u` (writing `Polynomial.X` for `u`), since `X` is closed, bounded, nonsingular, and
 semialgebraically homeomorphic to the unit circle over `ℝ⟨⟨t⟩⟩`. -/
 theorem example328_betaPuR_cls
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
     (h : Theorem323Statement RealPuiseux)
     [Semialgebraic.TarskiSeidenberg RealPuiseux]
     (hS1 : SemialgebraicCircleHomologyHypothesis RealPuiseux) :
-    betaPuR hpoints h (PuiseuxVariety.cls example328PuiseuxObject) = 1 + Polynomial.X := by
-  change betaR h (PuiseuxVariety.forget hpoints (PuiseuxVariety.cls example328PuiseuxObject)) = _
-  rw [example328PuiseuxObject_forget hpoints]
+    betaPuR h (PuiseuxVariety.cls example328PuiseuxObject) = 1 + Polynomial.X := by
+  change betaR h (PuiseuxVariety.forget (PuiseuxVariety.cls example328PuiseuxObject)) = _
+  rw [example328PuiseuxObject_forget]
   exact example328_betaPuR h hS1
 
 /-- **Example 3.28 (`β^lim ≠ β^puR`)**:
 the two homomorphisms `β^lim` and `β^puR` from `K tRVar_S` to `ℤ[u]` do not coincide, witnessed by
 the curve `X = {x⁶ + x²y² + y⁶ = t}`. -/
 theorem example328_betaLim_ne_betaPuR
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
     (h : McCroryParusinskiTheorem) (hS1 : RealCircleHomologyHypothesis)
     (h323 : Theorem323Statement RealPuiseux)
     [Semialgebraic.TarskiSeidenberg RealPuiseux]
     (hS1sa : SemialgebraicCircleHomologyHypothesis RealPuiseux) :
-    betaLim h ≠ betaPuR hpoints h323 := by
+    betaLim h ≠ betaPuR h323 := by
   intro hEq
   have hval := congrArg (fun f : PuiseuxVariety.KPuiseux →+* Polynomial ℤ =>
       f (PuiseuxVariety.cls example328PuiseuxObject)) hEq
-  rw [example328_betaLim h hS1, example328_betaPuR_cls hpoints h323 hS1sa] at hval
+  rw [example328_betaLim h hS1, example328_betaPuR_cls h323 hS1sa] at hval
   have hcoeff := congrArg (fun p : Polynomial ℤ => p.coeff 0) hval
   simp at hcoeff
 
@@ -449,9 +446,9 @@ theorem example_3_28 (L : Section3Literature) :
   have : Semialgebraic.TarskiSeidenberg RealPuiseux := L.tarskiSeidenberg RealPuiseux
   exact
     ⟨example328_betaLim L.mccroryParusinski L.circleSingular,
-     example328_betaPuR_cls L.puiseuxPointKernel (L.theorem323 RealPuiseux)
+     example328_betaPuR_cls (L.theorem323 RealPuiseux)
        (L.circleSemialgebraic RealPuiseux),
-     example328_betaLim_ne_betaPuR L.puiseuxPointKernel L.mccroryParusinski L.circleSingular
+     example328_betaLim_ne_betaPuR L.mccroryParusinski L.circleSingular
        (L.theorem323 RealPuiseux) (L.circleSemialgebraic RealPuiseux)⟩
 
 end MotivicMilnor.Section3

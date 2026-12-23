@@ -33,11 +33,10 @@ def betaLim (h : McCroryParusinskiTheorem) : PuiseuxVariety.KPuiseux →+* Polyn
 
 /-- **§3.5, before Remark 3.25**. The realization `β^puR` forgets the real Laurent
 series field of definition and applies the virtual Poincaré polynomial over `puR`.
-The named real-point comparison identifies the constructible presentation with the
-quotient presentation used by Theorem 3.23. -/
-def betaPuR (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
-    (h : Theorem323Statement RealPuiseux) : PuiseuxVariety.KPuiseux →+* Polynomial ℤ :=
-  (betaR h).comp (PuiseuxVariety.forget hpoints)
+The real-point comparison (`RealVariety.pointsBCRQuotGen_injective`) identifies the
+constructible presentation with the quotient presentation used by Theorem 3.23. -/
+def betaPuR (h : Theorem323Statement RealPuiseux) : PuiseuxVariety.KPuiseux →+* Polynomial ℤ :=
+  (betaR h).comp PuiseuxVariety.forget
 
 /-- **Remark 3.25**. The real virtual Poincaré polynomial extends across inversion of
 the affine-line class. The affine-line normalization is an explicit hypothesis `hA`,

@@ -38,7 +38,6 @@ real-point quotient and keeps the named hypotheses for additive generation,
 the virtual Betti realizations, and the scalar-extension comparison. -/
 theorem corollary_3_27_class' (hQE : RealClosedQuantifierElimination)
     (hgen : SmoothProjectiveRealPointGeneration)
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
     (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
     (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
@@ -47,14 +46,14 @@ theorem corollary_3_27_class' (hQE : RealClosedQuantifierElimination)
     (X : Variety.Object ℝ) :
     betaLim h (puiseuxPoints hQE (RealVariety.cls X)) = beta h (RealVariety.cls X) ∧
       beta h (RealVariety.cls X) =
-        betaPuR hpoints hPuR (puiseuxPoints hQE (RealVariety.cls X)) := by
+        betaPuR hPuR (puiseuxPoints hQE (RealVariety.cls X)) := by
   constructor
   · change beta h (((VolPuR.comp PuiseuxVariety.vfTraceHom).comp (puiseuxPoints hQE))
       (RealVariety.cls X)) = _
     rw [Corollary327Unconditional.volume_puiseuxPoints hQE hgen]
     rfl
   · exact (DFunLike.congr_fun
-      (betaPuR_puiseuxPoints hQE hpoints h hReal hPuR hCmp hbetti hgenCompact)
+      (betaPuR_puiseuxPoints hQE h hReal hPuR hCmp hbetti hgenCompact)
       (RealVariety.cls X)).symm
 
 /-- **Corollary 3.27**, on a polynomial presentation of the real-point class.
@@ -64,7 +63,6 @@ The formula hypothesis specifies the input presentation, and the other named
 hypotheses provide generation and the comparison of polynomial realizations. -/
 theorem corollary_3_27_formula' (hQE : RealClosedQuantifierElimination)
     (hgen : SmoothProjectiveRealPointGeneration)
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
     (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
     (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
@@ -74,11 +72,11 @@ theorem corollary_3_27_formula' (hQE : RealClosedQuantifierElimination)
     (hφ : RealVariety.pointsBCRQuotGen ℝ (RealVariety.cls X) =
       RealConstructible.cls (ConstantPuiseuxPoints.realObject φ)) :
     betaLim h (PuiseuxVariety.cls (constantObject φ)) = beta h (RealVariety.cls X) ∧
-      beta h (RealVariety.cls X) = betaPuR hpoints hPuR (PuiseuxVariety.cls (constantObject φ)) := by
+      beta h (RealVariety.cls X) = betaPuR hPuR (PuiseuxVariety.cls (constantObject φ)) := by
   have he : puiseuxPoints hQE (RealVariety.cls X) = PuiseuxVariety.cls (constantObject φ) :=
     (congrArg (constantHom hQE) hφ).trans (constantHom_formula hQE φ)
   rw [← he]
-  exact corollary_3_27_class' hQE hgen hpoints h hReal hPuR hCmp
+  exact corollary_3_27_class' hQE hgen h hReal hPuR hCmp
     hbetti hgenCompact X
 
 /-- **Corollary 3.27**, on the real Puiseux point object of a real algebraic
@@ -87,7 +85,6 @@ over the real Puiseux field. The named generation and realization hypotheses
 give equality of the limit, real, and Puiseux virtual Poincaré polynomials. -/
 theorem corollary_3_27' (hQE : RealClosedQuantifierElimination)
     (hgen : SmoothProjectiveRealPointGeneration)
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux)
     (h : McCroryParusinskiTheorem) (hReal : Theorem323Statement ℝ)
     (hPuR : Theorem323Statement RealPuiseux)
     (hCmp : RealSemialgebraicHomologyComparison)
@@ -95,9 +92,9 @@ theorem corollary_3_27' (hQE : RealClosedQuantifierElimination)
     (hgenCompact : ClosedBoundedNonsingularGeneration ℝ)
     (X : Variety.Object ℝ) :
     betaLim h (PuiseuxVariety.cls (puiseuxObject X)) = beta h (RealVariety.cls X) ∧
-      beta h (RealVariety.cls X) = betaPuR hpoints hPuR (PuiseuxVariety.cls (puiseuxObject X)) := by
+      beta h (RealVariety.cls X) = betaPuR hPuR (PuiseuxVariety.cls (puiseuxObject X)) := by
   rw [← puiseuxPoints_cls hQE]
-  exact corollary_3_27_class' hQE hgen hpoints h hReal hPuR hCmp
+  exact corollary_3_27_class' hQE hgen h hReal hPuR hCmp
     hbetti hgenCompact X
 
 end MotivicMilnor.Section3

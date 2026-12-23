@@ -153,10 +153,9 @@ private theorem pointsBCRGen_baseChange_equations (A : Variety.AffineObject ℝ)
 /-- Forgetting the Laurent field of definition on a constant variety agrees with scheme-theoretic
 scalar extension on the real-point quotient. The proof compares both maps on affine polynomial
 presentations and uses that reduction of an equation ideal does not change its field-valued points. -/
-theorem forget_constantHom (hQE : RealClosedQuantifierElimination)
-    (hpoints : PuiseuxVariety.RealPointComparison RealPuiseux) :
+theorem forget_constantHom (hQE : RealClosedQuantifierElimination) :
     letI := hQE.realClosedFieldTransfer ℝ RealPuiseux
-    (PuiseuxVariety.forget hpoints).comp
+    PuiseuxVariety.forget.comp
         ((constantHom hQE).comp (RealVariety.pointsBCRQuotGen ℝ)) =
       RealVariety.baseChange RealPuiseux := by
   let := hQE.realClosedFieldTransfer ℝ RealPuiseux
@@ -164,12 +163,12 @@ theorem forget_constantHom (hQE : RealClosedQuantifierElimination)
   intro X hX
   let A : Variety.AffineObject ℝ := ⟨X, hX⟩
   let P := defaultAffineCoordPresentation A
-  change PuiseuxVariety.forget hpoints
+  change PuiseuxVariety.forget
       (constantHom hQE (RealVariety.pointsBCRQuotGen ℝ (RealVariety.cls A.val))) =
     RealVariety.baseChange RealPuiseux (RealVariety.cls A.val)
   rw [RealVariety.pointsBCRQuotGen_cls, pointsBCRGen_affine_equations A P, constantHom_formula,
     RealVariety.baseChange_cls]
-  apply hpoints.injective
+  apply RealVariety.pointsBCRQuotGen_injective RealPuiseux
   rw [PuiseuxVariety.pointsBCRQuotGen_forget_cls, RealVariety.pointsBCRQuotGen_cls]
   exact (pointsBCRGen_baseChange_equations A P).symm
 

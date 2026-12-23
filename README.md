@@ -77,9 +77,8 @@ of each package, in the namespaces `MotivicMilnor.Section2.Paper` to `MotivicMil
 - **Section 2** takes no hypothesis from the literature. Remark 2.10 needs the homomorphism Θ of
   Section 3 and is proved in the `section 3` package.
 - **Section 3** takes some results as named hypotheses, collected in the structure
-  `Section3Literature` with a source for each. No numbered result of the paper is among them; one is a fact that the
-  paper proves in the text of §3.2, the kernel of taking real points. They include
-  the presentation of the Grothendieck group of varieties by smooth projective varieties and
+  `Section3Literature` with a source for each. No result that the paper proves is among them. They
+  include the presentation of the Grothendieck group of varieties by smooth projective varieties and
   blow-ups, resolution of singularities, the theorems on semialgebraic homology, and Tarski's
   quantifier elimination for real closed fields. Theorem 3.23 (the virtual Poincaré polynomial over
   every real closed field) is proved from them, and so is the theorem of McCrory and Parusiński over R

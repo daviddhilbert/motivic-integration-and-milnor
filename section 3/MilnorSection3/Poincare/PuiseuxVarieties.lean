@@ -1,5 +1,5 @@
 import MilnorSection3.RealGround
-import MilnorSection3.Variety.RealPointComparison
+import MilnorSection3.Variety.RealPointKernel
 
 /-!
 # Section 3.5 · Puiseux varieties defined over the Laurent field
@@ -517,30 +517,22 @@ theorem forgetConstructible_cls (X : Object S K) :
     forgetConstructible (cls X) = RealConstructible.cls X.forget :=
   PositiveGrothendieck.ringUniversalEquiv_of _ _ _
 
-/-- The comparison of the two presentations of the real Grothendieck ring
-used in Section 3.5. This is the injectivity part of the real-point
-comparison over the chosen point field; over a real closed field it holds by the argument that
-Section 3.2 gives over `ℝ`. Surjectivity of the canonical comparison is already available. -/
-structure RealPointComparison (K : Type) [Field K] : Prop where
-  /-- The canonical homomorphism to the constructible presentation is injective. -/
-  injective : Function.Injective (RealVariety.pointsBCRQuotGen K)
-
-/-- The forgetful homomorphism of Section 3.5 before Remark 3.25, with
-target written in the real-point quotient presentation used by Theorem
-3.23. The comparison hypothesis identifies this with the constructible
-presentation of the target. -/
-def forget (h : RealPointComparison K) : KRing S K →+* RealVariety.K K :=
+/-- The forgetful homomorphism of Section 3.5 before Remark 3.25, with target written in the
+real-point quotient presentation used by Theorem 3.23. That presentation is identified with the
+constructible one by `RealVariety.pointsBCRQuotGen_injective`, over any field `K`. -/
+def forget : KRing S K →+* RealVariety.K K :=
   (RingEquiv.ofBijective (RealVariety.pointsBCRQuotGen K)
-    ⟨h.injective, RealVariety.pointsBCRQuotGen_surjective K⟩).symm.toRingHom.comp
+    ⟨RealVariety.pointsBCRQuotGen_injective K,
+      RealVariety.pointsBCRQuotGen_surjective K⟩).symm.toRingHom.comp
     forgetConstructible
 
 /-- The forgetful map of Section 3.5 sends each generator to its original
 point set, after comparing the quotient and constructible presentations. -/
 @[simp]
-theorem pointsBCRQuotGen_forget_cls (h : RealPointComparison K) (X : Object S K) :
-    RealVariety.pointsBCRQuotGen K (forget h (cls X)) = RealConstructible.cls X.forget := by
+theorem pointsBCRQuotGen_forget_cls (X : Object S K) :
+    RealVariety.pointsBCRQuotGen K (forget (cls X)) = RealConstructible.cls X.forget := by
   let e := RingEquiv.ofBijective (RealVariety.pointsBCRQuotGen K)
-    ⟨h.injective, RealVariety.pointsBCRQuotGen_surjective K⟩
+    ⟨RealVariety.pointsBCRQuotGen_injective K, RealVariety.pointsBCRQuotGen_surjective K⟩
   change e (e.symm (forgetConstructible (cls X))) = _
   rw [e.apply_symm_apply, forgetConstructible_cls]
 

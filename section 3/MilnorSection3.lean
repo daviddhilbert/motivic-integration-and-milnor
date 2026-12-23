@@ -13,6 +13,9 @@ import MilnorSection3.Variety.AffinePresentation
 import MilnorSection3.Variety.RealPointQuotient
 import MilnorSection3.Variety.RealAlgebraicSets
 import MilnorSection3.Variety.RealPointComparison
+import MilnorSection3.Variety.PointPartitions
+import MilnorSection3.Variety.AffineCellImmersions
+import MilnorSection3.Variety.RealPointKernel
 import MilnorSection3.Variety.VirtualPoincare
 import MilnorSection3.Variety.RealStructure
 import MilnorSection3.Variety.Complexification

@@ -475,7 +475,7 @@ In the ordered field $\puR$, every $\R\dpar t$-automorphism preserves squares an
 \setcounter{theorem}{9}
 \begin{lemma}[]
 \label{mu2:var}
-\lean{MotivicMilnor.Section3.Paper.lemma_3_10, MotivicMilnor.Section3.Phi, MotivicMilnor.Section3.Xi, MotivicMilnor.Section3.lemma_3_10, MotivicMilnor.Section3.KRVar}
+\lean{MotivicMilnor.Section3.Paper.lemma_3_10, MotivicMilnor.Section3.Phi, MotivicMilnor.Section3.Xi, MotivicMilnor.Section3.lemma_3_10, MotivicMilnor.Section3.KRVar, MotivicMilnor.Section3.Paper.section_3_2_real_points_comparison}
 \leanok
 \uses{ct:var:over:R}
 Taking real points, $(X, \hat h) \efun X(\R)$, induces a surjective ring homomorphism
@@ -483,7 +483,7 @@ Taking real points, $(X, \hat h) \efun X(\R)$, induces a surjective ring homomor
  \Xi : \ggk^{\hat{\delta}}\Var_{\R} \fun \ggk \RVar.\tag{3.4}
 \]
 
-\emph{Formalization.} The ring $\ggk\RVar$ is formalized in its quotient presentation \texttt{KRVar} (quotient of $\ggk\Var_\R$ by the ideal of varieties without real points), and $\gdv$ uses affine orbit neighborhoods in place of quasi-projectivity. In this presentation $\Xi = \Xi_\R \circ \Phi$ and its surjectivity are proved unconditionally. The comparison of \texttt{KRVar} with Bochnak--Coste--Roy real algebraically constructible sets is recorded separately in \texttt{section\_3\_2\_real\_points\_comparison}; the kernel of taking real points, which the paper determines in the text of \S~3.2, enters there as a hypothesis.
+\emph{Formalization.} The ring $\ggk\RVar$ is formalized in its quotient presentation \texttt{KRVar} (quotient of $\ggk\Var_\R$ by the ideal of varieties without real points), and $\gdv$ uses affine orbit neighborhoods in place of quasi-projectivity. In this presentation $\Xi = \Xi_\R \circ \Phi$ and its surjectivity are proved unconditionally. The kernel of taking real points, which the paper determines in the text of \S~3.2, is proved in \texttt{section\_3\_2\_real\_points\_comparison}, over every field; it identifies \texttt{KRVar} with the Grothendieck ring of Bochnak--Coste--Roy real algebraically constructible sets.
 \end{lemma}
 
 \begin{proof}
@@ -901,7 +901,7 @@ For any real algebraic variety $X$,
 \beta^{\lim} ([X(\puR)])= \beta([X]) = \beta^{\puR}([X(\puR)]).
 \]
 
-\emph{Formalization.} Proved for every variety $X$ over $\R$, with $X(\puR)$ represented as \texttt{Corollary327.puiseuxObject} in \texttt{PuiseuxVariety.KPuiseux}. The proof uses Remark~\ref{rem:beta} and Theorem~\ref{s3-23} over $\R$ and $\puR$, with their literature inputs. The generation by real points of smooth projective varieties, \texttt{SmoothProjectiveRealPointGeneration}, is derived from \texttt{BlowupPresentation}. Further inputs: \texttt{PuiseuxVariety.RealPointComparison} (the kernel of taking real points over $\puR$, by the argument of \S~3.2), \texttt{RealSemialgebraicHomologyComparison} (Bochnak--Coste--Roy, \S~11.7), \texttt{SemialgebraicBettiBaseChange} (Delfs--Knebusch, 1982), and \texttt{RealClosedQuantifierElimination} (Tarski, 1951).
+\emph{Formalization.} Proved for every variety $X$ over $\R$, with $X(\puR)$ represented as \texttt{Corollary327.puiseuxObject} in \texttt{PuiseuxVariety.KPuiseux}. The proof uses Remark~\ref{rem:beta} and Theorem~\ref{s3-23} over $\R$ and $\puR$, with their literature inputs. The generation by real points of smooth projective varieties, \texttt{SmoothProjectiveRealPointGeneration}, is derived from \texttt{BlowupPresentation}. Further inputs: \texttt{RealSemialgebraicHomologyComparison} (Bochnak--Coste--Roy, \S~11.7), \texttt{SemialgebraicBettiBaseChange} (Delfs--Knebusch, 1982), and \texttt{RealClosedQuantifierElimination} (Tarski, 1951).
 \end{corollary}
 
 \begin{proof}
@@ -975,7 +975,7 @@ On the other hand,
 \]
 The expression $\Vol_{\puR}([\mdl X^1])$ may be understood as the motivic Milnor fiber $\mathscr S^{1}$ of $f$ in (3.15). The computation towards the end of Example~\ref{mil:exam} shows that its virtual Poincar\'e polynomial is $0$. So $\beta^{\lim}([X]) \neq \beta^{\puR}([X])$.
 
-\emph{Formalization.} The fiber-disc bijection and (3.19) are proved unconditionally over both $\R\dpar t$ and $\C\dpar t$, and the trace integral identity over $\R\dpar t$, with $X$ modeled as \texttt{example328PuiseuxObject} in \texttt{PuiseuxVariety.KPuiseux}. To compute $\beta^{\puR}([X]) = 1 + u$, Lean constructs an explicit semialgebraic homeomorphism (radial projection) from $X$ onto the unit circle $S^1(\puR)$ rather than invoking a classification of smooth connected curves. The realizations use Remark~\ref{rem:beta} and Theorem~\ref{s3-23} over $\puR$, with their literature inputs, and \texttt{PuiseuxVariety.RealPointComparison} (the kernel of taking real points over $\puR$, by the argument of \S~3.2). It also uses \texttt{RealClosedQuantifierElimination} (Tarski, 1951) and the mod-$2$ circle-homology hypotheses \texttt{RealCircleHomologyHypothesis} and \texttt{SemialgebraicCircleHomologyHypothesis} (Bochnak--Coste--Roy, \S~11.7; Delfs--Knebusch, 1982).
+\emph{Formalization.} The fiber-disc bijection and (3.19) are proved unconditionally over both $\R\dpar t$ and $\C\dpar t$, and the trace integral identity over $\R\dpar t$, with $X$ modeled as \texttt{example328PuiseuxObject} in \texttt{PuiseuxVariety.KPuiseux}. To compute $\beta^{\puR}([X]) = 1 + u$, Lean constructs an explicit semialgebraic homeomorphism (radial projection) from $X$ onto the unit circle $S^1(\puR)$ rather than invoking a classification of smooth connected curves. The realizations use Remark~\ref{rem:beta} and Theorem~\ref{s3-23} over $\puR$, with their literature inputs. They also use \texttt{RealClosedQuantifierElimination} (Tarski, 1951) and the mod-$2$ circle-homology hypotheses \texttt{RealCircleHomologyHypothesis} and \texttt{SemialgebraicCircleHomologyHypothesis} (Bochnak--Coste--Roy, \S~11.7; Delfs--Knebusch, 1982).
 \end{example}
 
 \begin{proof}

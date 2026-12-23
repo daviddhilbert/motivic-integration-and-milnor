@@ -620,7 +620,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.notation_3_2",
         "file": "section 3/MilnorSection3/PaperStatements32.lean",
-        "line": 241
+        "line": 244
       },
       {
         "name": "MotivicMilnor.Section3.deltaN",
@@ -663,7 +663,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.lemma_3_3",
         "file": "section 3/MilnorSection3/PaperStatements32.lean",
-        "line": 287
+        "line": 290
       },
       {
         "name": "MotivicMilnor.Section3.lemma_3_3",
@@ -701,7 +701,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.definition_3_4",
         "file": "section 3/MilnorSection3/PaperStatements32.lean",
-        "line": 313
+        "line": 316
       },
       {
         "name": "MotivicMilnor.Section3.IsGoodDeltaHatAction",
@@ -746,7 +746,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_5",
         "file": "section 3/MilnorSection3/PaperStatements32.lean",
-        "line": 376
+        "line": 379
       },
       {
         "name": "MotivicMilnor.Section3.remark_3_5_aut",
@@ -790,7 +790,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_6",
         "file": "section 3/MilnorSection3/PaperStatements32.lean",
-        "line": 471
+        "line": 474
       },
       {
         "name": "MotivicMilnor.Section3.remark_3_6_muHat_acts_through_muN",
@@ -828,12 +828,12 @@
     ],
     "proof_uses": [],
     "lean_status": "formalized",
-    "scope_note": "The ring $\\ggk\\RVar$ is formalized in its quotient presentation \\texttt{KRVar} (quotient of $\\ggk\\Var_\\R$ by the ideal of varieties without real points), and $\\gdv$ uses affine orbit neighborhoods in place of quasi-projectivity. In this presentation $\\Xi = \\Xi_\\R \\circ \\Phi$ and its surjectivity are proved unconditionally. The comparison of \\texttt{KRVar} with Bochnak--Coste--Roy real algebraically constructible sets is recorded separately in \\texttt{section\\_3\\_2\\_real\\_points\\_comparison}; the kernel of taking real points, which the paper determines in the text of \\S~3.2, enters there as a hypothesis.",
+    "scope_note": "The ring $\\ggk\\RVar$ is formalized in its quotient presentation \\texttt{KRVar} (quotient of $\\ggk\\Var_\\R$ by the ideal of varieties without real points), and $\\gdv$ uses affine orbit neighborhoods in place of quasi-projectivity. In this presentation $\\Xi = \\Xi_\\R \\circ \\Phi$ and its surjectivity are proved unconditionally. The kernel of taking real points, which the paper determines in the text of \\S~3.2, is proved in \\texttt{section\\_3\\_2\\_real\\_points\\_comparison}, over every field; it identifies \\texttt{KRVar} with the Grothendieck ring of Bochnak--Coste--Roy real algebraically constructible sets.",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.lemma_3_10",
         "file": "section 3/MilnorSection3/PaperStatements32.lean",
-        "line": 529
+        "line": 532
       },
       {
         "name": "MotivicMilnor.Section3.Phi",
@@ -854,6 +854,11 @@
         "name": "MotivicMilnor.Section3.KRVar",
         "file": "section 3/MilnorSection3/Variety/RealPointQuotient.lean",
         "line": 230
+      },
+      {
+        "name": "MotivicMilnor.Section3.Paper.section_3_2_real_points_comparison",
+        "file": "section 3/MilnorSection3/PaperStatements32.lean",
+        "line": 213
       }
     ]
   },
@@ -874,7 +879,7 @@
       {
         "name": "MotivicMilnor.Section3.Paper.remark_3_11",
         "file": "section 3/MilnorSection3/PaperStatements32.lean",
-        "line": 585
+        "line": 588
       },
       {
         "name": "MotivicMilnor.Section3.McCroryParusinskiTheorem",
@@ -1540,7 +1545,7 @@
       {
         "name": "MotivicMilnor.Section3.Section3Literature.remark_3_24",
         "file": "section 3/MilnorSection3/Literature.lean",
-        "line": 213
+        "line": 199
       }
     ]
   },
@@ -1571,22 +1576,22 @@
       {
         "name": "MotivicMilnor.Section3.betaAffineLoc",
         "file": "section 3/MilnorSection3/Poincare/LimitPoincare.lean",
-        "line": 45
+        "line": 44
       },
       {
         "name": "MotivicMilnor.Section3.betaLimG",
         "file": "section 3/MilnorSection3/Poincare/LimitPoincare.lean",
-        "line": 83
+        "line": 82
       },
       {
         "name": "MotivicMilnor.Section3.Section3Literature.beta_affineClass",
         "file": "section 3/MilnorSection3/Literature.lean",
-        "line": 197
+        "line": 183
       },
       {
         "name": "MotivicMilnor.Section3.Section3Literature.betaLimG",
         "file": "section 3/MilnorSection3/Literature.lean",
-        "line": 207
+        "line": 193
       },
       {
         "name": "MotivicMilnor.Section3.limitClass",
@@ -1676,7 +1681,7 @@
       "poin:inv:ext"
     ],
     "lean_status": "formalized",
-    "scope_note": "Proved for every variety $X$ over $\\R$, with $X(\\puR)$ represented as \\texttt{Corollary327.puiseuxObject} in \\texttt{PuiseuxVariety.KPuiseux}. The proof uses Remark~\\ref{rem:beta} and Theorem~\\ref{s3-23} over $\\R$ and $\\puR$, with their literature inputs. The generation by real points of smooth projective varieties, \\texttt{SmoothProjectiveRealPointGeneration}, is derived from \\texttt{BlowupPresentation}. Further inputs: \\texttt{PuiseuxVariety.RealPointComparison} (the kernel of taking real points over $\\puR$, by the argument of \\S~3.2), \\texttt{RealSemialgebraicHomologyComparison} (Bochnak--Coste--Roy, \\S~11.7), \\texttt{SemialgebraicBettiBaseChange} (Delfs--Knebusch, 1982), and \\texttt{RealClosedQuantifierElimination} (Tarski, 1951).",
+    "scope_note": "Proved for every variety $X$ over $\\R$, with $X(\\puR)$ represented as \\texttt{Corollary327.puiseuxObject} in \\texttt{PuiseuxVariety.KPuiseux}. The proof uses Remark~\\ref{rem:beta} and Theorem~\\ref{s3-23} over $\\R$ and $\\puR$, with their literature inputs. The generation by real points of smooth projective varieties, \\texttt{SmoothProjectiveRealPointGeneration}, is derived from \\texttt{BlowupPresentation}. Further inputs: \\texttt{RealSemialgebraicHomologyComparison} (Bochnak--Coste--Roy, \\S~11.7), \\texttt{SemialgebraicBettiBaseChange} (Delfs--Knebusch, 1982), and \\texttt{RealClosedQuantifierElimination} (Tarski, 1951).",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.corollary_3_27",
@@ -1696,12 +1701,12 @@
       {
         "name": "MotivicMilnor.Section3.corollary_3_27'",
         "file": "section 3/MilnorSection3/Poincare/Corollary327Unconditional.lean",
-        "line": 88
+        "line": 86
       },
       {
         "name": "MotivicMilnor.Section3.Section3Literature.corollary_3_27",
         "file": "section 3/MilnorSection3/Literature.lean",
-        "line": 228
+        "line": 214
       }
     ]
   },
@@ -1767,7 +1772,7 @@
     ],
     "proof_uses": [],
     "lean_status": "formalized",
-    "scope_note": "The fiber-disc bijection and (3.19) are proved unconditionally over both $\\R\\dpar t$ and $\\C\\dpar t$, and the trace integral identity over $\\R\\dpar t$, with $X$ modeled as \\texttt{example328PuiseuxObject} in \\texttt{PuiseuxVariety.KPuiseux}. To compute $\\beta^{\\puR}([X]) = 1 + u$, Lean constructs an explicit semialgebraic homeomorphism (radial projection) from $X$ onto the unit circle $S^1(\\puR)$ rather than invoking a classification of smooth connected curves. The realizations use Remark~\\ref{rem:beta} and Theorem~\\ref{s3-23} over $\\puR$, with their literature inputs, and \\texttt{PuiseuxVariety.RealPointComparison} (the kernel of taking real points over $\\puR$, by the argument of \\S~3.2). It also uses \\texttt{RealClosedQuantifierElimination} (Tarski, 1951) and the mod-$2$ circle-homology hypotheses \\texttt{RealCircleHomologyHypothesis} and \\texttt{SemialgebraicCircleHomologyHypothesis} (Bochnak--Coste--Roy, \\S~11.7; Delfs--Knebusch, 1982).",
+    "scope_note": "The fiber-disc bijection and (3.19) are proved unconditionally over both $\\R\\dpar t$ and $\\C\\dpar t$, and the trace integral identity over $\\R\\dpar t$, with $X$ modeled as \\texttt{example328PuiseuxObject} in \\texttt{PuiseuxVariety.KPuiseux}. To compute $\\beta^{\\puR}([X]) = 1 + u$, Lean constructs an explicit semialgebraic homeomorphism (radial projection) from $X$ onto the unit circle $S^1(\\puR)$ rather than invoking a classification of smooth connected curves. The realizations use Remark~\\ref{rem:beta} and Theorem~\\ref{s3-23} over $\\puR$, with their literature inputs. They also use \\texttt{RealClosedQuantifierElimination} (Tarski, 1951) and the mod-$2$ circle-homology hypotheses \\texttt{RealCircleHomologyHypothesis} and \\texttt{SemialgebraicCircleHomologyHypothesis} (Bochnak--Coste--Roy, \\S~11.7; Delfs--Knebusch, 1982).",
     "declarations": [
       {
         "name": "MotivicMilnor.Section3.Paper.example_3_28",
@@ -1792,7 +1797,7 @@
       {
         "name": "MotivicMilnor.Section3.example_3_28",
         "file": "section 3/MilnorSection3/Examples/Example328.lean",
-        "line": 445
+        "line": 442
       }
     ]
   },

@@ -1,7 +1,9 @@
 # Motivic integration and Milnor fiber
 
 Lean 4 formalization of Sections 2–4 of the paper of G. Fichou and Y. Yin, *Motivic integration
-and Milnor fiber* ([arXiv:1810.03561](https://arxiv.org/abs/1810.03561)). The paper constructs
+and Milnor fiber*, J. Eur. Math. Soc. 24 (2022), no. 5, 1617–1678
+([doi:10.4171/jems/1123](https://doi.org/10.4171/jems/1123),
+[arXiv:1810.03561](https://arxiv.org/abs/1810.03561)). The paper constructs
 the real motivic Milnor fiber of a polynomial through Hrushovski–Kazhdan integration over the real
 Puiseux field and relates it to the Euler characteristics of the topological Milnor fibers by means
 of T-convex integration. Section 5 of the arXiv version (the Thom–Sebastiani formula) is a separate
